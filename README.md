@@ -2,8 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0B5FA5.svg)](./LICENSE)
 [![Astro](https://img.shields.io/badge/Built%20with-Astro%20%2B%20Tailwind%20%2B%20Pagefind-0B1F33.svg)](./site)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsmash%2Fnuotomaster)
 
-An open-source, mobile-first, accessible web application and ETL data pipeline for **Italian Master Swimming** (pool & open water), transforming legacy static/ASP archives into **15,453 fast static pages** with instant search, athlete progress charts, head-to-head comparisons, and structured JSON datasets.
+An open-source, mobile-first, installable PWA web application and ETL data pipeline for **Italian Master Swimming** (pool & open water), transforming legacy static/ASP archives into a blazing-fast static site with instant search, Race Pace Lab, athlete progress & radar charts, head-to-head comparisons, and Open Data JSON/CSV exports.
 
 ## Highlights
 

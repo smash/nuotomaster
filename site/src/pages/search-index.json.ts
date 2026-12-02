@@ -18,11 +18,13 @@ export const GET: APIRoute = () => {
     url: `/societa/${c.id}`,
   }));
 
-  // Include all detailed athletes + top athletes with results for instant 0ms autocomplete
-  const athletes = getAthletes()
-    .filter((a) => a.hasDetailedCard || a.resultCount >= 2)
-    .slice(0, 3500)
-    .map((a) => ({
+  const allAthletes = getAthletes();
+  const renderedAthletes =
+    process.env.FULL_BUILD === '1'
+      ? allAthletes.slice(0, 3500)
+      : allAthletes.filter((a) => a.hasDetailedCard || a.resultCount >= 4).slice(0, 1850);
+
+  const athletes = renderedAthletes.map((a) => ({
       t: 'atleta',
       id: a.id,
       n: a.name,

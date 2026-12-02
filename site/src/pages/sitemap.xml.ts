@@ -22,7 +22,10 @@ export const GET: APIRoute = () => {
     ...getMeets().flatMap((m) => [`/gara/${m.id}`, `/gara/${m.id}/documenti`]),
     ...getRankings().map((r) => `/classifiche/${r.type}/${r.id}`),
     ...getClubs().map((c) => `/societa/${c.id}`),
-    ...getAthletes().map((a) => `/atleta/${a.id}`),
+    ...(process.env.FULL_BUILD === '1'
+      ? getAthletes()
+      : getAthletes().filter((a) => a.hasDetailedCard || a.resultCount >= 4).slice(0, 1850)
+    ).map((a) => `/atleta/${a.id}`),
   ];
 
   const xml = [

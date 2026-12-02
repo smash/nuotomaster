@@ -5,7 +5,12 @@ import { getAthletes, getAthleteResults, formatCs, formatDateIt } from '../../li
 import type { Athlete } from '../../lib/data';
 
 export function getStaticPaths() {
-  return getAthletes().map((athlete) => ({
+  const all = getAthletes();
+  const list =
+    process.env.FULL_BUILD === '1'
+      ? all
+      : all.filter((a) => a.hasDetailedCard || a.resultCount >= 4).slice(0, 1850);
+  return list.map((athlete) => ({
     params: { slug: athlete.id },
     props: { athlete },
   }));
