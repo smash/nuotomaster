@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge.astro';
+import { getMeta } from '../lib/data';
+
+const meta = getMeta();
+const exportsList = [
+  {
+    id: 'meets',
+    title: 'Manifestazioni (Vasca + Acque Libere)',
+    count: meta.counts.meets,
+    desc: 'Calendario unificato con date ISO, località, regione, vasca 25/50 m, settore, stato iscrizioni e programma gare.',
+  },
+  {
+    id: 'clubs',
+    title: 'Società Master',
+    count: meta.counts.clubs,
+    desc: 'Elenco società normalizzate con alias, numero atleti, medagliere e posizioni nelle classifiche storiche.',
+  },
+  {
+    id: 'rankings',
+    title: 'Indice Classifiche',
+    count: meta.counts.rankings,
+    desc: 'Metadati di tutte le classifiche (Supermaster, Ironmaster, Individuali, Società, Acque Libere, Archivio 2023).',
+  },
+  {
+    id: 'documents',
+    title: 'Documenti PDF indicizzati',
+    count: meta.counts.documents,
+    desc: 'Catalogo completo di locandine, regolamenti e risultati PDF collegati alle manifestazioni.',
+  },
+  {
+    id: 'glossary',
+    title: 'Glossario Nuoto Master',
+    count: 15,
+    desc: 'Dizionario strutturato delle sigle ufficiali (stili, categorie, esiti, punteggi FIN).',
+  },
+];
+---
+<BaseLayout
+  title="Open Data Hub — Export JSON & CSV"
+  description="Scarica gratuitamente in formato JSON o CSV i dataset normalizzati del nuoto master italiano (UTF-8, tempi in centesimi, zero codici FIN personali)."
+>
+  <section class="rounded-2xl bg-night text-white p-6 sm:p-8 shadow-lg">
+    <p class="text-xs font-semibold uppercase tracking-widest text-action mb-1">Open Data · MIT Code · UTF-8</p>
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Open Data Hub</h1>
+    <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-2xl">
+      Tutti i dataset estratti e normalizzati sono accessibili in formato aperto <strong>JSON</strong> e <strong>CSV</strong> per allenatori, società, ricercatori e sviluppatori. Nessun codice FIN personale è esposto.
+    </p>
+  </section>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {exportsList.map((d) => (
+      <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-display text-lg font-bold">{d.title}</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 text-xs font-bold tabular-nums">
+              {d.count.toLocaleString('it-IT')} record
+            </span>
+          </div>
+          <p class="text-sm text-muted dark:text-slate-400">{d.desc}</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a
+            href={`/api/export/${d.id}.json`}
+            download={`nuotomaster-${d.id}.json`}
+            class="min-h-[44px] px-4 inline-flex items-center rounded-xl bg-pool text-white font-display font-bold text-xs hover:bg-sky-700"
+          >
+            Scarica JSON
+          </a>
+          <button
+            type="button"
+            data-csv-id={d.id}
+            class="csv-dl-btn min-h-[44px] px-4 inline-flex items-center rounded-xl bg-action text-night font-display font-bold text-xs hover:bg-orange-400"
+          >
+            Scarica CSV
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <ProvenanceBadge source="scripts/extract_data.py -> data/*.json" updatedAt={meta.snapshotDate} />
+
+  <script is:inline>
+    (function () {
+      function toCsv(rows) {
+        if (!Array.isArray(rows) || !rows.length) return '';
+        const keys = Array.from(new Set(rows.flatMap((r) => Object.keys(r))));
+        const esc = (v) => {
+          const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+          return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        return [keys.join(','), ...rows.map((r) => keys.map((k) => esc(r[k])).join(','))].join('\n');
+      }
+      document.querySelectorAll('.csv-dl-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-csv-id');
+          const res = await fetch(`/api/export/${id}.json`);
+          const data = await res.json();
+          const blob = new Blob([toCsv(data)], { type: 'text/csv;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `nuotomaster-${id}.csv`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

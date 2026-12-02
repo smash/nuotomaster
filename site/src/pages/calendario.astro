@@ -5,6 +5,7 @@ import { getMeets, getMeta, formatDateIt } from '../lib/data';
 
 const meta = getMeta();
 const meets = getMeets();
+const regions = Array.from(new Set(meets.map((m) => m.region).filter(Boolean) as string[])).sort();
 
 // Group by YYYY-MM for month view
 const byMonth = new Map<string, typeof meets>();
@@ -37,7 +38,7 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
       id="cal-q"
       type="search"
       aria-label="Cerca gara o città"
-      placeholder="Cerca per città o nome trofeo (es. Rovigo, Livorno, Riccione)..."
+      placeholder="Cerca per città, regione o nome trofeo (es. Rovigo, Livorno, Sicilia)..."
       class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 text-sm"
     />
     <div class="flex flex-wrap gap-2">
@@ -53,6 +54,14 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
         <button type="button" data-cp="risultati" class="cp-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Con risultati</button>
       </div>
     </div>
+    {regions.length > 0 && (
+      <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Filtra per regione">
+        <button type="button" data-cr="all" class="cr-chip shrink-0 min-h-[38px] px-3 rounded-full text-xs font-bold bg-pool text-white">Tutte le regioni</button>
+        {regions.map((reg) => (
+          <button type="button" data-cr={reg} class="cr-chip shrink-0 min-h-[38px] px-3 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">{reg}</button>
+        ))}
+      </div>
+    )}
   </div>
 
   <p id="cal-empty" class="hidden mt-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-sm text-muted dark:text-slate-400">
@@ -66,8 +75,9 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
         class="cal-card rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3"
         data-ambito={m.ambito}
         data-pool={m.poolLength ? String(m.poolLength) : ''}
+        data-region={m.region || ''}
         data-hasres={m.hasResults ? '1' : '0'}
-        data-q={`${m.name} ${m.city || ''} ${m.sector || ''}`.toLowerCase()}
+        data-q={`${m.name} ${m.city || ''} ${m.region || ''} ${m.sector || ''}`.toLowerCase()}
       >
         <div>
           <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
@@ -108,13 +118,14 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
               class="cal-row py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
               data-ambito={m.ambito}
               data-pool={m.poolLength ? String(m.poolLength) : ''}
+              data-region={m.region || ''}
               data-hasres={m.hasResults ? '1' : '0'}
-              data-q={`${m.name} ${m.city || ''} ${m.sector || ''}`.toLowerCase()}
+              data-q={`${m.name} ${m.city || ''} ${m.region || ''} ${m.sector || ''}`.toLowerCase()}
             >
               <div>
                 <span class="text-xs font-bold text-pool dark:text-sky-300 tabular-nums mr-2">{formatDateIt(m.dateStart)}</span>
                 <a href={`/gara/${m.id}`} class="font-display font-bold hover:text-pool hover:underline">{m.name}</a>
-                <span class="text-xs text-muted dark:text-slate-400 ml-2">{m.city || ''}</span>
+                <span class="text-xs text-muted dark:text-slate-400 ml-2">{m.city || ''}{m.region ? ` (${m.region})` : ''}</span>
               </div>
               <div class="flex items-center gap-3 text-xs">
                 {m.hasResults && <span class="font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">{m.resultCount} ris.</span>}
@@ -135,7 +146,7 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
       const monthEl = document.getElementById('cal-month-view');
       const emptyEl = document.getElementById('cal-empty');
       const qInp = document.getElementById('cal-q');
-      let fA = 'all', fP = 'all', fQ = '';
+      let fA = 'all', fP = 'all', fR = 'all', fQ = '';
 
       document.querySelectorAll('.cal-view-btn').forEach((b) => {
         b.addEventListener('click', () => {
@@ -153,11 +164,12 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
 
       function matches(el) {
         const okA = fA === 'all' || el.dataset.ambito === fA;
+        const okR = fR === 'all' || el.dataset.region === fR;
         const okP =
           fP === 'all' ||
           (fP === 'risultati' ? el.dataset.hasres === '1' : el.dataset.pool === fP);
         const okQ = !fQ || (el.dataset.q || '').includes(fQ);
-        return okA && okP && okQ;
+        return okA && okR && okP && okQ;
       }
 
       function apply() {
@@ -187,14 +199,15 @@ const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(
           list.forEach((x) => {
             const act = x.getAttribute(attr) === v;
             x.className = act
-              ? `${sel.slice(1)} shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white`
-              : `${sel.slice(1)} shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700`;
+              ? `${sel.slice(1)} shrink-0 min-h-[38px] px-3 rounded-full text-xs font-bold bg-pool text-white`
+              : `${sel.slice(1)} shrink-0 min-h-[38px] px-3 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700`;
           });
           apply();
         }));
       }
       bind('.ca-chip', 'data-ca', (v) => (fA = v));
       bind('.cp-chip', 'data-cp', (v) => (fP = v));
+      bind('.cr-chip', 'data-cr', (v) => (fR = v));
       qInp?.addEventListener('input', () => { fQ = qInp.value.trim().toLowerCase(); apply(); });
     })();
   </script>

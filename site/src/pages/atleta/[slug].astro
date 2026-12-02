@@ -41,6 +41,17 @@ for (const [ev, list] of byEvent.entries()) {
 }
 const chartEvents = Object.keys(chartSeries);
 
+// Peak FIN points per stroke (SL, DO, RA, FA, MI) for multi-stroke radar profile
+const strokeBest: Record<string, number> = {};
+for (const r of results) {
+  if (r.ambito !== 'vasca' || r.points == null) continue;
+  const st = r.eventCode.slice(-2);
+  if (['SL', 'DO', 'RA', 'FA', 'MI'].includes(st)) {
+    strokeBest[st] = Math.max(strokeBest[st] || 0, r.points);
+  }
+}
+const hasRadar = Object.keys(strokeBest).length >= 3;
+
 const desc = [
   athlete.currentCategory ? `Categoria ${athlete.currentCategory}` : null,
   athlete.clubName ? athlete.clubName : null,
@@ -106,6 +117,13 @@ const desc = [
         >
           Confronta con…
         </a>
+        <button
+          id="share-athlete-btn"
+          type="button"
+          class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-xl border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 font-display font-bold text-sm hover:border-pool transition-colors"
+        >
+          Condividi
+        </button>
       </div>
     </div>
   </section>
@@ -169,6 +187,23 @@ const desc = [
         <canvas id="progress-chart" aria-label="Grafico andamento tempi per stagione"></canvas>
       </div>
       <script id="chart-data" type="application/json" set:html={JSON.stringify(chartSeries)} />
+    </section>
+  )}
+
+  <!-- MULTI-STROKE RADAR PROFILE -->
+  {hasRadar && (
+    <section class="mt-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div>
+          <h2 class="font-display text-xl font-bold">Profilo Multistile (Punti FIN)</h2>
+          <p class="text-xs text-muted dark:text-slate-400">Miglior punteggio tabellare FIN raggiunto per stile (SL, DO, RA, FA, MI).</p>
+        </div>
+        <a href="/calcolatore" class="text-xs font-bold text-pool dark:text-sky-300 hover:underline">Simula nuovi obiettivi nel Race Lab →</a>
+      </div>
+      <div class="relative h-64 max-w-md mx-auto">
+        <canvas id="radar-chart" aria-label="Profilo radar multistile punti FIN"></canvas>
+      </div>
+      <script id="radar-data" type="application/json" set:html={JSON.stringify(strokeBest)} />
     </section>
   )}
 
@@ -365,5 +400,61 @@ const desc = [
         });
       }
     }
+
+    // Multi-stroke Radar Chart
+    const radarDataEl = document.getElementById('radar-data');
+    const radarCanvas = document.getElementById('radar-chart') as HTMLCanvasElement | null;
+    if (radarDataEl && radarCanvas) {
+      const sb = JSON.parse(radarDataEl.textContent || '{}');
+      const labels = ['SL', 'DO', 'RA', 'FA', 'MI'].filter((k) => sb[k] != null);
+      if (labels.length >= 3) {
+        import('chart.js/auto').then(({ default: Chart }) => {
+          const isDark = document.documentElement.classList.contains('dark');
+          new Chart(radarCanvas, {
+            type: 'radar',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Miglior punteggio FIN',
+                data: labels.map((k) => sb[k]),
+                borderColor: '#0B5FA5',
+                backgroundColor: 'rgba(11,95,165,0.22)',
+                pointBackgroundColor: '#FF8A3D',
+                pointRadius: 4,
+              }],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                r: {
+                  suggestedMin: 500,
+                  suggestedMax: 1000,
+                  ticks: { color: isDark ? '#cbd5e1' : '#4A6178', backdropColor: 'transparent' },
+                  grid: { color: isDark ? 'rgba(148,163,184,0.2)' : 'rgba(15,23,42,0.1)' },
+                  pointLabels: { color: isDark ? '#f1f5f9' : '#0B1F33', font: { weight: 'bold' } },
+                },
+              },
+            },
+          });
+        });
+      }
+    }
+
+    // Share button (Web Share API + Clipboard fallback)
+    const shareBtn = document.getElementById('share-athlete-btn');
+    shareBtn?.addEventListener('click', async () => {
+      const shareData = { title: document.title, url: location.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(location.href);
+          shareBtn.textContent = 'Link copiato ✓';
+          setTimeout(() => (shareBtn.textContent = 'Condividi'), 2000);
+        }
+      } catch {}
+    });
   </script>
 </BaseLayout>

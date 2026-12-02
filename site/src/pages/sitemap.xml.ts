@@ -10,6 +10,8 @@ export const GET: APIRoute = () => {
     '/archivio',
     '/glossario',
     '/confronta',
+    '/calcolatore',
+    '/dati',
     '/classifiche/supermaster',
     '/classifiche/ironmaster',
     '/classifiche/extra',

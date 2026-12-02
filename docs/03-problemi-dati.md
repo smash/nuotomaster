@@ -1,10 +1,10 @@
 # PASSO 3 — Report estrazione, validazione `<pre>` e problemi dati
 
-- **Data estrazione**: 2026-12-01 16:44 UTC
+- **Data estrazione**: 2026-12-02 00:42 UTC
 - **Atleti normalizzati**: 14060 (di cui 868 con scheda individuale completa; nessun codice FIN esposto nei JSON o negli URL)
 - **Società normalizzate**: 891
 - **Manifestazioni**: 201
-- **Risultati individuali estratti**: 47663 (tutti i tempi convertiti in centesimi interi `timeCs` + stringa `timeRaw`)
+- **Risultati individuali estratti**: 46260 (tutti i tempi convertiti in centesimi interi `timeCs` + stringa `timeRaw`)
 - **Classifiche**: 72 (incluse le 16 classifiche `Clasxtra01` marcate esplicitamente come **Archivio 2023**)
 - **Documenti PDF indicizzati**: 329
 

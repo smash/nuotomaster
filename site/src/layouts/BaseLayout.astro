@@ -26,8 +26,9 @@ const path = Astro.url.pathname;
 const navLinks = [
   { href: '/calendario', label: 'Calendario' },
   { href: '/classifiche', label: 'Classifiche' },
+  { href: '/calcolatore', label: 'Race Lab' },
   { href: '/archivio', label: 'Archivio' },
-  { href: '/glossario', label: 'Glossario' },
+  { href: '/dati', label: 'Open Data' },
 ];
 ---
 <!DOCTYPE html>
@@ -122,6 +123,16 @@ const navLinks = [
       </nav>
 
       <div class="flex items-center gap-1.5">
+        <button
+          id="open-cmdk-btn"
+          type="button"
+          class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-night dark:text-slate-100 hover:border-pool transition-colors inline-flex items-center gap-1.5"
+          aria-label="Ricerca rapida globale (Ctrl+K)"
+        >
+          <span aria-hidden="true">⌕</span>
+          <span class="hidden sm:inline">Cerca</span>
+          <kbd class="hidden md:inline-block text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-muted">⌘K</kbd>
+        </button>
         <button
           id="open-glossary-btn"
           type="button"
@@ -245,6 +256,92 @@ const navLinks = [
       backdrop?.addEventListener('click', () => toggle(false));
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) toggle(false);
+      });
+    })();
+  </script>
+
+  <!-- Global Command Palette (⌘K / Ctrl+K) -->
+  <div id="cmdk-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-24 px-4" role="dialog" aria-modal="true" aria-label="Ricerca rapida globale">
+    <div id="cmdk-backdrop" class="fixed inset-0 bg-night/65 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-2 px-4 border-b border-slate-200 dark:border-slate-800">
+        <span class="text-muted text-lg" aria-hidden="true">⌕</span>
+        <input id="cmdk-input" type="search" autocomplete="off" placeholder="Cerca atleta, società, gara, città o strumento..." class="w-full min-h-[52px] bg-transparent text-sm sm:text-base focus:outline-none text-night dark:text-white" />
+        <button id="cmdk-close" type="button" class="min-w-[36px] min-h-[36px] rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-700">ESC</button>
+      </div>
+      <div id="cmdk-list" class="max-h-[360px] overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800 text-sm"></div>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      const modal = document.getElementById('cmdk-modal');
+      const inp = document.getElementById('cmdk-input');
+      const list = document.getElementById('cmdk-list');
+      const openBtn = document.getElementById('open-cmdk-btn');
+      const closeBtn = document.getElementById('cmdk-close');
+      const backdrop = document.getElementById('cmdk-backdrop');
+      const quickTools = [
+        { n: 'Race Pace Lab — Calcolatore Passaggi & Punti FIN', sub: 'Simulatore split 25/50m + punteggi FIN', url: '/calcolatore', t: 'Tool' },
+        { n: 'Confronta due atleti', sub: 'Confronto gara per gara in centesimi', url: '/confronta', t: 'Tool' },
+        { n: 'Calendario Gare (Vasca & Acque libere)', sub: 'Filtri per regione, vasca e ambito', url: '/calendario', t: 'Sezione' },
+        { n: 'Hub Classifiche', sub: 'Supermaster, Ironmaster, Individuali, Acque libere', url: '/classifiche', t: 'Sezione' },
+        { n: 'Open Data Hub (JSON & CSV)', sub: 'Scarica i dataset normalizzati', url: '/dati', t: 'Data' },
+      ];
+      let cache = null;
+      function setOpen(show) {
+        if (!modal) return;
+        modal.classList.toggle('hidden', !show);
+        modal.classList.toggle('flex', show);
+        if (show) {
+          inp.value = '';
+          render(quickTools);
+          setTimeout(() => inp.focus(), 20);
+        }
+      }
+      function render(items) {
+        if (!list) return;
+        if (!items.length) {
+          list.innerHTML = '<div class="p-4 text-muted">Nessun risultato trovato.</div>';
+          return;
+        }
+        list.innerHTML = items.slice(0, 10).map((it) => `
+          <a href="${it.url}" class="flex items-center justify-between gap-3 px-4 py-3 min-h-[48px] hover:bg-surface dark:hover:bg-slate-800">
+            <div class="min-w-0">
+              <div class="font-semibold truncate">${it.n}</div>
+              ${it.sub ? `<div class="text-xs text-muted dark:text-slate-400 truncate">${it.sub}</div>` : ''}
+            </div>
+            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/60 dark:text-sky-200">${it.t}</span>
+          </a>`).join('');
+      }
+      openBtn?.addEventListener('click', () => setOpen(true));
+      closeBtn?.addEventListener('click', () => setOpen(false));
+      backdrop?.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          setOpen(modal?.classList.contains('hidden'));
+        } else if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          setOpen(false);
+        }
+      });
+      inp?.addEventListener('input', async () => {
+        const q = inp.value.trim().toLowerCase();
+        if (q.length < 2) { render(quickTools); return; }
+        if (!cache) cache = await fetch('/search-index.json').then((r) => r.json());
+        const hits = [];
+        for (const it of quickTools) {
+          if (it.n.toLowerCase().includes(q) || it.sub.toLowerCase().includes(q)) hits.push(it);
+        }
+        for (const [arr, tag] of [[cache.athletes, 'Atleta'], [cache.clubs, 'Società'], [cache.meets, 'Gara']]) {
+          for (const it of arr) {
+            if (it.n.toLowerCase().includes(q) || (it.sub && it.sub.toLowerCase().includes(q))) {
+              hits.push({ n: it.n, sub: it.sub, url: it.url, t: tag });
+              if (hits.length >= 10) break;
+            }
+          }
+          if (hits.length >= 10) break;
+        }
+        render(hits);
       });
     })();
   </script>

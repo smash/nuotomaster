@@ -1,0 +1,42 @@
+name: CI — Data Tests & Astro Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python unit & data-integrity tests
+        run: python3 -m unittest discover -s tests -v
+
+  build-site:
+    needs: test-data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: site/package-lock.json
+      - name: Install dependencies
+        working-directory: site
+        run: npm ci
+      - name: Build Astro static site & Pagefind index
+        working-directory: site
+        run: npm run build
+      - name: Verify key static artifacts
+        run: |
+          test -f site/dist/index.html
+          test -f site/dist/sitemap.xml
+          test -f site/dist/calcolatore/index.html
+          test -f site/dist/dati/index.html
+          test -d site/dist/pagefind

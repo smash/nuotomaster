@@ -1,0 +1,230 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge.astro';
+import { getMeta } from '../lib/data';
+
+const meta = getMeta();
+---
+<BaseLayout
+  title="Race Pace Lab — Calcolatore Passaggi & Punti FIN"
+  description="Calcola in tempo reale i passaggi gara ogni 50/100m (Even, Negative e Positive split) e i punti tabellari FIN Master."
+>
+  <section class="rounded-2xl bg-night text-white p-6 sm:p-8 shadow-lg">
+    <p class="text-xs font-semibold uppercase tracking-widest text-action mb-1">Race Pace Lab · Offline Ready</p>
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Passaggi gara &amp; Punti FIN</h1>
+    <p class="mt-2 text-slate-300 text-sm sm:text-base max-w-2xl">
+      Progetta la tua strategia di gara a bordo vasca: inserisci tempo obiettivo, distanza e profilo di ritmo per ottenere i passaggi esatti al centesimo e il punteggio tabellare FIN.
+    </p>
+  </section>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-2">
+    <!-- SPLIT PACER -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <h2 class="font-display text-2xl font-bold mb-1">Simulatore Passaggi (Split Pacer)</h2>
+      <p class="text-xs text-muted dark:text-slate-400 mb-4">Calcolo esatto in centesimi per vasca 25 m o 50 m.</p>
+
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <label for="sp-dist" class="block text-xs font-bold text-muted dark:text-slate-400 mb-1">Distanza</label>
+          <select id="sp-dist" class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 font-semibold">
+            <option value="100">100 m</option>
+            <option value="200" selected>200 m</option>
+            <option value="400">400 m</option>
+            <option value="800">800 m</option>
+            <option value="1500">1500 m</option>
+          </select>
+        </div>
+        <div>
+          <label for="sp-time" class="block text-xs font-bold text-muted dark:text-slate-400 mb-1">Tempo obiettivo (MM.SS.CC)</label>
+          <input id="sp-time" type="text" value="02.24.00" class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 font-display font-bold tabular-nums" />
+        </div>
+      </div>
+
+      <div class="mt-3">
+        <span class="block text-xs font-bold text-muted dark:text-slate-400 mb-1.5">Strategia di ritmo</span>
+        <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Strategia di ritmo">
+          <button type="button" data-strat="even" class="strat-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white">Even Split (costante)</button>
+          <button type="button" data-strat="negative" class="strat-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Negative Split (in progressione)</button>
+          <button type="button" data-strat="positive" class="strat-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Positive Split (partenza forte)</button>
+        </div>
+      </div>
+
+      <div id="sp-summary" class="mt-4 grid grid-cols-2 gap-3">
+        <div class="rounded-xl bg-surface dark:bg-slate-800 p-3">
+          <div class="text-xs text-muted dark:text-slate-400">Passo medio / 100 m</div>
+          <div id="sp-pace100" class="font-display text-2xl font-extrabold text-pool dark:text-sky-300 tabular-nums">—</div>
+        </div>
+        <div class="rounded-xl bg-surface dark:bg-slate-800 p-3">
+          <div class="text-xs text-muted dark:text-slate-400">Passo medio / 50 m</div>
+          <div id="sp-pace50" class="font-display text-2xl font-extrabold tabular-nums">—</div>
+        </div>
+      </div>
+
+      <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase text-muted dark:text-slate-300">
+            <tr>
+              <th class="px-3 py-2.5">Passaggio</th>
+              <th class="px-3 py-2.5 text-right">Parziale</th>
+              <th class="px-3 py-2.5 text-right">Cumulativo</th>
+              <th class="px-3 py-2.5 w-28">Ritmo</th>
+            </tr>
+          </thead>
+          <tbody id="sp-body" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FIN POINTS CALCULATOR -->
+    <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+      <h2 class="font-display text-2xl font-bold mb-1">Calcolatore Punti FIN Master</h2>
+      <p class="text-xs text-muted dark:text-slate-400 mb-4">Formula ufficiale FIN: <code>(Tempo Base / Tempo Nuotato) × 1000</code>.</p>
+
+      <div class="grid grid-cols-2 gap-3 text-sm">
+        <div>
+          <label for="fin-tb" class="block text-xs font-bold text-muted dark:text-slate-400 mb-1">Tempo Base TB (MM.SS.CC)</label>
+          <input id="fin-tb" type="text" value="00.53.80" class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 font-display font-bold tabular-nums" />
+        </div>
+        <div>
+          <label for="fin-time" class="block text-xs font-bold text-muted dark:text-slate-400 mb-1">Tuo tempo (MM.SS.CC)</label>
+          <input id="fin-time" type="text" value="01.04.50" class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 font-display font-bold tabular-nums" />
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-2xl bg-pool text-white p-5 flex items-center justify-between gap-4">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-sky-200 font-semibold">Punteggio stimato</div>
+          <div id="fin-score" class="font-display text-4xl sm:text-5xl font-extrabold tabular-nums mt-1">834.11</div>
+        </div>
+        <div id="fin-tier" class="px-3 py-1.5 rounded-xl bg-action text-night font-display font-bold text-xs">
+          Ottimo livello
+        </div>
+      </div>
+
+      <h3 class="font-display text-base font-bold mt-6 mb-2">Tempi obiettivo dal Tempo Base inserito</h3>
+      <div id="fin-targets" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm"></div>
+    </section>
+  </div>
+
+  <ProvenanceBadge source="Formula ufficiale FIN Master (calcolo locale client-side)" updatedAt={meta.snapshotDate} />
+
+  <script is:inline>
+    (function () {
+      function parseCs(str) {
+        const s = String(str || '').trim().replace(/['’:]/g, '.');
+        const parts = s.split('.').map(Number);
+        if (parts.some(Number.isNaN)) return null;
+        if (parts.length === 3) return (parts[0] * 60 + parts[1]) * 100 + parts[2];
+        if (parts.length === 2) return parts[0] * 100 + parts[1];
+        return null;
+      }
+      function fmtCs(cs) {
+        if (!cs || cs <= 0) return '—';
+        const r = Math.round(cs);
+        const totS = Math.floor(r / 100);
+        const remC = r % 100;
+        const m = Math.floor(totS / 60);
+        const s = totS % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return m > 0 ? `${m}'${pad(s)}.${pad(remC)}` : `${pad(s)}.${pad(remC)}`;
+      }
+
+      // Split pacer
+      let strat = 'even';
+      const spDist = document.getElementById('sp-dist');
+      const spTime = document.getElementById('sp-time');
+      const spBody = document.getElementById('sp-body');
+      const sp100 = document.getElementById('sp-pace100');
+      const sp50 = document.getElementById('sp-pace50');
+
+      function calcSplits() {
+        const dist = Number(spDist.value);
+        const totalCs = parseCs(spTime.value);
+        if (!totalCs) {
+          spBody.innerHTML = '<tr><td colspan="4" class="p-4 text-muted">Inserisci un tempo valido (es. 02.24.00)</td></tr>';
+          return;
+        }
+        const step = dist >= 800 ? 100 : 50;
+        const n = dist / step;
+        sp100.textContent = fmtCs((totalCs / dist) * 100);
+        sp50.textContent = fmtCs((totalCs / dist) * 50);
+
+        // Compute weights for even / negative / positive split
+        const weights = [];
+        for (let i = 0; i < n; i++) {
+          const frac = n === 1 ? 0 : i / (n - 1) - 0.5; // -0.5 .. +0.5
+          if (strat === 'negative') weights.push(1 - frac * 0.06); // starts slightly slower, finishes faster
+          else if (strat === 'positive') weights.push(1 + frac * 0.06); // starts faster
+          else weights.push(1);
+        }
+        const wSum = weights.reduce((a, b) => a + b, 0);
+        const splits = weights.map((w) => (totalCs * w) / wSum);
+        const maxS = Math.max(...splits);
+
+        let cum = 0;
+        spBody.innerHTML = splits
+          .map((sp, i) => {
+            cum += sp;
+            const pct = Math.max(25, Math.round((sp / maxS) * 100));
+            return `<tr>
+              <td class="px-3 py-2 font-display font-bold text-pool dark:text-sky-300">${(i + 1) * step} m</td>
+              <td class="px-3 py-2 text-right font-semibold">${fmtCs(sp)}</td>
+              <td class="px-3 py-2 text-right font-display font-bold">${fmtCs(cum)}</td>
+              <td class="px-3 py-2"><div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full bg-action rounded-full" style="width:${pct}%"></div></div></td>
+            </tr>`;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('.strat-chip').forEach((b) => {
+        b.addEventListener('click', () => {
+          strat = b.getAttribute('data-strat');
+          document.querySelectorAll('.strat-chip').forEach((x) => {
+            const act = x.getAttribute('data-strat') === strat;
+            x.className = act
+              ? 'strat-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white'
+              : 'strat-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700';
+          });
+          calcSplits();
+        });
+      });
+      spDist.addEventListener('change', calcSplits);
+      spTime.addEventListener('input', calcSplits);
+
+      // FIN points calculator
+      const finTb = document.getElementById('fin-tb');
+      const finTime = document.getElementById('fin-time');
+      const finScore = document.getElementById('fin-score');
+      const finTier = document.getElementById('fin-tier');
+      const finTargets = document.getElementById('fin-targets');
+
+      function calcFin() {
+        const tb = parseCs(finTb.value);
+        const tm = parseCs(finTime.value);
+        if (!tb || !tm) {
+          finScore.textContent = '—';
+          return;
+        }
+        const pts = (tb / tm) * 1000;
+        finScore.textContent = pts.toFixed(2);
+        finTier.textContent = pts >= 950 ? 'Livello Elite' : pts >= 850 ? 'Fascia Podio' : pts >= 750 ? 'Ottimo livello' : 'In crescita';
+
+        const goals = [700, 750, 800, 850, 900, 950];
+        finTargets.innerHTML = goals
+          .map((g) => {
+            const needed = (tb * 1000) / g;
+            return `<div class="rounded-xl bg-surface dark:bg-slate-800 p-3 flex items-center justify-between">
+              <span class="text-xs font-bold text-pool dark:text-sky-300">${g} pt</span>
+              <span class="font-display font-bold tabular-nums">${fmtCs(needed)}</span>
+            </div>`;
+          })
+          .join('');
+      }
+      finTb.addEventListener('input', calcFin);
+      finTime.addEventListener('input', calcFin);
+
+      calcSplits();
+      calcFin();
+    })();
+  </script>
+</BaseLayout>

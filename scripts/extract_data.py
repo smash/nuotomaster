@@ -199,6 +199,67 @@ def decode_ddmm_date(ddmm, season_year):
     year = int(season_year) - 1 if month >= 10 else int(season_year)
     return f"{year:04d}-{month:02d}-{day:02d}"
 
+IT_MONTHS = {
+    "gen": 1, "feb": 2, "mar": 3, "apr": 4, "mag": 5, "giu": 6,
+    "lug": 7, "ago": 8, "set": 9, "ott": 10, "nov": 11, "dic": 12,
+}
+
+def decode_it_day_month(raw, season_year):
+    """Convert Italian short date like '24 lug' + '2026' -> '2026-07-24'."""
+    m = re.match(r"^(\d{1,2})\s+([a-z]{3})", clean_text(raw).lower())
+    if not m:
+        return None
+    day = int(m.group(1))
+    month = IT_MONTHS.get(m.group(2))
+    if not month or not (1 <= day <= 31):
+        return None
+    return f"{int(season_year):04d}-{month:02d}-{day:02d}"
+
+CITY_TO_REGION = {
+    "milano": "Lombardia", "brescia": "Lombardia", "bergamo": "Lombardia", "monza": "Lombardia",
+    "como": "Lombardia", "varese": "Lombardia", "pavia": "Lombardia", "cremona": "Lombardia",
+    "mantova": "Lombardia", "lecco": "Lombardia", "lodi": "Lombardia", "salo": "Lombardia",
+    "san donato": "Lombardia", "desenzano": "Lombardia", "legnano": "Lombardia", "seregno": "Lombardia",
+    "padova": "Veneto", "verona": "Veneto", "venezia": "Veneto", "vicenza": "Veneto",
+    "treviso": "Veneto", "rovigo": "Veneto", "belluno": "Veneto", "spresiano": "Veneto",
+    "caorle": "Veneto", "monastier": "Veneto", "jesolo": "Veneto", "mestre": "Veneto",
+    "roma": "Lazio", "latina": "Lazio", "rieti": "Lazio", "viterbo": "Lazio", "frosinone": "Lazio",
+    "anguillara": "Lazio", "ostia": "Lazio", "civitavecchia": "Lazio",
+    "firenze": "Toscana", "livorno": "Toscana", "pisa": "Toscana", "piombino": "Toscana",
+    "grosseto": "Toscana", "follonica": "Toscana", "baratti": "Toscana", "quercianella": "Toscana",
+    "isola del giglio": "Toscana", "siena": "Toscana", "lucca": "Toscana", "prato": "Toscana",
+    "pistoia": "Toscana", "arezzo": "Toscana", "viareggio": "Toscana",
+    "bologna": "Emilia-Romagna", "riccione": "Emilia-Romagna", "rimini": "Emilia-Romagna",
+    "cattolica": "Emilia-Romagna", "ravenna": "Emilia-Romagna", "modena": "Emilia-Romagna",
+    "parma": "Emilia-Romagna", "ferrara": "Emilia-Romagna", "forli": "Emilia-Romagna", "faenza": "Emilia-Romagna",
+    "torino": "Piemonte", "novara": "Piemonte", "asti": "Piemonte", "cuneo": "Piemonte", "biella": "Piemonte",
+    "genova": "Liguria", "savona": "Liguria", "imperia": "Liguria", "la spezia": "Liguria",
+    "sestri levante": "Liguria", "san terenzo": "Liguria", "s. terenzo": "Liguria", "camogli": "Liguria", "lavagna": "Liguria",
+    "napoli": "Campania", "salerno": "Campania", "castellabate": "Campania", "vietri": "Campania", "caserta": "Campania",
+    "bari": "Puglia", "bisceglie": "Puglia", "trani": "Puglia", "taranto": "Puglia", "modugno": "Puglia",
+    "margherita di savoia": "Puglia", "lecce": "Puglia", "brindisi": "Puglia",
+    "palermo": "Sicilia", "catania": "Sicilia", "milazzo": "Sicilia", "avola": "Sicilia",
+    "trapani": "Sicilia", "donnalucata": "Sicilia", "ragusa": "Sicilia", "brolo": "Sicilia", "siracusa": "Sicilia",
+    "cagliari": "Sardegna", "porto torres": "Sardegna", "pula": "Sardegna", "nora": "Sardegna",
+    "villasimius": "Sardegna", "torregrande": "Sardegna", "masua": "Sardegna", "cala sapone": "Sardegna", "tortoli": "Sardegna",
+    "trieste": "Friuli-Venezia Giulia", "barcola": "Friuli-Venezia Giulia", "lignano": "Friuli-Venezia Giulia", "udine": "Friuli-Venezia Giulia",
+    "ancona": "Marche", "pesaro": "Marche", "fano": "Marche", "senigallia": "Marche",
+    "trento": "Trentino-Alto Adige", "bolzano": "Trentino-Alto Adige", "rovereto": "Trentino-Alto Adige",
+    "crotone": "Calabria", "praia a mare": "Calabria", "cirella": "Calabria", "siderno": "Calabria",
+    "sellia marina": "Calabria", "trebisacce": "Calabria", "le castella": "Calabria", "melito": "Calabria", "torremezzo": "Calabria",
+    "maratea": "Basilicata", "policoro": "Basilicata", "potenza": "Basilicata",
+    "termoli": "Molise", "pescara": "Abruzzo", "perugia": "Umbria", "spoleto": "Umbria",
+}
+
+def infer_region(city_or_name):
+    if not city_or_name:
+        return None
+    s = unicodedata.normalize("NFKD", clean_text(city_or_name)).encode("ascii", "ignore").decode("ascii").lower()
+    for key, reg in CITY_TO_REGION.items():
+        if key in s:
+            return reg
+    return None
+
 # ---------------------------------------------------------------------------
 # <pre> parsers (tested on 5 diverse pages first!)
 # ---------------------------------------------------------------------------
@@ -605,7 +666,7 @@ def main():
     seen_result_keys = set()
 
     def add_result(rec):
-        key = (rec["ambito"], rec["season"], rec["meetId"], rec["athleteId"], rec["eventCode"], rec["timeCs"], rec["date"])
+        key = (rec["ambito"], rec["season"], rec["athleteId"], rec["eventCode"], rec["timeCs"], rec["date"])
         if key in seen_result_keys:
             return
         seen_result_keys.add(key)
@@ -721,7 +782,7 @@ def main():
             "season": "2027",
             "name": name,
             "city": city,
-            "region": None,
+            "region": infer_region(f"{city or ''} {name}"),
             "dateStart": date_start,
             "dateEnd": date_start,
             "registrationDeadline": deadline,
@@ -757,7 +818,7 @@ def main():
             "season": "2026",
             "name": name,
             "city": city,
-            "region": None,
+            "region": infer_region(f"{city or ''} {name}"),
             "dateStart": date_start,
             "dateEnd": date_start,
             "registrationDeadline": None,
@@ -884,7 +945,7 @@ def main():
                     "season": season_yr,
                     "meetId": None,
                     "meetName": tds[1],
-                    "date": f"{season_yr} ({tds[0]})",
+                    "date": decode_it_day_month(tds[0], season_yr) or f"{season_yr} ({tds[0]})",
                     "city": tds[1],
                     "athleteId": aid,
                     "athleteName": athletes[aid]["name"],
