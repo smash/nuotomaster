@@ -38,6 +38,9 @@ const navLinks = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
+  <meta name="theme-color" content="#0B5FA5" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="canonical" href={canonicalUrl} />
 
   <!-- Open Graph / WhatsApp & Social -->
@@ -343,6 +346,9 @@ const navLinks = [
         }
         render(hits);
       });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+      }
     })();
   </script>
 </body>

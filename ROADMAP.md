@@ -25,3 +25,16 @@ Right now the repository proves the end-to-end architecture on a verified snapsh
 - **Italian & European Master Record Overlays**: compare any swimmer's personal best and progression curve against official Italian and European category records.
 - **Dynamic Social Scorecards (OG PNGs)**: auto-generated shareable result cards for WhatsApp/Instagram when a swimmer sets a new personal best or podiums at a meet.
 - **Public Open-Data & SQLite / DuckDB Exports**: downloadable `.sqlite` and `.parquet` snapshots alongside JSON/CSV on `/dati` for sports analysts and university researchers.
+
+---
+
+## 3. Next-Gen Platform, Performance & Security Architecture
+
+Built to be **zero-backend, edge-first, progressive, and privacy-by-design**:
+
+- **Installable Offline-First PWA** *(already shipped in `manifest.webmanifest` + `sw.js`)*: Stale-While-Revalidate Service Worker caching so Race Pace Lab, calendars, and athlete pages work offline inside pools with zero cellular reception.
+- **Edge-First Global Delivery + Strict Security Headers** *(already shipped in `site/public/_headers`)*: ready for Cloudflare Pages / Netlify Edge with strict Content-Security-Policy (CSP), `X-Frame-Options: DENY`, `Permissions-Policy`, and immutable CDN asset caching.
+- **In-Browser SQL Analytics via DuckDB-WASM / Parquet**: enable coaches and analysts to query hundreds of thousands of multi-season results directly in WebAssembly on the client—zero server cost, sub-second analytical queries.
+- **Local-First Personal Training Log (IndexedDB + Export/Sync)**: let swimmers pin favorites and log training splits locally on-device with zero central PII database or mandatory accounts.
+- **Automated Supply-Chain & Privacy CI**: GitHub Actions running privacy-invariant tests (0 FIN codes leaked), parser regression suites, and Lighthouse CI budgets (≥ 90 Performance & 100 Accessibility) on every PR.
+
