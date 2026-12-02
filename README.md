@@ -1,31 +1,49 @@
-# NuotoMaster Italia — Mirror & Redesign
+# NuotoMaster Italia — Open-Source Redesign & Data Pipeline
 
-Redesign mobile-first, veloce e accessibile di `nuotomaster.it` (vasca e acque libere), costruito con **Astro + Tailwind CSS + Pagefind + Chart.js** a partire dai dati estratti e normalizzati dalla copia locale del sito originale.
+[![License: MIT](https://img.shields.io/badge/License-MIT-0B5FA5.svg)](./LICENSE)
+[![Astro](https://img.shields.io/badge/Built%20with-Astro%20%2B%20Tailwind%20%2B%20Pagefind-0B1F33.svg)](./site)
 
-## Struttura del repository
+An open-source, mobile-first, accessible web application and ETL data pipeline for **Italian Master Swimming** (pool & open water), transforming legacy static/ASP archives into **15,453 fast static pages** with instant search, athlete progress charts, head-to-head comparisons, and structured JSON datasets.
 
-- `docs/` — Documentazione passo per passo:
-  - `docs/01-dati.md` — Analisi fonti, entità, qualità e limiti
-  - `docs/02-architettura.md` — Modello dati unico e architettura UX (≤ 2 clic)
-  - `docs/03-problemi-dati.md` — Validazione parser `<pre>` e anomalie dati
-  - `docs/03-unioni-da-verificare.md` — Report omonimie e unioni atleti senza codice FIN
-  - `docs/05-stato.md` — Verifica su 10 atleti casuali e audit Lighthouse mobile (93–99 Perf, 100 A11y)
-- `scripts/extract_data.py` — Pipeline Python rilanciabile di estrazione UTF-8 e normalizzazione (tempi in centesimi, categorie per stagione, zero codici FIN esposti)
-- `data/` — Dataset JSON normalizzati (14.060 atleti, 891 società, 201 manifestazioni, 47.663 risultati, 72 classifiche, 329 PDF indicizzati)
-- `site/` — Applicazione web statica Astro + Tailwind + Pagefind + Chart.js
-- `NUOTO/`, `FONDO/`, `SK/`, `IMAGES/` — Copia statica di sola lettura del sito originale usata come fonte dati
+## Highlights
 
-## Avvio rapido
+- **14,060 athletes** (868 with multi-season individual cards, privacy-safe slugs with zero FIN codes exposed)
+- **47,663 normalized race results** (UTF-8, exact integer centiseconds `timeCs`, per-season Master age categories)
+- **891 swimming clubs**, **201 meets**, **72 rankings** (Supermaster, Ironmaster, per-category, open-water sectors, and clearly labeled 2023 archive), and **329 indexed PDFs**
+- **Poolside Mobile-First UX**: 44 px+ tap targets, chip filters, tabular numerals, dark mode, built-in glossary drawer, and **1–2 click** flows
+- **Verified Lighthouse Mobile scores**:
+  - Home: **99 Performance · 100 Accessibility · 100 SEO**
+  - Athlete page: **99 Performance · 100 Accessibility · 100 SEO**
+  - Meet page (824 results): **93 Performance · 100 Accessibility · 100 SEO**
+
+## Repository Structure
+
+- `scripts/extract_data.py` — Repeatable Python ETL pipeline (UTF-8 normalization, `<pre>` parser validation, centisecond conversion, athlete deduplication & uncertainty logging)
+- `data/` — Normalized JSON datasets (`athletes.json`, `clubs.json`, `meets.json`, `rankings.json`, `documents.json`, `glossary.json`, partitioned `results/`)
+- `site/` — Static web application built with **Astro + Tailwind CSS + Pagefind + Chart.js**
+- `docs/` — Architecture and verification reports:
+  - [`docs/01-dati.md`](./docs/01-dati.md) — Source audit & entity analysis
+  - [`docs/02-architettura.md`](./docs/02-architettura.md) — Unified data model & UX architecture
+  - [`docs/03-problemi-dati.md`](./docs/03-problemi-dati.md) — `<pre>` parser validation & data quality report
+  - [`docs/03-unioni-da-verificare.md`](./docs/03-unioni-da-verificare.md) — Homonyms & uncertain cross-source merges
+  - [`docs/05-stato.md`](./docs/05-stato.md) — 10-athlete manual verification & Lighthouse Mobile audit
+- `NUOTO/`, `FONDO/`, `SK/`, `IMAGES/` — Read-only archived HTML/PDF sources used by the extraction pipeline
+
+## Quick Start
 
 ```bash
-# 1. (Opzionale) Rieseguire l'estrazione dati in data/
+# 1. (Optional) Re-run the data extraction pipeline
 python3 scripts/extract_data.py
 
-# 2. Installare dipendenze e generare il sito statico + indice Pagefind
+# 2. Build the static site and Pagefind search index
 cd site
 npm install
 npm run build
 
-# 3. Anteprima locale
+# 3. Preview locally
 npm run preview
 ```
+
+## License
+
+All source code (`scripts/`, `site/`) and documentation (`docs/`) in this repository are released under the **MIT License** (see [`LICENSE`](./LICENSE)). Public sports results and PDF documents belong to their respective original publishers and are archived here solely for open data accessibility and community reference.
