@@ -24,14 +24,9 @@ import unicodedata
 from datetime import datetime, timezone
 from collections import defaultdict
 
-ROOT = "/home/antigravity/smashmixtape/swim-master"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 DOCS_DIR = os.path.join(ROOT, "docs")
-
-os.makedirs(os.path.join(DATA_DIR, "results", "by-meet"), exist_ok=True)
-os.makedirs(os.path.join(DATA_DIR, "results", "by-athlete"), exist_ok=True)
-os.makedirs(os.path.join(DATA_DIR, "rankings"), exist_ok=True)
-os.makedirs(DOCS_DIR, exist_ok=True)
 
 # ---------------------------------------------------------------------------
 # Helpers: encoding, slugs, names, times, categories, dates
