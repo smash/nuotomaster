@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { getClubs, getAthletes } from '../../lib/data';
+import type { Club } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getClubs().map((club) => ({
+    params: { slug: club.id },
+    props: { club },
+  }));
+}
+
+interface Props {
+  club: Club;
+}
+
+const { club } = Astro.props;
+const allAthletes = getAthletes();
+const clubAthleteSet = new Set(club.athleteIds);
+const members = allAthletes
+  .filter((a) => clubAthleteSet.has(a.id))
+  .sort((a, b) => b.resultCount - a.resultCount || a.name.localeCompare(b.name));
+
+const totalMedals = club.medals.gold + club.medals.silver + club.medals.bronze;
+---
+<BaseLayout
+  title={`${club.name} — Società`}
+  description={`${club.name}: ${members.length} atleti, ${totalMedals} medaglie e posizioni nelle classifiche nazionali.`}
+  canonicalPath={`/societa/${club.id}`}
+>
+  <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7">
+    <div class="flex flex-wrap gap-2 text-xs mb-2">
+      {club.ambiti.map((am) => (
+        <span class="px-2.5 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 font-bold">
+          {am === 'vasca' ? 'Vasca' : 'Acque libere'}
+        </span>
+      ))}
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-night dark:text-white">{club.name}</h1>
+
+    <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="rounded-xl bg-surface dark:bg-slate-800 p-3.5">
+        <div class="text-xs text-muted dark:text-slate-400">Atleti registrati</div>
+        <div class="font-display text-2xl font-extrabold tabular-nums">{members.length}</div>
+      </div>
+      <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 p-3.5">
+        <div class="text-xs text-muted dark:text-slate-400">🥇 Ori</div>
+        <div class="font-display text-2xl font-extrabold tabular-nums">{club.medals.gold}</div>
+      </div>
+      <div class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3.5">
+        <div class="text-xs text-muted dark:text-slate-400">🥈 Argenti</div>
+        <div class="font-display text-2xl font-extrabold tabular-nums">{club.medals.silver}</div>
+      </div>
+      <div class="rounded-xl bg-orange-50 dark:bg-orange-950/30 p-3.5">
+        <div class="text-xs text-muted dark:text-slate-400">🥉 Bronzi</div>
+        <div class="font-display text-2xl font-extrabold tabular-nums">{club.medals.bronze}</div>
+      </div>
+    </div>
+  </section>
+
+  {club.rankingPositions.length > 0 && (
+    <section class="mt-8">
+      <h2 class="font-display text-2xl font-bold mb-3">Posizioni in classifica società</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {club.rankingPositions
+          .sort((a, b) => b.season.localeCompare(a.season))
+          .map((rp) => (
+            <a
+              href={`/classifiche/societa/${rp.rankingId}`}
+              class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool flex items-center justify-between"
+            >
+              <div>
+                <div class="font-semibold text-sm">{rp.title}</div>
+                {rp.points != null && <div class="text-xs text-muted dark:text-slate-400 tabular-nums">{rp.points.toFixed(2)} punti</div>}
+              </div>
+              <span class="font-display text-2xl font-extrabold text-pool dark:text-sky-300 tabular-nums">#{rp.rank}</span>
+            </a>
+          ))}
+      </div>
+    </section>
+  )}
+
+  <section class="mt-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+      <h2 class="font-display text-2xl font-bold">Atleti ({members.length})</h2>
+      {members.length > 8 && (
+        <input
+          id="club-athlete-search"
+          type="search"
+          aria-label="Cerca atleta nella società"
+          placeholder="Filtra atleti per nome..."
+          class="min-h-[44px] sm:w-72 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 text-sm"
+        />
+      )}
+    </div>
+
+    {members.length === 0 ? (
+      <p class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-sm text-muted dark:text-slate-400">
+        Nessun atleta individuale collegato a questa società nello snapshot attuale (società presente nelle classifiche storiche aggregate).
+      </p>
+    ) : (
+      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3" id="club-members-grid">
+        {members.map((a) => (
+          <a
+            href={`/atleta/${a.id}`}
+            data-name={a.name.toLowerCase()}
+            class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-pool dark:hover:border-sky-400 flex items-center justify-between gap-2"
+          >
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">{a.name}</div>
+              <div class="text-xs text-muted dark:text-slate-400">
+                {a.currentCategory || 'Master'}{a.resultCount ? ` · ${a.resultCount} gare` : ''}
+              </div>
+            </div>
+            <span class="text-pool dark:text-sky-300 text-sm font-bold" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <ProvenanceBadge source={club.source} updatedAt={club.updatedAt} />
+
+  <script is:inline>
+    const inp = document.getElementById('club-athlete-search');
+    const cards = document.querySelectorAll('#club-members-grid a');
+    inp?.addEventListener('input', () => {
+      const q = inp.value.trim().toLowerCase();
+      cards.forEach((c) => {
+        c.style.display = !q || (c.dataset.name || '').includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</BaseLayout>

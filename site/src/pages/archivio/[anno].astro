@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { getSeasons, getRankings, getMeets, getDocuments, getMeta, formatSize } from '../../lib/data';
+import type { SeasonItem } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getSeasons().map((season) => ({
+    params: { anno: season.id },
+    props: { season },
+  }));
+}
+
+interface Props {
+  season: SeasonItem;
+}
+
+const { season } = Astro.props;
+const meta = getMeta();
+const rankings = getRankings().filter((r) => r.season === season.id);
+const meets = getMeets().filter((m) => m.season === season.id);
+const docs = getDocuments().filter((d) => d.season === season.id);
+---
+<BaseLayout
+  title={`Stagione ${season.id} — Archivio`}
+  description={`Classifiche, manifestazioni e documenti PDF della stagione ${season.label}.`}
+  canonicalPath={`/archivio/${season.id}`}
+>
+  <nav aria-label="Breadcrumb" class="text-sm mb-4">
+    <a href="/archivio" class="text-pool dark:text-sky-300 font-semibold hover:underline">← Tutti gli anni</a>
+  </nav>
+
+  <h1 class="font-display text-3xl sm:text-4xl font-extrabold tabular-nums">Stagione {season.id}</h1>
+  <p class="mt-1 text-muted dark:text-slate-400">
+    {rankings.length} classifiche · {meets.length} manifestazioni · {docs.length} documenti PDF
+  </p>
+
+  {rankings.length > 0 && (
+    <section class="mt-6">
+      <h2 class="font-display text-2xl font-bold mb-3">Classifiche {season.id}</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {rankings.map((r) => (
+          <a href={`/classifiche/${r.type}/${r.id}`} class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool">
+            <div class="font-display font-bold">{r.title}</div>
+            <p class="mt-1 text-xs text-muted dark:text-slate-400">{r.description}</p>
+            <div class="mt-2 text-xs font-semibold text-pool dark:text-sky-300 tabular-nums">{r.entryCount} righe →</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {meets.length > 0 && (
+    <section class="mt-8">
+      <h2 class="font-display text-2xl font-bold mb-3">Manifestazioni {season.id} ({meets.length})</h2>
+      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {meets.slice(0, 36).map((m) => (
+          <a href={`/gara/${m.id}`} class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-pool">
+            <div class="font-display font-bold text-sm">{m.name}</div>
+            <div class="text-xs text-muted dark:text-slate-400 mt-0.5">{m.city || 'Italia'} · {m.resultCount} risultati</div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {docs.length > 0 && (
+    <section class="mt-8">
+      <h2 class="font-display text-2xl font-bold mb-3">Documenti PDF {season.id} ({docs.length})</h2>
+      <div class="grid gap-2.5 sm:grid-cols-2">
+        {docs.slice(0, 30).map((d) => (
+          <a href={`/pdf/${d.sourcePath}`} target="_blank" rel="noopener" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 hover:border-pool flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">{d.title}</div>
+              <div class="text-xs text-muted dark:text-slate-400 tabular-nums">{d.type} · {formatSize(d.sizeBytes)}</div>
+            </div>
+            <span class="shrink-0 text-xs font-bold text-pool dark:text-sky-300">PDF ↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <ProvenanceBadge source={`Archivio stagione ${season.id}`} updatedAt={meta.snapshotDate} />
+</BaseLayout>

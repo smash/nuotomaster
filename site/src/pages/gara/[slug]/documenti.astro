@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../../components/ProvenanceBadge.astro';
+import { getMeets, getDocuments, formatDateIt, formatSize } from '../../../lib/data';
+import type { Meet } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return getMeets().map((meet) => ({
+    params: { slug: meet.id },
+    props: { meet },
+  }));
+}
+
+interface Props {
+  meet: Meet;
+}
+
+const { meet } = Astro.props;
+const docs = getDocuments().filter((d) => d.meetId === meet.id);
+---
+<BaseLayout
+  title={`Documenti PDF — ${meet.name}`}
+  description={`Locandine, regolamenti e risultati PDF ufficiali di ${meet.name}${meet.city ? ` (${meet.city})` : ''}.`}
+  canonicalPath={`/gara/${meet.id}/documenti`}
+>
+  <nav aria-label="Breadcrumb" class="text-sm mb-4">
+    <a href={`/gara/${meet.id}`} class="text-pool dark:text-sky-300 font-semibold hover:underline">
+      ← Torna a {meet.name}
+    </a>
+  </nav>
+
+  <h1 class="font-display text-3xl font-extrabold">{meet.name} — Documenti PDF</h1>
+  <p class="mt-1 text-sm text-muted dark:text-slate-400">
+    {formatDateIt(meet.dateStart)}{meet.city ? ` · ${meet.city}` : ''}
+  </p>
+
+  <section class="mt-6">
+    {docs.length === 0 ? (
+      <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-sm text-muted dark:text-slate-400">
+        Nessun documento PDF collegato a questa manifestazione nello snapshot attuale.
+      </div>
+    ) : (
+      <div class="grid gap-3 sm:grid-cols-2">
+        {docs.map((d) => (
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+              <span class="inline-block text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 mb-1">
+                {d.type}
+              </span>
+              <h2 class="font-display font-bold text-base truncate">{d.title}</h2>
+              <p class="text-xs text-muted dark:text-slate-400 tabular-nums">
+                {formatSize(d.sizeBytes)} · File: <code>{d.sourcePath}</code>
+              </p>
+            </div>
+            <a
+              href={`/pdf/${d.sourcePath}`}
+              target="_blank"
+              rel="noopener"
+              class="shrink-0 min-h-[44px] px-4 inline-flex items-center rounded-xl bg-action text-night font-bold text-sm hover:bg-orange-400"
+            >
+              Apri PDF
+            </a>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <ProvenanceBadge source={meet.source} updatedAt={meet.updatedAt} />
+</BaseLayout>

@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge.astro';
+import { getMeets, getMeta, formatDateIt } from '../lib/data';
+
+const meta = getMeta();
+const meets = getMeets();
+
+// Group by YYYY-MM for month view
+const byMonth = new Map<string, typeof meets>();
+for (const m of meets) {
+  const ym = m.dateStart ? m.dateStart.slice(0, 7) : 'Senza data';
+  const arr = byMonth.get(ym) || [];
+  arr.push(m);
+  byMonth.set(ym, arr);
+}
+const months = Array.from(byMonth.entries()).sort(([a], [b]) => b.localeCompare(a));
+---
+<BaseLayout
+  title="Calendario Gare — Vasca e Acque Libere"
+  description="Calendario completo delle manifestazioni di nuoto master in vasca (25/50 m) e acque libere con filtri rapidi."
+>
+  <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+    <div>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Calendario gare</h1>
+      <p class="mt-1 text-muted dark:text-slate-400">{meets.length} manifestazioni tra vasca e acque libere.</p>
+    </div>
+    <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-800 p-1 self-start" role="tablist" aria-label="Modalità vista">
+      <button type="button" data-view="lista" class="cal-view-btn min-h-[40px] px-4 rounded-lg text-xs font-bold bg-pool text-white">Vista lista</button>
+      <button type="button" data-view="mese" class="cal-view-btn min-h-[40px] px-4 rounded-lg text-xs font-bold text-night dark:text-slate-200">Vista mese</button>
+    </div>
+  </div>
+
+  <!-- Chip filters -->
+  <div class="mt-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+    <input
+      id="cal-q"
+      type="search"
+      aria-label="Cerca gara o città"
+      placeholder="Cerca per città o nome trofeo (es. Rovigo, Livorno, Riccione)..."
+      class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 text-sm"
+    />
+    <div class="flex flex-wrap gap-2">
+      <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Filtra per ambito">
+        <button type="button" data-ca="all" class="ca-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white">Tutti gli ambiti</button>
+        <button type="button" data-ca="vasca" class="ca-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Vasca</button>
+        <button type="button" data-ca="acque-libere" class="ca-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Acque libere</button>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Filtra per vasca o stato">
+        <button type="button" data-cp="all" class="cp-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white">25 & 50 m</button>
+        <button type="button" data-cp="25" class="cp-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Solo 25 m</button>
+        <button type="button" data-cp="50" class="cp-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Solo 50 m</button>
+        <button type="button" data-cp="risultati" class="cp-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">Con risultati</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="cal-empty" class="hidden mt-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-sm text-muted dark:text-slate-400">
+    Nessuna manifestazione corrisponde ai filtri selezionati.
+  </p>
+
+  <!-- VISTA LISTA -->
+  <div id="cal-list-view" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {meets.map((m) => (
+      <div
+        class="cal-card rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between gap-3"
+        data-ambito={m.ambito}
+        data-pool={m.poolLength ? String(m.poolLength) : ''}
+        data-hasres={m.hasResults ? '1' : '0'}
+        data-q={`${m.name} ${m.city || ''} ${m.sector || ''}`.toLowerCase()}
+      >
+        <div>
+          <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+            <span class="font-bold text-pool dark:text-sky-300 tabular-nums">{formatDateIt(m.dateStart)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold">
+              {m.ambito === 'vasca' ? (m.poolLength ? `Vasca ${m.poolLength}m` : 'Vasca') : (m.sector || 'Acque libere')}
+            </span>
+          </div>
+          <a href={`/gara/${m.id}`} class="font-display font-bold text-base text-night dark:text-white hover:text-pool dark:hover:text-sky-300 hover:underline">
+            {m.name}
+          </a>
+          <p class="mt-1 text-sm text-muted dark:text-slate-400">
+            {m.city || 'Località da definire'}{m.distance ? ` · ${m.distance}` : ''}
+          </p>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs pt-2 border-t border-slate-100 dark:border-slate-800">
+          <a href={`/gara/${m.id}`} class="font-semibold text-pool dark:text-sky-300 hover:underline">
+            {m.hasResults ? `Risultati (${m.resultCount}) →` : 'Dettagli gara →'}
+          </a>
+          {m.documentIds.length > 0 && (
+            <a href={`/gara/${m.id}/documenti`} class="font-semibold text-muted dark:text-slate-300 hover:text-pool">
+              PDF ({m.documentIds.length})
+            </a>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- VISTA MESE -->
+  <div id="cal-month-view" class="hidden mt-5 space-y-6">
+    {months.map(([ym, list]) => (
+      <section class="month-group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+        <h2 class="font-display text-xl font-bold mb-3 tabular-nums">{ym}</h2>
+        <div class="divide-y divide-slate-100 dark:divide-slate-800">
+          {list.map((m) => (
+            <div
+              class="cal-row py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              data-ambito={m.ambito}
+              data-pool={m.poolLength ? String(m.poolLength) : ''}
+              data-hasres={m.hasResults ? '1' : '0'}
+              data-q={`${m.name} ${m.city || ''} ${m.sector || ''}`.toLowerCase()}
+            >
+              <div>
+                <span class="text-xs font-bold text-pool dark:text-sky-300 tabular-nums mr-2">{formatDateIt(m.dateStart)}</span>
+                <a href={`/gara/${m.id}`} class="font-display font-bold hover:text-pool hover:underline">{m.name}</a>
+                <span class="text-xs text-muted dark:text-slate-400 ml-2">{m.city || ''}</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                {m.hasResults && <span class="font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">{m.resultCount} ris.</span>}
+                <a href={`/gara/${m.id}`} class="font-semibold text-pool dark:text-sky-300 hover:underline">Apri →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <ProvenanceBadge source="NUOTO/master.asp.html + FONDO/fondo.asp.html" updatedAt={meta.snapshotDate} />
+
+  <script is:inline>
+    (function () {
+      const listEl = document.getElementById('cal-list-view');
+      const monthEl = document.getElementById('cal-month-view');
+      const emptyEl = document.getElementById('cal-empty');
+      const qInp = document.getElementById('cal-q');
+      let fA = 'all', fP = 'all', fQ = '';
+
+      document.querySelectorAll('.cal-view-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const v = b.getAttribute('data-view');
+          document.querySelectorAll('.cal-view-btn').forEach((x) => {
+            const act = x.getAttribute('data-view') === v;
+            x.className = act
+              ? 'cal-view-btn min-h-[40px] px-4 rounded-lg text-xs font-bold bg-pool text-white'
+              : 'cal-view-btn min-h-[40px] px-4 rounded-lg text-xs font-bold text-night dark:text-slate-200';
+          });
+          listEl?.classList.toggle('hidden', v !== 'lista');
+          monthEl?.classList.toggle('hidden', v !== 'mese');
+        });
+      });
+
+      function matches(el) {
+        const okA = fA === 'all' || el.dataset.ambito === fA;
+        const okP =
+          fP === 'all' ||
+          (fP === 'risultati' ? el.dataset.hasres === '1' : el.dataset.pool === fP);
+        const okQ = !fQ || (el.dataset.q || '').includes(fQ);
+        return okA && okP && okQ;
+      }
+
+      function apply() {
+        let vis = 0;
+        document.querySelectorAll('.cal-card').forEach((c) => {
+          const ok = matches(c);
+          c.style.display = ok ? '' : 'none';
+          if (ok) vis++;
+        });
+        document.querySelectorAll('.month-group').forEach((g) => {
+          let gVis = 0;
+          g.querySelectorAll('.cal-row').forEach((r) => {
+            const ok = matches(r);
+            r.style.display = ok ? '' : 'none';
+            if (ok) gVis++;
+          });
+          g.style.display = gVis > 0 ? '' : 'none';
+        });
+        emptyEl?.classList.toggle('hidden', vis > 0);
+      }
+
+      function bind(sel, attr, set) {
+        const list = document.querySelectorAll(sel);
+        list.forEach((b) => b.addEventListener('click', () => {
+          const v = b.getAttribute(attr);
+          set(v);
+          list.forEach((x) => {
+            const act = x.getAttribute(attr) === v;
+            x.className = act
+              ? `${sel.slice(1)} shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white`
+              : `${sel.slice(1)} shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700`;
+          });
+          apply();
+        }));
+      }
+      bind('.ca-chip', 'data-ca', (v) => (fA = v));
+      bind('.cp-chip', 'data-cp', (v) => (fP = v));
+      qInp?.addEventListener('input', () => { fQ = qInp.value.trim().toLowerCase(); apply(); });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge.astro';
+import { getMeta } from '../lib/data';
+
+const meta = getMeta();
+---
+<BaseLayout
+  title="Confronta due atleti"
+  description="Metti a confronto i migliori tempi di due nuotatori master gara per gara con differenza in centesimi."
+  pagefindBody={false}
+>
+  <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Confronta due atleti</h1>
+  <p class="mt-2 text-muted dark:text-slate-400">
+    Scegli due atleti per confrontare i migliori tempi per specialità con differenza esatta in centesimi.
+  </p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+      <label for="pick-a" class="block text-xs font-bold uppercase text-pool dark:text-sky-300 mb-1.5">Atleta A</label>
+      <input id="pick-a" list="athletes-datalist" placeholder="Digita nome atleta A..." class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 text-sm" />
+      <p id="meta-a" class="mt-2 text-xs text-muted dark:text-slate-400"></p>
+    </div>
+    <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+      <label for="pick-b" class="block text-xs font-bold uppercase text-action mb-1.5">Atleta B</label>
+      <input id="pick-b" list="athletes-datalist" placeholder="Digita nome atleta B..." class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 text-sm" />
+      <p id="meta-b" class="mt-2 text-xs text-muted dark:text-slate-400"></p>
+    </div>
+  </div>
+  <datalist id="athletes-datalist"></datalist>
+
+  <div id="compare-output" class="mt-8"></div>
+
+  <ProvenanceBadge source="data/athletes.json (tempi in centesimi)" updatedAt={meta.snapshotDate} />
+
+  <script is:inline>
+    (function () {
+      const pickA = document.getElementById('pick-a');
+      const pickB = document.getElementById('pick-b');
+      const metaA = document.getElementById('meta-a');
+      const metaB = document.getElementById('meta-b');
+      const dl = document.getElementById('athletes-datalist');
+      const out = document.getElementById('compare-output');
+
+      function fmtCs(cs) {
+        if (cs == null) return '—';
+        const neg = cs < 0;
+        const abs = Math.abs(cs);
+        const s = Math.floor(abs / 100);
+        const rcs = abs % 100;
+        const m = Math.floor(s / 60);
+        const rs = s % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        const str = m > 0 ? `${m}'${pad(rs)}.${pad(rcs)}` : `${pad(rs)}.${pad(rcs)}`;
+        return neg ? `-${str}` : str;
+      }
+
+      fetch('/compare-index.json')
+        .then((r) => r.json())
+        .then((list) => {
+          const byId = new Map(list.map((a) => [a.id, a]));
+          const byLabel = new Map();
+          dl.innerHTML = list
+            .map((a) => {
+              const label = `${a.name}${a.cat ? ` (${a.cat})` : ''}`;
+              byLabel.set(label.toLowerCase(), a);
+              return `<option value="${label.replace(/"/g, '&quot;')}"></option>`;
+            })
+            .join('');
+
+          const params = new URLSearchParams(location.search);
+          let aObj = byId.get(params.get('a')) || list[0];
+          let bObj = byId.get(params.get('b')) || list[1];
+          if (aObj) pickA.value = `${aObj.name}${aObj.cat ? ` (${aObj.cat})` : ''}`;
+          if (bObj) pickB.value = `${bObj.name}${bObj.cat ? ` (${bObj.cat})` : ''}`;
+
+          function findByInput(val) {
+            const v = val.trim().toLowerCase();
+            return byLabel.get(v) || list.find((a) => a.name.toLowerCase() === v) || list.find((a) => a.name.toLowerCase().includes(v));
+          }
+
+          function render() {
+            metaA.innerHTML = aObj ? `<a class="text-pool underline" href="/atleta/${aObj.id}">Apri scheda ${aObj.name}</a>${aObj.club ? ` · ${aObj.club}` : ''}` : '';
+            metaB.innerHTML = bObj ? `<a class="text-pool underline" href="/atleta/${bObj.id}">Apri scheda ${bObj.name}</a>${bObj.club ? ` · ${bObj.club}` : ''}` : '';
+            if (!aObj || !bObj) {
+              out.innerHTML = '<p class="rounded-xl bg-white dark:bg-slate-900 p-6 text-sm text-muted border border-slate-200 dark:border-slate-800">Seleziona entrambi gli atleti per visualizzare il confronto.</p>';
+              return;
+            }
+            const url = new URL(location.href);
+            url.searchParams.set('a', aObj.id);
+            url.searchParams.set('b', bObj.id);
+            history.replaceState(null, '', url.toString());
+
+            const mapA = new Map(aObj.pbs.map((p) => [`${p.ev}:${p.pool || ''}`, p]));
+            const mapB = new Map(bObj.pbs.map((p) => [`${p.ev}:${p.pool || ''}`, p]));
+            const keys = Array.from(new Set([...mapA.keys(), ...mapB.keys()])).sort();
+
+            const rowsHtml = keys
+              .map((k) => {
+                const pa = mapA.get(k);
+                const pb = mapB.get(k);
+                const [ev, pool] = k.split(':');
+                let diffHtml = '<span class="text-muted">—</span>';
+                if (pa && pb) {
+                  const d = pa.cs - pb.cs;
+                  const cls = d < 0 ? 'text-emerald-700 dark:text-emerald-400 font-bold' : d > 0 ? 'text-rose-700 dark:text-rose-400 font-bold' : 'text-muted';
+                  diffHtml = `<span class="${cls} tabular-nums">${d > 0 ? '+' : ''}${(d / 100).toFixed(2)}s</span>`;
+                }
+                return `<tr class="border-t border-slate-100 dark:border-slate-800">
+                  <td class="px-4 py-3 font-display font-bold text-pool dark:text-sky-300">${ev}${pool ? ` <span class="text-xs font-normal text-muted">${pool}m</span>` : ''}</td>
+                  <td class="px-4 py-3 text-right font-display font-bold tabular-nums">${pa ? fmtCs(pa.cs) : '—'}</td>
+                  <td class="px-4 py-3 text-right font-display font-bold tabular-nums">${pb ? fmtCs(pb.cs) : '—'}</td>
+                  <td class="px-4 py-3 text-right">${diffHtml}</td>
+                </tr>`;
+              })
+              .join('');
+
+            out.innerHTML = `<div class="overflow-x-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase text-muted dark:text-slate-300">
+                  <tr>
+                    <th class="px-4 py-3">Gara</th>
+                    <th class="px-4 py-3 text-right">${aObj.name}</th>
+                    <th class="px-4 py-3 text-right">${bObj.name}</th>
+                    <th class="px-4 py-3 text-right">Delta (A − B)</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>`;
+          }
+
+          pickA.addEventListener('change', () => { aObj = findByInput(pickA.value); render(); });
+          pickB.addEventListener('change', () => { bObj = findByInput(pickB.value); render(); });
+          render();
+        });
+    })();
+  </script>
+</BaseLayout>

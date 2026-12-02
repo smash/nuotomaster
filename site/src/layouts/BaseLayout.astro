@@ -1,0 +1,252 @@
+---
+import { getGlossary } from '../lib/data';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  pagefindBody?: boolean;
+}
+
+const {
+  title,
+  description = 'Nuoto Master in Italia (Vasca e Acque Libere): tempi, schede atleti, società, classifiche e calendari.',
+  ogImage = '/og-default.svg',
+  canonicalPath = Astro.url.pathname,
+  pagefindBody = true,
+} = Astro.props;
+
+const fullTitle = title.includes('NuotoMaster') ? title : `${title} · NuotoMaster`;
+const canonicalUrl = new URL(canonicalPath, 'https://www.nuotomaster.it').toString();
+const ogImageUrl = new URL(ogImage, 'https://www.nuotomaster.it').toString();
+const glossary = getGlossary();
+const path = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/calendario', label: 'Calendario' },
+  { href: '/classifiche', label: 'Classifiche' },
+  { href: '/archivio', label: 'Archivio' },
+  { href: '/glossario', label: 'Glossario' },
+];
+---
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Open Graph / WhatsApp & Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:site_name" content="NuotoMaster Italia" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script is:inline>
+    (function () {
+      const saved = localStorage.getItem('nm-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <style is:global>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .chip-row {
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface text-night dark:bg-night dark:text-slate-100 antialiased flex flex-col">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-action focus:text-night focus:px-4 focus:py-2 focus:rounded-lg focus:font-semibold"
+  >
+    Salta al contenuto principale
+  </a>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-night/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2.5 min-h-[44px] pr-2 font-display font-extrabold text-xl tracking-tight text-pool dark:text-sky-300"
+        aria-label="NuotoMaster Home"
+      >
+        <span class="inline-block w-3 h-7 rounded-full bg-action" aria-hidden="true"></span>
+        <span>nuotomaster</span>
+      </a>
+
+      <nav aria-label="Navigazione principale" class="hidden md:flex items-center gap-1">
+        {navLinks.map((n) => (
+          <a
+            href={n.href}
+            class:list={[
+              'px-3.5 py-2.5 min-h-[44px] inline-flex items-center rounded-lg text-sm font-semibold transition-colors',
+              path.startsWith(n.href)
+                ? 'bg-pool text-white dark:bg-sky-500 dark:text-night'
+                : 'text-night/80 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800',
+            ]}
+          >
+            {n.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <button
+          id="open-glossary-btn"
+          type="button"
+          class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 dark:border-slate-700 text-night dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          aria-controls="glossary-drawer"
+          aria-expanded="false"
+        >
+          Come leggere
+        </button>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-700 text-night dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          aria-label="Cambia tema chiaro o scuro"
+          title="Cambia tema"
+        >
+          <span class="dark:hidden" aria-hidden="true">🌙</span>
+          <span class="hidden dark:inline" aria-hidden="true">☀️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile horizontal nav bar (44px+ tap targets) -->
+    <nav aria-label="Navigazione mobile" class="md:hidden border-t border-slate-200/70 dark:border-slate-800 px-3 py-1.5 flex gap-1.5 overflow-x-auto chip-row">
+      {navLinks.map((n) => (
+        <a
+          href={n.href}
+          class:list={[
+            'shrink-0 px-3.5 min-h-[44px] inline-flex items-center rounded-lg text-sm font-semibold',
+            path.startsWith(n.href)
+              ? 'bg-pool text-white dark:bg-sky-500 dark:text-night'
+              : 'bg-slate-100 dark:bg-slate-800 text-night dark:text-slate-100',
+          ]}
+        >
+          {n.label}
+        </a>
+      ))}
+    </nav>
+  </header>
+
+  <main
+    id="main-content"
+    class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-8"
+    {...(pagefindBody ? { 'data-pagefind-body': '' } : {})}
+  >
+    <slot />
+  </main>
+
+  <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/60">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-muted dark:text-slate-400">
+      <div>
+        <strong class="font-display text-night dark:text-white">NuotoMaster Italia</strong>
+        <span class="mx-2">·</span>
+        <span>Vasca e Acque Libere</span>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="/calendario" class="hover:text-pool dark:hover:text-sky-300 underline-offset-4 hover:underline">Calendario</a>
+        <a href="/classifiche" class="hover:text-pool dark:hover:text-sky-300 underline-offset-4 hover:underline">Classifiche</a>
+        <a href="/archivio" class="hover:text-pool dark:hover:text-sky-300 underline-offset-4 hover:underline">Archivio</a>
+        <a href="/glossario" class="hover:text-pool dark:hover:text-sky-300 underline-offset-4 hover:underline">Glossario</a>
+        <a href="/confronta" class="hover:text-pool dark:hover:text-sky-300 underline-offset-4 hover:underline">Confronta atleti</a>
+        <a href="/sitemap.xml" class="hover:text-pool dark:hover:text-sky-300 underline-offset-4 hover:underline">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Glossary quick drawer ("Come leggere") -->
+  <div
+    id="glossary-drawer"
+    class="fixed inset-0 z-50 hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="glossary-drawer-title"
+  >
+    <div id="glossary-backdrop" class="absolute inset-0 bg-night/60 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl p-5 overflow-y-auto flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h2 id="glossary-drawer-title" class="font-display text-lg font-bold text-night dark:text-white">Come leggere sigle e tempi</h2>
+        <button
+          id="close-glossary-btn"
+          type="button"
+          class="min-w-[44px] min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 font-bold text-night dark:text-white"
+          aria-label="Chiudi glossario"
+        >
+          ✕
+        </button>
+      </div>
+      <dl class="space-y-3 text-sm">
+        {glossary.map((g) => (
+          <div class="rounded-lg bg-surface dark:bg-slate-800/70 p-3">
+            <dt class="font-display font-bold text-pool dark:text-sky-300">{g.code} — {g.label}</dt>
+            <dd class="mt-0.5 text-muted dark:text-slate-300">{g.short}</dd>
+          </div>
+        ))}
+      </dl>
+      <a href="/glossario" class="mt-2 inline-flex justify-center items-center min-h-[44px] rounded-lg bg-pool text-white font-semibold text-sm">
+        Apri il glossario completo
+      </a>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      btn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('nm-theme', isDark ? 'dark' : 'light');
+      });
+      const drawer = document.getElementById('glossary-drawer');
+      const openBtn = document.getElementById('open-glossary-btn');
+      const closeBtn = document.getElementById('close-glossary-btn');
+      const backdrop = document.getElementById('glossary-backdrop');
+      const toggle = (show) => {
+        if (!drawer) return;
+        drawer.classList.toggle('hidden', !show);
+        openBtn?.setAttribute('aria-expanded', String(show));
+        if (show) closeBtn?.focus();
+      };
+      openBtn?.addEventListener('click', () => toggle(true));
+      closeBtn?.addEventListener('click', () => toggle(false));
+      backdrop?.addEventListener('click', () => toggle(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) toggle(false);
+      });
+    })();
+  </script>
+</body>
+</html>

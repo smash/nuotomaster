@@ -1,0 +1,915 @@
+<!DOCTYPE html PUBLIC "-//IETF//DTD HTML//EN">
+<!-- saved from url=(0045)http://www.nuotomaster.it/nuoto/SocDisp01.asp -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">	
+ <meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+ <title>Elaborazione Classifiche Master</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <script language="Javascript">
+   <!-- hide
+
+	function dett(n){
+		var n;
+		document.f_01.p_cod.value = n;
+		document.f_01.submit();
+	}
+	
+//	document.location.href="SocElab01.asp?";
+//	#517CD7 - #85B1F5
+
+  //  end hide -->
+ </script>
+<style type="text/css">
+ <!--
+
+	A:LINK    {text-decoration:none;Color:lightgray;}
+	A:VISITED {text-decoration:none;Color:lightgray;}
+	A:HOVER   {text-decoration:none;Color:white;font-weight:bold;//line-height:12px;}    
+    
+	body{
+		font-size:100%;
+		font-size:16px;
+		margin:0px;
+	}
+
+	.lnk_fascia{
+		margin-left:0px;
+		width:70px;
+		float:left;
+		font-family:Arial;
+		font-size:12px;
+		color:white;
+		text-align:center;
+	}
+
+	.tit_fascia{
+		margin-left:8px;
+		margin-top:10px;
+		float:left;
+		font-family:Arial;
+		font-size:32px;
+		font-weight:bold;
+		color:white;
+	}
+
+	.su{
+		margin-right:15px;
+		margin-top:20px;
+		float:right;
+		font-family:Arial;
+		font-size:12px;
+//		font-weight:bold;
+//		color:white;
+		width:70px;
+		padding:5px;
+		text-align:center;
+		background-color:#517CD7;
+	}
+
+	.dett:hover{
+		background-color:red;
+		color:blue;
+	}
+
+	.dett{
+		margin-right:15px;
+		margin-top:22px;
+		float:right;
+		font-family:Arial;
+		font-size:12px;
+		width:150px;
+		height:24px;
+//		padding:5px;
+		text-align:center;
+		background-color:#517CD7;
+	}
+
+	.dett a {
+		padding-top:5px;
+		display:block;
+		height:100%;
+	}
+	
+	pre{
+		font-size:13px;
+//		font-size:0.75em;
+//		font-family:DejaVu Sans Mono;
+		font-family:Consolas, monospace;
+//		font: Consolas, Courier 11px;
+		margin: 1em 0px;
+//		white-space:pre;
+//		letter-spacing:1px;
+	}	
+
+ -->
+ </style>		
+
+</head>
+
+<body bgcolor="#3399FF" text="#C0C0C0" link="#FFFFFF" vlink="#FFFFFF" alink="#FFFFFF">
+
+<div style="width:950px;min-height:1100px;margin-left:auto;margin-right:auto;margin-top:20px;margin-bottom:20px;background-color:#3769D0;">
+
+<table border="0" cellspacing="0" cellpadding="0" width="950">
+  <tbody><tr>
+    <td width="100" height="100" bgcolor="#000000" valign="top"><p align="center"><img src="../../IMAGES/LOGO04.gif" width="100" height="100"></p></td>
+    <td width="750" height="100" align="center" bgcolor="#517CD7"><font face="Arial" color="#FFFFFF"><b><font size="6">Classifica di Società  2015-2016</font></b><br>
+      <font size="1">&nbsp;</font><br>
+      <div style="margin-left:135px;">
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#a">fascia A</a></div>
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#b">fascia B</a></div>
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#c">fascia C</a></div>
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#d">fascia D</a></div>
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#e">fascia E</a></div>
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#f">fascia F</a></div>
+        <div class="lnk_fascia"><a href="../SocDisp01.asp.html#t">totali</a></div>
+        <div style="clear:both;"></div>
+      </div>
+      </font>
+    </td>
+    <td width="100" height="100" bgcolor="black"><p align="center">
+      <b><font face="Arial" size="3"><a href="../master.asp.html">chiudi</a></font></b>
+    </p></td>
+  </tr>
+  <tr>
+    <td width="100" height="15"></td>
+    <td width="550" height="15"></td>
+    <td width="100" height="15"></td>
+  </tr>
+</tbody></table>
+
+<!--
+<p>&nbsp;<b><a name="g"><font face="Arial" size="6" color="#FFFFFF">Classifica assoluta</font></a></b></p>
+<div class="dett" style="margin-left:33px;margin-right:22px;padding-top:5px;height:17px;">
+  dettaglio&nbsp;&nbsp;staff&nbsp;&nbsp;estive
+</div>
+-->
+<div class="tit_fascia"><a name="g">Classifica assoluta</a></div>
+<div class="dett" style="margin-left:33px;margin-right:22px;height:22px;">
+  <a href="../StfMani02.asp.html" style="">dettaglio&nbsp;&nbsp;staff&nbsp;&nbsp;estive</a>
+</div>
+<div class="dett" style="">
+  <a href="../StfMani01.asp.html" style="">dettaglio&nbsp;&nbsp;staff&nbsp;&nbsp;invernali</a>
+</div>
+<div style="clear:both"></div>
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;SIC000142&#39;);">Pol Nadir - Palermo</a>               <font color="white">521.128</font>      231   <font color="lightgray">473.204</font>  2.048,5         30   <font color="lightgray">25.898</font>   863,3         27   <font color="lightgray">22.026</font>   815,8
+   2 <a href="javascript:dett(&#39;SIC000140&#39;);">Collage Waterpolo Palermo</a>         <font color="white">449.220</font>      208   <font color="lightgray">419.551</font>  2.017,1         34   <font color="lightgray">28.106</font>   826,6          2    <font color="lightgray">1.563</font>   781,5
+   3 <a href="javascript:dett(&#39;TOS039376&#39;);">Firenze Nuota Extremo</a>             <font color="white">396.562</font>      156   <font color="lightgray">356.934</font>  2.288,0         29   <font color="lightgray">25.241</font>   870,4         16   <font color="lightgray">14.387</font>   899,2
+   4 <a href="javascript:dett(&#39;LAZ000899&#39;);">Flaminio Sporting Club</a>            <font color="white">394.852</font>      147   <font color="lightgray">339.150</font>  2.307,1         35   <font color="lightgray">30.002</font>   857,2         30   <font color="lightgray">25.700</font>   856,7
+   5 <a href="javascript:dett(&#39;LOM037241&#39;);">Sport Management Lombardi</a>         <font color="white">363.303</font>      144   <font color="lightgray">328.649</font>  2.282,3         27   <font color="lightgray">22.140</font>   820,0         15   <font color="lightgray">12.514</font>   834,3
+   6 <a href="javascript:dett(&#39;TOS037248&#39;);">Nuotopiù Academy asd</a>              <font color="white">342.012</font>      120   <font color="lightgray">293.868</font>  2.448,9         28   <font color="lightgray">25.086</font>   895,9         26   <font color="lightgray">23.058</font>   886,8
+   7 <a href="javascript:dett(&#39;TOS000538&#39;);">DLF Nuoto Livorno</a>                 <font color="white">298.890</font>      124   <font color="lightgray">270.930</font>  2.184,9         15   <font color="lightgray">12.593</font>   839,5         18   <font color="lightgray">15.367</font>   853,7
+   8 <a href="javascript:dett(&#39;LOM009380&#39;);">Canottieri Baldesio</a>               <font color="white">266.406</font>      112   <font color="lightgray">245.417</font>  2.191,2         21   <font color="lightgray">18.399</font>   876,1          3    <font color="lightgray">2.590</font>   863,3
+   9 <a href="javascript:dett(&#39;LOM009399&#39;);">Rari Nantes Legnano</a>               <font color="white">264.835</font>       96   <font color="lightgray">225.491</font>  2.348,9         28   <font color="lightgray">23.452</font>   837,6         18   <font color="lightgray">15.892</font>   882,9
+  10 <a href="javascript:dett(&#39;LOM009455&#39;);">Rari Nantes Saronno</a>               <font color="white">259.998</font>       99   <font color="lightgray">222.939</font>  2.251,9         28   <font color="lightgray">23.253</font>   830,5         17   <font color="lightgray">13.806</font>   812,1
+  11 <a href="javascript:dett(&#39;LAZ000854&#39;);">Larus Nuoto</a>                       <font color="white">244.531</font>       97   <font color="lightgray">225.956</font>  2.329,4         15   <font color="lightgray">13.006</font>   867,1          6    <font color="lightgray">5.569</font>   928,2
+  12 <a href="javascript:dett(&#39;LAZ000831&#39;);">Forum Sport Center</a>                <font color="white">241.293</font>       79   <font color="lightgray">195.816</font>  2.478,7         28   <font color="lightgray">24.795</font>   885,5         23   <font color="lightgray">20.682</font>   899,2
+  13 <a href="javascript:dett(&#39;UMB004046&#39;);">Centro Nuoto Bastia asd</a>           <font color="white">236.734</font>       76   <font color="lightgray">187.768</font>  2.470,6         26   <font color="lightgray">22.496</font>   865,2         30   <font color="lightgray">26.470</font>   882,3
+  14 <a href="javascript:dett(&#39;EMI003946&#39;);">CN UISP - Bologna</a>                 <font color="white">232.980</font>       97   <font color="lightgray">218.899</font>  2.256,7         14   <font color="lightgray">11.623</font>   830,2          3    <font color="lightgray">2.458</font>   819,3
+  15 <a href="javascript:dett(&#39;LOM009335&#39;);">AICS Acquarè Mafeco</a>               <font color="white">230.750</font>       75   <font color="lightgray">190.051</font>  2.534,0         24   <font color="lightgray">22.440</font>   935,0         20   <font color="lightgray">18.259</font>   913,0
+  16 <a href="javascript:dett(&#39;CAM020925&#39;);">asd Nuotatori Campani</a>             <font color="white">216.922</font>       96   <font color="lightgray">201.526</font>  2.099,2         21   <font color="lightgray">15.396</font>   733,1          .        .       .       
+  17 <a href="javascript:dett(&#39;SIC020090&#39;);">Pol.Mimmo Ferrito ssd</a>             <font color="white">209.724</font>       88   <font color="lightgray">192.012</font>  2.182,0         22   <font color="lightgray">17.712</font>   805,1          .        .       .       
+  18 <a href="javascript:dett(&#39;LIG014863&#39;);">Nuotatori Genovesi ssd</a>            <font color="white">207.990</font>       83   <font color="lightgray">186.968</font>  2.252,6         21   <font color="lightgray">16.643</font>   792,5          5    <font color="lightgray">4.379</font>   875,8
+  19 <a href="javascript:dett(&#39;EMI000248&#39;);">Nuovo Nuoto - Bologna</a>             <font color="white">204.212</font>       83   <font color="lightgray">182.442</font>  2.198,1         21   <font color="lightgray">16.211</font>   772,0          7    <font color="lightgray">5.559</font>   794,1
+  20 <a href="javascript:dett(&#39;CAM037019&#39;);">Il Delfino Napoli asd</a>             <font color="white">192.214</font>       82   <font color="lightgray">165.532</font>  2.018,7         26   <font color="lightgray">18.474</font>   710,5         11    <font color="lightgray">8.208</font>   746,2
+  21 <a href="javascript:dett(&#39;LAZ000954&#39;);">Due Ponti ssd</a>                     <font color="white">187.760</font>       74   <font color="lightgray">172.640</font>  2.333,0         17   <font color="lightgray">13.700</font>   805,9          2    <font color="lightgray">1.420</font>   710,0
+  22 <a href="javascript:dett(&#39;PIE032595&#39;);">Natatio Master Team asd</a>           <font color="white">186.887</font>       77   <font color="lightgray">168.079</font>  2.182,8         20   <font color="lightgray">15.738</font>   786,9          4    <font color="lightgray">3.070</font>   767,5
+  23 <a href="javascript:dett(&#39;LAZ000821&#39;);">Circolo Canottieri Aniene</a>         <font color="white">186.169</font>       66   <font color="lightgray">162.668</font>  2.464,7         15   <font color="lightgray">13.390</font>   892,7         11   <font color="lightgray">10.111</font>   919,2
+  24 <a href="javascript:dett(&#39;VEN004616&#39;);">Acquaviva 2001 ssd - egna</a>         <font color="white">181.918</font>       69   <font color="lightgray">160.699</font>  2.329,0         26   <font color="lightgray">21.219</font>   816,1          .        .       .       
+  25 <a href="javascript:dett(&#39;TOS034786&#39;);">Amici Nuoto Firenze</a>               <font color="white">179.115</font>       74   <font color="lightgray">164.449</font>  2.222,3         12    <font color="lightgray">9.151</font>   762,6          7    <font color="lightgray">5.515</font>   787,9
+  26 <a href="javascript:dett(&#39;PUG019367&#39;);">Adriatika Nuoto ssd</a>               <font color="white">178.343</font>       75   <font color="lightgray">157.787</font>  2.103,8         22   <font color="lightgray">17.456</font>   793,5          4    <font color="lightgray">3.100</font>   775,0
+  27 <a href="javascript:dett(&#39;LAZ086420&#39;);">Roma Nuoto Master asd</a>             <font color="white">177.272</font>       65   <font color="lightgray">149.893</font>  2.306,0         23   <font color="lightgray">19.736</font>   858,1          9    <font color="lightgray">7.643</font>   849,2
+  28 <a href="javascript:dett(&#39;CAM018555&#39;);">Portofiori San Mauro Nuot</a>         <font color="white">175.767</font>       78   <font color="lightgray">163.421</font>  2.095,1         17   <font color="lightgray">12.346</font>   726,2          .        .       .       
+  29 <a href="javascript:dett(&#39;PUG011434&#39;);">Ssd GP Modugno</a>                    <font color="white">171.282</font>       70   <font color="lightgray">150.568</font>  2.151,0         27   <font color="lightgray">20.714</font>   767,2          .        .       .       
+  30 <a href="javascript:dett(&#39;EMI001427&#39;);">Coopernuoto</a>                       <font color="white">166.473</font>       60   <font color="lightgray">139.656</font>  2.327,6         17   <font color="lightgray">14.683</font>   863,7         14   <font color="lightgray">12.134</font>   866,7
+
+ Totali fascia
+ Atleti: 3001     Staffette: 1017 ...... ( 689 - 328 )
+	
+</pre>
+
+	
+<div class="tit_fascia"><a name="f">Fascia F - 1÷25 atleti</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;PIE016384&#39;);">Aquatica Torino ssd</a>               <font color="white">112.226</font>       25    <font color="lightgray">65.697</font>  2.627,9         27   <font color="lightgray">22.931</font>   849,3         27   <font color="lightgray">23.598</font>   874,0
+   2 <a href="javascript:dett(&#39;VEN002124&#39;);">Nuotatori Padovani</a>                <font color="white">103.731</font>       25    <font color="lightgray">61.613</font>  2.464,5         26   <font color="lightgray">20.867</font>   802,6         26   <font color="lightgray">21.251</font>   817,3
+   3 <a href="javascript:dett(&#39;VEN002139&#39;);">PadovaNuoto</a>                        <font color="white">96.800</font>       25    <font color="lightgray">63.946</font>  2.557,8         22   <font color="lightgray">18.745</font>   852,0         17   <font color="lightgray">14.109</font>   829,9
+   4 <a href="javascript:dett(&#39;LOM009402&#39;);">Malaspina Sport Club</a>               <font color="white">94.437</font>       25    <font color="lightgray">62.387</font>  2.495,5         18   <font color="lightgray">15.286</font>   849,2         19   <font color="lightgray">16.764</font>   882,3
+   5 <a href="javascript:dett(&#39;PIE004536&#39;);">Libertas Nuoto Chivasso</a>            <font color="white">89.683</font>       25    <font color="lightgray">57.783</font>  2.311,3         22   <font color="lightgray">17.025</font>   773,9         19   <font color="lightgray">14.875</font>   782,9
+   6 <a href="javascript:dett(&#39;LOM062249&#39;);">La Wellness ssd - Milano</a>           <font color="white">82.004</font>       25    <font color="lightgray">60.043</font>  2.401,7         14   <font color="lightgray">11.795</font>   842,5         12   <font color="lightgray">10.166</font>   847,2
+   7 <a href="javascript:dett(&#39;VEN002955&#39;);">Centro Nuoto Stra</a>                  <font color="white">80.601</font>       25    <font color="lightgray">61.524</font>  2.461,0         14   <font color="lightgray">11.990</font>   856,4          8    <font color="lightgray">7.087</font>   885,9
+   8 <a href="javascript:dett(&#39;PIE004509&#39;);">Nuotatori Canavesani</a>               <font color="white">80.002</font>       25    <font color="lightgray">58.126</font>  2.325,0         19   <font color="lightgray">14.640</font>   770,5          9    <font color="lightgray">7.236</font>   804,0
+   9 <a href="javascript:dett(&#39;VEN002354&#39;);">ssd Natatorium Treviso</a>             <font color="white">73.200</font>       25    <font color="lightgray">62.077</font>  2.483,1         12   <font color="lightgray">10.288</font>   857,3          1      <font color="lightgray">835</font>   835,0
+  10 <a href="javascript:dett(&#39;VEN002276&#39;);">Montenuoto ssd</a>                     <font color="white">69.347</font>       25    <font color="lightgray">59.821</font>  2.392,8         12    <font color="lightgray">9.526</font>   793,8          .        .       .       
+  11 <a href="javascript:dett(&#39;MAR000465&#39;);">Il Grillo ssd  Civitanova</a>          <font color="white">69.137</font>       25    <font color="lightgray">57.109</font>  2.284,4          6    <font color="lightgray">5.139</font>   856,5          8    <font color="lightgray">6.889</font>   861,1
+  12 <a href="javascript:dett(&#39;EMI001454&#39;);">CSI Nuoto Ober Ferrari</a>             <font color="white">67.254</font>       25    <font color="lightgray">56.509</font>  2.260,4          7    <font color="lightgray">5.507</font>   786,7          7    <font color="lightgray">5.238</font>   748,3
+  13 <a href="javascript:dett(&#39;MOL003263&#39;);">Emmedue ssd</a>                        <font color="white">67.237</font>       22    <font color="lightgray">48.209</font>  2.191,3         15   <font color="lightgray">11.090</font>   739,3         10    <font color="lightgray">7.938</font>   793,8
+  14 <a href="javascript:dett(&#39;VEN012905&#39;);">ssd Stilelibero - Preganz</a>          <font color="white">66.667</font>       24    <font color="lightgray">56.460</font>  2.352,5         12   <font color="lightgray">10.207</font>   850,6          .        .       .       
+  15 <a href="javascript:dett(&#39;VEN002892&#39;);">Nuotatori Veneziani</a>                <font color="white">66.489</font>       25    <font color="lightgray">57.536</font>  2.301,4         11    <font color="lightgray">8.953</font>   813,9          .        .       .       
+  16 <a href="javascript:dett(&#39;LOM183271&#39;);">Gonzaga Sport Club ssd</a>             <font color="white">65.926</font>       24    <font color="lightgray">56.027</font>  2.334,5         12    <font color="lightgray">9.899</font>   824,9          .        .       .       
+  17 <a href="javascript:dett(&#39;LOM169243&#39;);">Prosport Acqua ssd</a>                 <font color="white">65.725</font>       21    <font color="lightgray">46.739</font>  2.225,7         16   <font color="lightgray">12.033</font>   752,1          9    <font color="lightgray">6.953</font>   772,6
+  18 <a href="javascript:dett(&#39;EMI001452&#39;);">Aquatic Team Ravenna</a>               <font color="white">63.892</font>       21    <font color="lightgray">49.843</font>  2.373,5          7    <font color="lightgray">5.732</font>   818,9         10    <font color="lightgray">8.317</font>   831,7
+  19 <a href="javascript:dett(&#39;ABR023654&#39;);">Swim Team Abruzzo asd</a>              <font color="white">62.477</font>       24    <font color="lightgray">57.432</font>  2.393,0          6    <font color="lightgray">5.045</font>   840,8          .        .       .       
+  20 <a href="javascript:dett(&#39;TOS030764&#39;);">01 Zerouno ssd - Firenze</a>           <font color="white">61.569</font>       21    <font color="lightgray">47.904</font>  2.281,1          4    <font color="lightgray">3.468</font>   867,0         12   <font color="lightgray">10.197</font>   849,8
+  21 <a href="javascript:dett(&#39;LOM009401&#39;);">Nord Padania Nuoto - Vare</a>          <font color="white">61.064</font>       25    <font color="lightgray">54.890</font>  2.195,6          8    <font color="lightgray">6.174</font>   771,8          .        .       .       
+  22 <a href="javascript:dett(&#39;LAZ101623&#39;);">Zero9 ssd arl</a>                      <font color="white">60.713</font>       24    <font color="lightgray">54.104</font>  2.254,3          8    <font color="lightgray">5.750</font>   718,8          1      <font color="lightgray">859</font>   859,0
+  23 <a href="javascript:dett(&#39;PUG020416&#39;);">Ranidae cssd</a>                       <font color="white">59.891</font>       23    <font color="lightgray">48.022</font>  2.087,9         11    <font color="lightgray">8.010</font>   728,2          5    <font color="lightgray">3.859</font>   771,8
+  24 <a href="javascript:dett(&#39;SIC000128&#39;);">Rari Nantes Palermo 89</a>             <font color="white">58.343</font>       23    <font color="lightgray">49.346</font>  2.145,5         12    <font color="lightgray">8.997</font>   749,8          .        .       .       
+  25 <a href="javascript:dett(&#39;LAZ044604&#39;);">Helios Village Nuoto</a>               <font color="white">58.201</font>       22    <font color="lightgray">47.068</font>  2.139,5         14   <font color="lightgray">11.133</font>   795,2          .        .       .       
+  26 <a href="javascript:dett(&#39;PUG022697&#39;);">Muovi Lecce ssd</a>                    <font color="white">57.947</font>       22    <font color="lightgray">46.948</font>  2.134,0         14   <font color="lightgray">10.999</font>   785,6          .        .       .       
+  27 <a href="javascript:dett(&#39;TRE010132&#39;);">Leno 2001 ssd</a>                      <font color="white">57.016</font>       22    <font color="lightgray">50.490</font>  2.295,0          8    <font color="lightgray">6.526</font>   815,8          .        .       .       
+  28 <a href="javascript:dett(&#39;LOM009370&#39;);">Albatros asd - Lumezzane</a>           <font color="white">56.178</font>       25    <font color="lightgray">52.921</font>  2.116,8          4    <font color="lightgray">3.257</font>   814,2          .        .       .       
+  29 <a href="javascript:dett(&#39;LAZ078641&#39;);">Acqua In Bocca asd</a>                 <font color="white">56.102</font>       24    <font color="lightgray">53.713</font>  2.238,0          3    <font color="lightgray">2.389</font>   796,3          .        .       .       
+  30 <a href="javascript:dett(&#39;TOS000356&#39;);">Chimera Nuoto</a>                      <font color="white">55.859</font>       21    <font color="lightgray">48.594</font>  2.314,0          8    <font color="lightgray">6.402</font>   800,2          1      <font color="lightgray">863</font>   863,0
+  31 <a href="javascript:dett(&#39;VEN002180&#39;);">Rovigo Nuoto</a>                       <font color="white">55.471</font>       24    <font color="lightgray">50.979</font>  2.124,1          6    <font color="lightgray">4.492</font>   748,7          .        .       .       
+  32 <a href="javascript:dett(&#39;SAR000002&#39;);">Esperia asd - Cagliari</a>             <font color="white">55.059</font>       24    <font color="lightgray">55.059</font>  2.294,1          .        .       .          .        .       .       
+  33 <a href="javascript:dett(&#39;LOM029089&#39;);">Libertas SNEF - Erba</a>               <font color="white">54.644</font>       25    <font color="lightgray">54.644</font>  2.185,8          .        .       .          .        .       .       
+  34 <a href="javascript:dett(&#39;VEN004655&#39;);">BPM PN Sport Management</a>            <font color="white">54.436</font>       23    <font color="lightgray">49.116</font>  2.135,5          8    <font color="lightgray">5.320</font>   665,0          .        .       .       
+  35 <a href="javascript:dett(&#39;SAR010780&#39;);">Olbia Nuoto asd</a>                    <font color="white">54.137</font>       24    <font color="lightgray">54.137</font>  2.255,7          .        .       .          .        .       .       
+  36 <a href="javascript:dett(&#39;LOM026092&#39;);">Cilo ssd - Milano</a>                  <font color="white">53.738</font>       23    <font color="lightgray">52.897</font>  2.299,9          .        .       .          1      <font color="lightgray">841</font>   841,0
+  37 <a href="javascript:dett(&#39;MAR014535&#39;);">Team Osimo Nuoto asd</a>               <font color="white">53.460</font>       20    <font color="lightgray">46.230</font>  2.311,5          5    <font color="lightgray">4.120</font>   824,0          4    <font color="lightgray">3.110</font>   777,5
+  38 <a href="javascript:dett(&#39;LIG000130&#39;);">Sportiva Sturla</a>                    <font color="white">53.170</font>       24    <font color="lightgray">53.170</font>  2.215,4          .        .       .          .        .       .       
+  39 <a href="javascript:dett(&#39;SIC017490&#39;);">Waterpolo Despar Messina</a>           <font color="white">53.100</font>       23    <font color="lightgray">47.912</font>  2.083,1          7    <font color="lightgray">5.188</font>   741,1          .        .       .       
+  40 <a href="javascript:dett(&#39;LOM080964&#39;);">Bergamo Swim Team</a>                  <font color="white">52.666</font>       20    <font color="lightgray">47.663</font>  2.383,2          6    <font color="lightgray">5.003</font>   833,8          .        .       .       
+  41 <a href="javascript:dett(&#39;LOM009427&#39;);">Polisp San Giuliano ssd</a>            <font color="white">52.613</font>       23    <font color="lightgray">49.873</font>  2.168,4          4    <font color="lightgray">2.740</font>   685,0          .        .       .       
+  42 <a href="javascript:dett(&#39;LOM103005&#39;);">Tecri Nuoto - Cornaredo</a>            <font color="white">52.513</font>       22    <font color="lightgray">47.939</font>  2.179,0          6    <font color="lightgray">4.574</font>   762,3          .        .       .       
+  43 <a href="javascript:dett(&#39;LOM080922&#39;);">Acqua 1 Village asd - C.P</a>          <font color="white">52.382</font>       18    <font color="lightgray">40.716</font>  2.262,0         11    <font color="lightgray">8.372</font>   761,1          4    <font color="lightgray">3.294</font>   823,5
+  44 <a href="javascript:dett(&#39;EMI025587&#39;);">Sea Sub Modena asd</a>                 <font color="white">52.210</font>       23    <font color="lightgray">52.210</font>  2.270,0          .        .       .          .        .       .       
+  45 <a href="javascript:dett(&#39;SAR000017&#39;);">Nuoto Club Cagliari</a>                <font color="white">52.055</font>       21    <font color="lightgray">50.259</font>  2.393,3          .        .       .          2    <font color="lightgray">1.796</font>   898,0
+  46 <a href="javascript:dett(&#39;SIC015954&#39;);">Asd Ulysse - Messina</a>               <font color="white">52.047</font>       21    <font color="lightgray">44.108</font>  2.100,4         10    <font color="lightgray">7.145</font>   714,5          1      <font color="lightgray">794</font>   794,0
+  47 <a href="javascript:dett(&#39;TOS005120&#39;);">Circolo Nuoto Lucca</a>                <font color="white">51.938</font>       23    <font color="lightgray">51.938</font>  2.258,2          .        .       .          .        .       .       
+  48 <a href="javascript:dett(&#39;LOM009437&#39;);">DDS ssd</a>                            <font color="white">51.495</font>       22    <font color="lightgray">49.854</font>  2.266,1          .        .       .          2    <font color="lightgray">1.641</font>   820,5
+  49 <a href="javascript:dett(&#39;LOM023065&#39;);">GIS Milano ssd</a>                     <font color="white">50.787</font>       21    <font color="lightgray">47.558</font>  2.264,7          .        .       .          4    <font color="lightgray">3.229</font>   807,2
+  50 <a href="javascript:dett(&#39;TRE000003&#39;);">Buonconsiglio Nuoto</a>                <font color="white">50.464</font>       21    <font color="lightgray">44.055</font>  2.097,9          9    <font color="lightgray">6.409</font>   712,1          .        .       .       
+  51 <a href="javascript:dett(&#39;SAR000070&#39;);">Tennis Club Su Planu</a>               <font color="white">49.975</font>       23    <font color="lightgray">49.975</font>  2.172,8          .        .       .          .        .       .       
+  52 <a href="javascript:dett(&#39;LOM160020&#39;);">Sporting Lodi ssd</a>                  <font color="white">49.835</font>       21    <font color="lightgray">45.758</font>  2.179,0          5    <font color="lightgray">4.077</font>   815,4          .        .       .       
+  53 <a href="javascript:dett(&#39;LOM009378&#39;);">Ice Club Como</a>                      <font color="white">49.590</font>       21    <font color="lightgray">48.129</font>  2.291,9          2    <font color="lightgray">1.461</font>   730,5          .        .       .       
+  54 <a href="javascript:dett(&#39;UMB007497&#39;);">Amat.Nuoto Lib. Soc.Coop</a>           <font color="white">49.447</font>       21    <font color="lightgray">44.920</font>  2.139,0          6    <font color="lightgray">4.527</font>   754,5          .        .       .       
+  55 <a href="javascript:dett(&#39;VEN035063&#39;);">Centro Sport Palladio spa</a>          <font color="white">48.992</font>       15    <font color="lightgray">36.618</font>  2.441,2         10    <font color="lightgray">8.738</font>   873,8          4    <font color="lightgray">3.636</font>   909,0
+  56 <a href="javascript:dett(&#39;PIE025319&#39;);">CSR Granda ssd</a>                     <font color="white">48.381</font>       20    <font color="lightgray">46.833</font>  2.341,7          2    <font color="lightgray">1.548</font>   774,0          .        .       .       
+  57 <a href="javascript:dett(&#39;SIC003152&#39;);">Tennis Cl. Match Ball -SR</a>          <font color="white">48.139</font>       22    <font color="lightgray">48.139</font>  2.188,1          .        .       .          .        .       .       
+  58 <a href="javascript:dett(&#39;LAZ061359&#39;);">Rari Nantes Albano ssd</a>             <font color="white">47.919</font>       16    <font color="lightgray">36.066</font>  2.254,1          9    <font color="lightgray">7.074</font>   786,0          6    <font color="lightgray">4.779</font>   796,5
+  59 <a href="javascript:dett(&#39;LOM054871&#39;);">Settefrati Libertas MN 33</a>          <font color="white">47.396</font>       21    <font color="lightgray">46.590</font>  2.218,6          .        .       .          1      <font color="lightgray">806</font>   806,0
+  60 <a href="javascript:dett(&#39;LAZ050379&#39;);">Latina Aquateam</a>                    <font color="white">47.194</font>       21    <font color="lightgray">47.194</font>  2.247,3          .        .       .          .        .       .       
+  61 <a href="javascript:dett(&#39;CAM012019&#39;);">Pol Balnaea - Battipaglia</a>          <font color="white">47.042</font>       20    <font color="lightgray">43.106</font>  2.155,3          5    <font color="lightgray">3.936</font>   787,2          .        .       .       
+  62 <a href="javascript:dett(&#39;CAM033616&#39;);">Rhyfel ssd</a>                         <font color="white">46.411</font>       19    <font color="lightgray">43.052</font>  2.265,9          3    <font color="lightgray">2.523</font>   841,0          1      <font color="lightgray">836</font>   836,0
+  63 <a href="javascript:dett(&#39;VEN002899&#39;);">Serenissima Nuoto Club</a>             <font color="white">46.149</font>       20    <font color="lightgray">45.389</font>  2.269,5          .        .       .          1      <font color="lightgray">760</font>   760,0
+  64 <a href="javascript:dett(&#39;SIC049214&#39;);">Sprinteam ssd</a>                      <font color="white">46.085</font>       21    <font color="lightgray">46.085</font>  2.194,5          .        .       .          .        .       .       
+  65 <a href="javascript:dett(&#39;LAZ093990&#39;);">Kristall Sporting Club ss</a>          <font color="white">45.982</font>       17    <font color="lightgray">36.398</font>  2.141,1         12    <font color="lightgray">9.584</font>   798,7          .        .       .       
+  66 <a href="javascript:dett(&#39;EMI001456&#39;);">Nuoto Club Sassuolo</a>                <font color="white">45.786</font>       17    <font color="lightgray">39.000</font>  2.294,1          2    <font color="lightgray">1.611</font>   805,5          6    <font color="lightgray">5.175</font>   862,5
+  67 <a href="javascript:dett(&#39;VEN026680&#39;);">Ranazzurra Conegliano ssd</a>          <font color="white">45.693</font>       20    <font color="lightgray">45.693</font>  2.284,7          .        .       .          .        .       .       
+  68 <a href="javascript:dett(&#39;SAR000054&#39;);">RN Acquatica Nuoro</a>                 <font color="white">45.521</font>       21    <font color="lightgray">45.521</font>  2.167,7          .        .       .          .        .       .       
+  69 <a href="javascript:dett(&#39;SIC018883&#39;);">Aqua Fit ssd - S.Gregorio</a>          <font color="white">45.254</font>       19    <font color="lightgray">39.632</font>  2.085,9          8    <font color="lightgray">5.622</font>   702,8          .        .       .       
+  70 <a href="javascript:dett(&#39;LIG000151&#39;);">Foltzer ssd - Genova</a>               <font color="white">45.185</font>       17    <font color="lightgray">37.249</font>  2.191,1         10    <font color="lightgray">7.936</font>   793,6          .        .       .       
+  71 <a href="javascript:dett(&#39;LAZ035126&#39;);">Nantes Ostiensis</a>                   <font color="white">45.143</font>       16    <font color="lightgray">36.207</font>  2.262,9          9    <font color="lightgray">7.301</font>   811,2          2    <font color="lightgray">1.635</font>   817,5
+  72 <a href="javascript:dett(&#39;LAZ000908&#39;);">Vis Nova Roma asd</a>                  <font color="white">45.078</font>       20    <font color="lightgray">45.078</font>  2.253,9          .        .       .          .        .       .       
+  73 <a href="javascript:dett(&#39;PIE028872&#39;);">Natatio Omnibus asd</a>                <font color="white">45.029</font>       18    <font color="lightgray">37.568</font>  2.087,1         10    <font color="lightgray">7.461</font>   746,1          .        .       .       
+  74 <a href="javascript:dett(&#39;SAR006852&#39;);">Atlantide ssd - Elmas</a>              <font color="white">44.542</font>       19    <font color="lightgray">44.542</font>  2.344,3          .        .       .          .        .       .       
+  75 <a href="javascript:dett(&#39;LAZ000837&#39;);">Rari Nantes Aprilia</a>                <font color="white">43.999</font>       19    <font color="lightgray">40.278</font>  2.119,9          5    <font color="lightgray">3.721</font>   744,2          .        .       .       
+  76 <a href="javascript:dett(&#39;VEN028306&#39;);">Rhodigium Nuoto 2006 ssd</a>           <font color="white">43.589</font>       17    <font color="lightgray">37.007</font>  2.176,9          8    <font color="lightgray">5.843</font>   730,4          1      <font color="lightgray">739</font>   739,0
+  77 <a href="javascript:dett(&#39;MAR025848&#39;);">Fano +Sport Asd Pol</a>                <font color="white">43.536</font>       19    <font color="lightgray">40.548</font>  2.134,1          1      <font color="lightgray">800</font>   800,0          3    <font color="lightgray">2.188</font>   729,3
+  78 <a href="javascript:dett(&#39;EMI001480&#39;);">Nuoto Cl.Azzurra 91 - BO</a>           <font color="white">42.902</font>       19    <font color="lightgray">42.902</font>  2.258,0          .        .       .          .        .       .       
+  79 <a href="javascript:dett(&#39;EMI013628&#39;);">Nuoto AICS Bologna</a>                 <font color="white">42.800</font>       20    <font color="lightgray">42.070</font>  2.103,5          1      <font color="lightgray">730</font>   730,0          .        .       .       
+  80 <a href="javascript:dett(&#39;MAR008579&#39;);">Fanum Fortunae Nuoto</a>               <font color="white">42.578</font>       15    <font color="lightgray">35.754</font>  2.383,6          4    <font color="lightgray">3.420</font>   855,0          4    <font color="lightgray">3.404</font>   851,0
+  81 <a href="javascript:dett(&#39;FRI001097&#39;);">UISP Nuoto Cordenons</a>               <font color="white">42.547</font>       17    <font color="lightgray">38.564</font>  2.268,5          5    <font color="lightgray">3.983</font>   796,6          .        .       .       
+  82 <a href="javascript:dett(&#39;TOS003967&#39;);">Asd Blu Water</a>                      <font color="white">42.525</font>       19    <font color="lightgray">39.614</font>  2.084,9          4    <font color="lightgray">2.911</font>   727,8          .        .       .       
+  83 <a href="javascript:dett(&#39;SAR012194&#39;);">Frog Swimming Lib.Cagliar</a>          <font color="white">42.515</font>       20    <font color="lightgray">42.515</font>  2.125,8          .        .       .          .        .       .       
+  84 <a href="javascript:dett(&#39;LAZ070474&#39;);">Rari Nantes Bel Poggio ss</a>          <font color="white">41.952</font>       15    <font color="lightgray">34.358</font>  2.290,5          6    <font color="lightgray">5.059</font>   843,2          3    <font color="lightgray">2.535</font>   845,0
+  85 <a href="javascript:dett(&#39;LAZ075029&#39;);">Jolly ssd - Roma</a>                   <font color="white">41.767</font>       16    <font color="lightgray">34.217</font>  2.138,6         10    <font color="lightgray">7.550</font>   755,0          .        .       .       
+  86 <a href="javascript:dett(&#39;ABR009757&#39;);">Centro Nuoto Sulmona</a>               <font color="white">41.547</font>       14    <font color="lightgray">33.573</font>  2.398,1          4    <font color="lightgray">3.391</font>   847,8          5    <font color="lightgray">4.583</font>   916,6
+  87 <a href="javascript:dett(&#39;LOM033353&#39;);">Rezzato N - ssd arl</a>                <font color="white">41.363</font>       19    <font color="lightgray">41.363</font>  2.177,0          .        .       .          .        .       .       
+  88 <a href="javascript:dett(&#39;CAM000055&#39;);">Sporting Club Flegreo</a>              <font color="white">40.948</font>       15    <font color="lightgray">34.609</font>  2.307,3          8    <font color="lightgray">6.339</font>   792,4          .        .       .       
+  89 <a href="javascript:dett(&#39;VEN002894&#39;);">Rari Nantes Venezia</a>                <font color="white">40.826</font>       18    <font color="lightgray">40.826</font>  2.268,1          .        .       .          .        .       .       
+  90 <a href="javascript:dett(&#39;LIG000155&#39;);">Idea Sport ssd</a>                     <font color="white">40.825</font>       17    <font color="lightgray">39.203</font>  2.306,1          .        .       .          2    <font color="lightgray">1.622</font>   811,0
+  91 <a href="javascript:dett(&#39;VEN013175&#39;);">asd AbanoNuoto</a>                     <font color="white">40.806</font>       21    <font color="lightgray">40.806</font>  1.943,1          .        .       .          .        .       .       
+  92 <a href="javascript:dett(&#39;PIE019464&#39;);">NC Montecarlo - Casale Mo</a>          <font color="white">40.418</font>       18    <font color="lightgray">40.418</font>  2.245,4          .        .       .          .        .       .       
+  93 <a href="javascript:dett(&#39;LAZ053859&#39;);">Augustea S.C. ssd</a>                  <font color="white">40.257</font>       17    <font color="lightgray">36.883</font>  2.169,6          4    <font color="lightgray">3.374</font>   843,5          .        .       .       
+  94 <a href="javascript:dett(&#39;EMI027192&#39;);">Acqua Time ssd</a>                     <font color="white">40.121</font>       18    <font color="lightgray">40.121</font>  2.228,9          .        .       .          .        .       .       
+  95 <a href="javascript:dett(&#39;PUG016476&#39;);">Planet Andria ssd</a>                  <font color="white">40.067</font>       19    <font color="lightgray">40.067</font>  2.108,8          .        .       .          .        .       .       
+  96 <a href="javascript:dett(&#39;LOM009408&#39;);">Nuoto Club Seregno</a>                 <font color="white">40.006</font>       18    <font color="lightgray">40.006</font>  2.222,6          .        .       .          .        .       .       
+  97 <a href="javascript:dett(&#39;VEN004572&#39;);">Nuoto Giunone - Caldiero</a>           <font color="white">39.707</font>       16    <font color="lightgray">37.335</font>  2.333,4          3    <font color="lightgray">2.372</font>   790,7          .        .       .       
+  98 <a href="javascript:dett(&#39;VEN028749&#39;);">asd Tennis Club Peschiera</a>          <font color="white">39.424</font>       19    <font color="lightgray">39.424</font>  2.074,9          .        .       .          .        .       .       
+  99 <a href="javascript:dett(&#39;EMI001490&#39;);">Nuotatori Ravennati</a>                <font color="white">39.369</font>       17    <font color="lightgray">38.535</font>  2.266,8          .        .       .          1      <font color="lightgray">834</font>   834,0
+ 100 <a href="javascript:dett(&#39;MAR000233&#39;);">Adriakos Nuoto - Senigall</a>          <font color="white">39.277</font>       18    <font color="lightgray">39.277</font>  2.182,1          .        .       .          .        .       .       
+ 101 <a href="javascript:dett(&#39;VEN041932&#39;);">Team Sport Isola asd</a>               <font color="white">39.250</font>       16    <font color="lightgray">37.793</font>  2.362,1          2    <font color="lightgray">1.457</font>   728,5          .        .       .       
+ 102 <a href="javascript:dett(&#39;LOM009462&#39;);">In Sport ssd - Vimercate</a>           <font color="white">39.026</font>       18    <font color="lightgray">39.026</font>  2.168,1          .        .       .          .        .       .       
+ 103 <a href="javascript:dett(&#39;TOS046399&#39;);">Suprema Nuoto asd</a>                  <font color="white">39.022</font>       17    <font color="lightgray">34.885</font>  2.052,1          6    <font color="lightgray">4.137</font>   689,5          .        .       .       
+ 104 <a href="javascript:dett(&#39;TOS018570&#39;);">Ass.Nuoto Lucca Capannori</a>          <font color="white">38.909</font>       18    <font color="lightgray">38.177</font>  2.120,9          1      <font color="lightgray">732</font>   732,0          .        .       .       
+ 105 <a href="javascript:dett(&#39;CAM030907&#39;);">Caravaggio S.V. Aqua ssd</a>           <font color="white">38.793</font>       18    <font color="lightgray">38.793</font>  2.155,2          .        .       .          .        .       .       
+ 106 <a href="javascript:dett(&#39;LOM084322&#39;);">Sport &amp; Fitness ssd - Bre</a>          <font color="white">38.415</font>       18    <font color="lightgray">38.415</font>  2.134,2          .        .       .          .        .       .       
+ 107 <a href="javascript:dett(&#39;VEN002174&#39;);">Amatori N Casale di Scodo</a>          <font color="white">38.355</font>       15    <font color="lightgray">31.964</font>  2.130,9          9    <font color="lightgray">6.391</font>   710,1          .        .       .       
+ 108 <a href="javascript:dett(&#39;LAZ000838&#39;);">Serapo Sport Gaeta</a>                 <font color="white">38.329</font>       15    <font color="lightgray">31.518</font>  2.101,2         10    <font color="lightgray">6.811</font>   681,1          .        .       .       
+ 109 <a href="javascript:dett(&#39;VEN002126&#39;);">ssd Gabbiano - Campodarse</a>          <font color="white">38.191</font>       15    <font color="lightgray">36.520</font>  2.434,7          2    <font color="lightgray">1.671</font>   835,5          .        .       .       
+ 110 <a href="javascript:dett(&#39;FRI000007&#39;);">US Triestina Nuoto</a>                 <font color="white">38.043</font>       10    <font color="lightgray">22.938</font>  2.293,8         20   <font color="lightgray">15.105</font>   755,2          .        .       .       
+ 111 <a href="javascript:dett(&#39;LIG000126&#39;);">Spazio R.N.Camogli</a>                 <font color="white">37.791</font>       16    <font color="lightgray">37.002</font>  2.312,6          1      <font color="lightgray">789</font>   789,0          .        .       .       
+ 112 <a href="javascript:dett(&#39;LAZ087629&#39;);">Daily Sport asd</a>                    <font color="white">37.522</font>       14    <font color="lightgray">32.629</font>  2.330,6          6    <font color="lightgray">4.893</font>   815,5          .        .       .       
+ 113 <a href="javascript:dett(&#39;MAR021591&#39;);">Conero Wellness ssd</a>                <font color="white">37.462</font>       14    <font color="lightgray">30.908</font>  2.207,7          7    <font color="lightgray">5.790</font>   827,1          1      <font color="lightgray">764</font>   764,0
+ 114 <a href="javascript:dett(&#39;LOM009383&#39;);">Rane Rosse asd</a>                     <font color="white">37.186</font>       14    <font color="lightgray">32.263</font>  2.304,5          6    <font color="lightgray">4.923</font>   820,5          .        .       .       
+ 115 <a href="javascript:dett(&#39;LOM009336&#39;);">Canottieri Garda Salo`</a>             <font color="white">37.070</font>       14    <font color="lightgray">32.864</font>  2.347,4          5    <font color="lightgray">4.206</font>   841,2          .        .       .       
+ 116 <a href="javascript:dett(&#39;VEN005281&#39;);">Centro Nuoto Rosa` ssd</a>             <font color="white">37.055</font>       15    <font color="lightgray">37.055</font>  2.470,3          .        .       .          .        .       .       
+ 117 <a href="javascript:dett(&#39;LAZ031702&#39;);">Aria Sport ssd</a>                     <font color="white">37.002</font>       17    <font color="lightgray">35.641</font>  2.096,5          2    <font color="lightgray">1.361</font>   680,5          .        .       .       
+ 118 <a href="javascript:dett(&#39;SIC000185&#39;);">Aquarius asd - Trapani</a>             <font color="white">36.942</font>       17    <font color="lightgray">36.217</font>  2.130,4          1      <font color="lightgray">725</font>   725,0          .        .       .       
+ 119 <a href="javascript:dett(&#39;PIE000544&#39;);">Sisport Spa ssd</a>                    <font color="white">36.932</font>       14    <font color="lightgray">32.857</font>  2.346,9          4    <font color="lightgray">3.241</font>   810,2          1      <font color="lightgray">834</font>   834,0
+ 120 <a href="javascript:dett(&#39;PIE000540&#39;);">Rari Nantes Torino</a>                 <font color="white">36.770</font>       15    <font color="lightgray">36.770</font>  2.451,3          .        .       .          .        .       .       
+ 121 <a href="javascript:dett(&#39;PUG028058&#39;);">DNA Nadir asd</a>                      <font color="white">36.688</font>       18    <font color="lightgray">35.300</font>  1.961,1          2    <font color="lightgray">1.388</font>   694,0          .        .       .       
+ 122 <a href="javascript:dett(&#39;LIG000127&#39;);">Chiavari Nuoto</a>                     <font color="white">36.423</font>       15    <font color="lightgray">33.260</font>  2.217,3          3    <font color="lightgray">2.343</font>   781,0          1      <font color="lightgray">820</font>   820,0
+ 123 <a href="javascript:dett(&#39;LOM072451&#39;);">A.P.Padana ssd</a>                     <font color="white">36.133</font>       13    <font color="lightgray">30.976</font>  2.382,8          4    <font color="lightgray">3.461</font>   865,2          2    <font color="lightgray">1.696</font>   848,0
+ 124 <a href="javascript:dett(&#39;VEN032192&#39;);">Aquapolis ssd - Bassano d</a>          <font color="white">35.913</font>       16    <font color="lightgray">35.913</font>  2.244,6          .        .       .          .        .       .       
+ 125 <a href="javascript:dett(&#39;EMI001447&#39;);">Nuoto Club 91 Parma</a>                <font color="white">35.390</font>       14    <font color="lightgray">33.679</font>  2.405,6          1      <font color="lightgray">889</font>   889,0          1      <font color="lightgray">822</font>   822,0
+ 126 <a href="javascript:dett(&#39;LAZ061823&#39;);">Sport Palace Roma asd</a>              <font color="white">35.326</font>       15    <font color="lightgray">34.470</font>  2.298,0          1      <font color="lightgray">856</font>   856,0          .        .       .       
+ 127 <a href="javascript:dett(&#39;PUG024197&#39;);">Nuova Pianeta Benessere</a>            <font color="white">35.286</font>       15    <font color="lightgray">32.069</font>  2.137,9          4    <font color="lightgray">3.217</font>   804,2          .        .       .       
+ 128 <a href="javascript:dett(&#39;SAR013054&#39;);">All Together Coop.Soc.</a>             <font color="white">35.245</font>       17    <font color="lightgray">35.245</font>  2.073,2          .        .       .          .        .       .       
+ 129 <a href="javascript:dett(&#39;PUG013101&#39;);">Nuoto Castellana ssd</a>               <font color="white">35.240</font>       18    <font color="lightgray">33.840</font>  1.880,0          2    <font color="lightgray">1.400</font>   700,0          .        .       .       
+ 130 <a href="javascript:dett(&#39;SIC024962&#39;);">Etna Nuoto asd</a>                     <font color="white">35.079</font>       16    <font color="lightgray">35.079</font>  2.192,4          .        .       .          .        .       .       
+ 131 <a href="javascript:dett(&#39;TOS000005&#39;);">Esseci Nuoto</a>                       <font color="white">34.919</font>       15    <font color="lightgray">33.496</font>  2.233,1          2    <font color="lightgray">1.423</font>   711,5          .        .       .       
+ 132 <a href="javascript:dett(&#39;SIC000141&#39;);">Circ.Canott. R.Di Lauria</a>           <font color="white">34.861</font>       12    <font color="lightgray">31.099</font>  2.591,6          4    <font color="lightgray">3.762</font>   940,5          .        .       .       
+ 133 <a href="javascript:dett(&#39;VEN025396&#39;);">Conselve Nuoto</a>                     <font color="white">34.792</font>       16    <font color="lightgray">34.792</font>  2.174,5          .        .       .          .        .       .       
+ 134 <a href="javascript:dett(&#39;UMB000012&#39;);">Umbria Nuoto</a>                       <font color="white">34.698</font>       13    <font color="lightgray">29.164</font>  2.243,4          6    <font color="lightgray">4.720</font>   786,7          1      <font color="lightgray">814</font>   814,0
+ 135 <a href="javascript:dett(&#39;MAR026473&#39;);">Sport Village ssd -Pesaro</a>          <font color="white">34.564</font>       16    <font color="lightgray">34.564</font>  2.160,3          .        .       .          .        .       .       
+ 136 <a href="javascript:dett(&#39;AAS000546&#39;);">BOLZANO NUOTO</a>                      <font color="white">34.100</font>       13    <font color="lightgray">30.148</font>  2.319,1          5    <font color="lightgray">3.952</font>   790,4          .        .       .       
+ 137 <a href="javascript:dett(&#39;LAZ070066&#39;);">CS Onda Blu Torvajanica</a>            <font color="white">34.063</font>       13    <font color="lightgray">28.622</font>  2.201,7          7    <font color="lightgray">5.441</font>   777,3          .        .       .       
+ 138 <a href="javascript:dett(&#39;LOM073858&#39;);">Team Insubrika asd</a>                 <font color="white">33.891</font>       14    <font color="lightgray">33.891</font>  2.420,8          .        .       .          .        .       .       
+ 139 <a href="javascript:dett(&#39;LOM009342&#39;);">Verolanuoto</a>                        <font color="white">33.600</font>       14    <font color="lightgray">33.600</font>  2.400,0          .        .       .          .        .       .       
+ 140 <a href="javascript:dett(&#39;LAZ078011&#39;);">Stelle Marine ssd</a>                  <font color="white">33.458</font>       14    <font color="lightgray">32.662</font>  2.333,0          1      <font color="lightgray">796</font>   796,0          .        .       .       
+ 141 <a href="javascript:dett(&#39;LAZ040115&#39;);">Ssd Fin Plus - Roma</a>                <font color="white">33.337</font>       14    <font color="lightgray">29.097</font>  2.078,4          3    <font color="lightgray">2.150</font>   716,7          3    <font color="lightgray">2.090</font>   696,7
+ 142 <a href="javascript:dett(&#39;LIG000123&#39;);">Andrea Doria</a>                       <font color="white">33.133</font>       11    <font color="lightgray">28.732</font>  2.612,0          4    <font color="lightgray">3.654</font>   913,5          1      <font color="lightgray">747</font>   747,0
+ 143 <a href="javascript:dett(&#39;LAZ024813&#39;);">Roma 2000 ssd</a>                      <font color="white">32.909</font>       13    <font color="lightgray">27.870</font>  2.143,8          6    <font color="lightgray">4.378</font>   729,7          1      <font color="lightgray">661</font>   661,0
+ 144 <a href="javascript:dett(&#39;FRI001086&#39;);">RN Adria Monfalcone</a>                <font color="white">32.900</font>       11    <font color="lightgray">25.223</font>  2.293,0         10    <font color="lightgray">7.677</font>   767,7          .        .       .       
+ 145 <a href="javascript:dett(&#39;SIC000159&#39;);">Circ.Canottieri Ortigia</a>            <font color="white">32.701</font>       15    <font color="lightgray">32.701</font>  2.180,1          .        .       .          .        .       .       
+ 146 <a href="javascript:dett(&#39;EMI030074&#39;);">GENS AQUATICA SAN MARINO</a>           <font color="white">32.593</font>       14    <font color="lightgray">29.559</font>  2.111,4          2    <font color="lightgray">1.513</font>   756,5          2    <font color="lightgray">1.521</font>   760,5
+ 147 <a href="javascript:dett(&#39;VEN041901&#39;);">Sporting Club Noale ssd</a>            <font color="white">32.478</font>       13    <font color="lightgray">32.478</font>  2.498,3          .        .       .          .        .       .       
+ 148 <a href="javascript:dett(&#39;LAZ008610&#39;);">La Piscina Crawl 2000  RM</a>          <font color="white">32.429</font>       15    <font color="lightgray">30.346</font>  2.023,1          3    <font color="lightgray">2.083</font>   694,3          .        .       .       
+ 149 <a href="javascript:dett(&#39;EMI001428&#39;);">Reggiana Nuoto</a>                     <font color="white">31.929</font>       13    <font color="lightgray">30.432</font>  2.340,9          1      <font color="lightgray">646</font>   646,0          1      <font color="lightgray">851</font>   851,0
+ 150 <a href="javascript:dett(&#39;SIC000106&#39;);">Nuoto Milazzo asd</a>                  <font color="white">31.785</font>       14    <font color="lightgray">28.904</font>  2.064,6          4    <font color="lightgray">2.881</font>   720,2          .        .       .       
+ 151 <a href="javascript:dett(&#39;LOM009394&#39;);">Viadana Nuoto Libertas</a>             <font color="white">31.665</font>       13    <font color="lightgray">29.986</font>  2.306,6          .        .       .          2    <font color="lightgray">1.679</font>   839,5
+ 152 <a href="javascript:dett(&#39;MAR000150&#39;);">Komaros Sub Ancona</a>                 <font color="white">31.579</font>       15    <font color="lightgray">31.579</font>  2.105,3          .        .       .          .        .       .       
+ 153 <a href="javascript:dett(&#39;LOM097474&#39;);">Enjoy ssd - Cernusco</a>               <font color="white">31.458</font>       14    <font color="lightgray">31.458</font>  2.247,0          .        .       .          .        .       .       
+ 154 <a href="javascript:dett(&#39;LAZ078002&#39;);">Olgiata 20.12 ssd</a>                  <font color="white">31.458</font>       13    <font color="lightgray">28.405</font>  2.185,0          4    <font color="lightgray">3.053</font>   763,2          .        .       .       
+ 155 <a href="javascript:dett(&#39;PUG011429&#39;);">Mediterraneo Sp.- Taranto</a>          <font color="white">31.392</font>       15    <font color="lightgray">30.744</font>  2.049,6          1      <font color="lightgray">648</font>   648,0          .        .       .       
+ 156 <a href="javascript:dett(&#39;PIE013956&#39;);">Dynamic Sport</a>                      <font color="white">31.242</font>       14    <font color="lightgray">29.711</font>  2.122,2          2    <font color="lightgray">1.531</font>   765,5          .        .       .       
+ 157 <a href="javascript:dett(&#39;VEN035140&#39;);">Clodia Piscina &amp; F - Chio</a>          <font color="white">31.162</font>       13    <font color="lightgray">28.262</font>  2.174,0          4    <font color="lightgray">2.900</font>   725,0          .        .       .       
+ 158 <a href="javascript:dett(&#39;SIC049065&#39;);">Ekipe ssd</a>                          <font color="white">31.105</font>       14    <font color="lightgray">31.105</font>  2.221,8          .        .       .          .        .       .       
+ 159 <a href="javascript:dett(&#39;ABR022541&#39;);">Teramo Nuoto</a>                       <font color="white">30.966</font>       10    <font color="lightgray">21.589</font>  2.158,9         10    <font color="lightgray">7.076</font>   707,6          3    <font color="lightgray">2.301</font>   767,0
+ 160 <a href="javascript:dett(&#39;SIC043279&#39;);">Barcellona Nuoto asd</a>               <font color="white">30.906</font>       14    <font color="lightgray">27.976</font>  1.998,3          4    <font color="lightgray">2.930</font>   732,5          .        .       .       
+ 161 <a href="javascript:dett(&#39;CAM029238&#39;);">Sp.Nuoto Pen.Sorrentina</a>            <font color="white">30.672</font>       13    <font color="lightgray">30.672</font>  2.359,4          .        .       .          .        .       .       
+ 162 <a href="javascript:dett(&#39;SIC018858&#39;);">Nuoto Catania</a>                      <font color="white">30.361</font>       15    <font color="lightgray">30.361</font>  2.024,1          .        .       .          .        .       .       
+ 163 <a href="javascript:dett(&#39;PIE003949&#39;);">Nuoto Club Torino</a>                  <font color="white">30.038</font>       11    <font color="lightgray">27.338</font>  2.485,3          3    <font color="lightgray">2.700</font>   900,0          .        .       .       
+ 164 <a href="javascript:dett(&#39;PUG007000&#39;);">Albatros S.C. ssd</a>                  <font color="white">29.825</font>       15    <font color="lightgray">29.825</font>  1.988,3          .        .       .          .        .       .       
+ 165 <a href="javascript:dett(&#39;TOS000421&#39;);">Centro Nuoto Montecatini</a>           <font color="white">29.714</font>       13    <font color="lightgray">29.714</font>  2.285,7          .        .       .          .        .       .       
+ 166 <a href="javascript:dett(&#39;LIG000163&#39;);">Nuotatori Rivarolesi</a>               <font color="white">29.624</font>       14    <font color="lightgray">29.624</font>  2.116,0          .        .       .          .        .       .       
+ 167 <a href="javascript:dett(&#39;MAR000329&#39;);">Co.Ge.Se. San Benedetto</a>            <font color="white">29.414</font>       12    <font color="lightgray">27.717</font>  2.309,8          2    <font color="lightgray">1.697</font>   848,5          .        .       .       
+ 168 <a href="javascript:dett(&#39;TOS042785&#39;);">Team Acqua Sport ssd</a>               <font color="white">29.413</font>       12    <font color="lightgray">28.572</font>  2.381,0          1      <font color="lightgray">841</font>   841,0          .        .       .       
+ 169 <a href="javascript:dett(&#39;LAZ058207&#39;);">All Round asd</a>                      <font color="white">29.283</font>       11    <font color="lightgray">25.200</font>  2.290,9          4    <font color="lightgray">3.235</font>   808,8          1      <font color="lightgray">848</font>   848,0
+ 170 <a href="javascript:dett(&#39;VEN015991&#39;);">Nuoto Master Verona In-Sp</a>          <font color="white">29.128</font>       12    <font color="lightgray">26.050</font>  2.170,8          4    <font color="lightgray">3.078</font>   769,5          .        .       .       
+ 171 <a href="javascript:dett(&#39;PUG022351&#39;);">Dharmha ssd</a>                        <font color="white">28.893</font>       13    <font color="lightgray">27.405</font>  2.108,1          2    <font color="lightgray">1.488</font>   744,0          .        .       .       
+ 172 <a href="javascript:dett(&#39;MAR000263&#39;);">Chiaravalle Nuoto asd</a>              <font color="white">28.873</font>       12    <font color="lightgray">25.818</font>  2.151,5          2    <font color="lightgray">1.400</font>   700,0          2    <font color="lightgray">1.655</font>   827,5
+ 173 <a href="javascript:dett(&#39;LAZ044285&#39;);">Sport 2000 ssd - Roma</a>              <font color="white">28.872</font>       11    <font color="lightgray">25.603</font>  2.327,5          4    <font color="lightgray">3.269</font>   817,2          .        .       .       
+ 174 <a href="javascript:dett(&#39;LOM044674&#39;);">Stradivari Nuoto</a>                   <font color="white">28.830</font>       13    <font color="lightgray">26.057</font>  2.004,4          4    <font color="lightgray">2.773</font>   693,2          .        .       .       
+ 175 <a href="javascript:dett(&#39;PIE026801&#39;);">OASI Laura Vicuna - Rival</a>          <font color="white">28.545</font>       13    <font color="lightgray">25.481</font>  1.960,1          5    <font color="lightgray">3.064</font>   612,8          .        .       .       
+ 176 <a href="javascript:dett(&#39;VEN044912&#39;);">ROSA BLU ASD</a>                       <font color="white">27.494</font>       13    <font color="lightgray">27.494</font>  2.114,9          .        .       .          .        .       .       
+ 177 <a href="javascript:dett(&#39;LAZ087922&#39;);">Athena Sp.Club -Bracciano</a>          <font color="white">27.456</font>       11    <font color="lightgray">24.971</font>  2.270,1          3    <font color="lightgray">2.485</font>   828,3          .        .       .       
+ 178 <a href="javascript:dett(&#39;ABR000184&#39;);">Club L`Aquila Nuoto</a>                <font color="white">27.343</font>       11    <font color="lightgray">25.025</font>  2.275,0          3    <font color="lightgray">2.318</font>   772,7          .        .       .       
+ 179 <a href="javascript:dett(&#39;EMI031089&#39;);">Team Nuoto Forlì asd</a>               <font color="white">27.184</font>       13    <font color="lightgray">26.752</font>  2.057,8          1      <font color="lightgray">432</font>   432,0          .        .       .       
+ 180 <a href="javascript:dett(&#39;AAS001310&#39;);">SSV Bozen</a>                          <font color="white">27.178</font>       12    <font color="lightgray">25.810</font>  2.150,8          2    <font color="lightgray">1.368</font>   684,0          .        .       .       
+ 181 <a href="javascript:dett(&#39;CAM019852&#39;);">Asd Real Caserta Nuoto</a>             <font color="white">26.921</font>       14    <font color="lightgray">26.921</font>  1.922,9          .        .       .          .        .       .       
+ 182 <a href="javascript:dett(&#39;SAR000001&#39;);">Rari Nantes Cagliari asd</a>           <font color="white">26.726</font>       12    <font color="lightgray">26.726</font>  2.227,2          .        .       .          .        .       .       
+ 183 <a href="javascript:dett(&#39;LOM009403&#39;);">GSL asd - Cinisello B.</a>             <font color="white">26.652</font>       12    <font color="lightgray">25.084</font>  2.090,3          2    <font color="lightgray">1.568</font>   784,0          .        .       .       
+ 184 <a href="javascript:dett(&#39;VEN038556&#39;);">Sporting Club Verona</a>               <font color="white">26.610</font>       11    <font color="lightgray">26.610</font>  2.419,1          .        .       .          .        .       .       
+ 185 <a href="javascript:dett(&#39;CAM000047&#39;);">Centro Ester - Napoli</a>              <font color="white">26.548</font>       15    <font color="lightgray">26.548</font>  1.769,9          .        .       .          .        .       .       
+ 186 <a href="javascript:dett(&#39;TOS018710&#39;);">Nuoto UISP 2003 - Cascina</a>          <font color="white">26.415</font>       12    <font color="lightgray">26.415</font>  2.201,3          .        .       .          .        .       .       
+ 187 <a href="javascript:dett(&#39;VEN034131&#39;);">Free Time asd - S.Bonifac</a>          <font color="white">26.341</font>       12    <font color="lightgray">26.341</font>  2.195,1          .        .       .          .        .       .       
+ 188 <a href="javascript:dett(&#39;VEN005203&#39;);">Schio Nuoto ssd rl</a>                 <font color="white">25.793</font>        9    <font color="lightgray">21.766</font>  2.418,4          4    <font color="lightgray">3.146</font>   786,5          1      <font color="lightgray">881</font>   881,0
+ 189 <a href="javascript:dett(&#39;LOM033629&#39;);">Sky Line Nuoto - C.puster</a>          <font color="white">25.666</font>       10    <font color="lightgray">22.651</font>  2.265,1          4    <font color="lightgray">3.015</font>   753,8          .        .       .       
+ 190 <a href="javascript:dett(&#39;PUG000004&#39;);">Payton Bari asd</a>                    <font color="white">25.501</font>       11    <font color="lightgray">25.501</font>  2.318,3          .        .       .          .        .       .       
+ 191 <a href="javascript:dett(&#39;VEN047734&#39;);">CENTRO NUOTO LE BANDIE SS</a>          <font color="white">24.948</font>       11    <font color="lightgray">24.948</font>  2.268,0          .        .       .          .        .       .       
+ 192 <a href="javascript:dett(&#39;LOM009340&#39;);">Chiari Nuoto</a>                       <font color="white">24.732</font>       11    <font color="lightgray">24.732</font>  2.248,4          .        .       .          .        .       .       
+ 193 <a href="javascript:dett(&#39;LAZ048714&#39;);">CSI Roma Flaminio</a>                  <font color="white">24.725</font>       10    <font color="lightgray">23.150</font>  2.315,0          1      <font color="lightgray">763</font>   763,0          1      <font color="lightgray">812</font>   812,0
+ 194 <a href="javascript:dett(&#39;LIG000170&#39;);">Lerici Sport ssd</a>                   <font color="white">24.716</font>       12    <font color="lightgray">24.716</font>  2.059,7          .        .       .          .        .       .       
+ 195 <a href="javascript:dett(&#39;LAZ000852&#39;);">Sport Club Roma 70</a>                 <font color="white">24.571</font>       11    <font color="lightgray">21.468</font>  1.951,6          5    <font color="lightgray">3.103</font>   620,6          .        .       .       
+ 196 <a href="javascript:dett(&#39;PUG014266&#39;);">Asd Piscina Impero</a>                 <font color="white">24.479</font>       12    <font color="lightgray">23.657</font>  1.971,4          1      <font color="lightgray">822</font>   822,0          .        .       .       
+ 197 <a href="javascript:dett(&#39;TOS004873&#39;);">Artiglio Nuoto  Viareggio</a>          <font color="white">24.432</font>        9    <font color="lightgray">21.041</font>  2.337,9          4    <font color="lightgray">3.391</font>   847,8          .        .       .       
+ 198 <a href="javascript:dett(&#39;FRI000992&#39;);">Vigili Fuoco - Trieste</a>             <font color="white">24.393</font>        9    <font color="lightgray">21.893</font>  2.432,6          3    <font color="lightgray">2.500</font>   833,3          .        .       .       
+ 199 <a href="javascript:dett(&#39;LAZ027260&#39;);">Dimensione N Vitorchiano</a>           <font color="white">24.379</font>       11    <font color="lightgray">23.621</font>  2.147,4          1      <font color="lightgray">758</font>   758,0          .        .       .       
+ 200 <a href="javascript:dett(&#39;LIG000143&#39;);">Lavagna 90</a>                         <font color="white">24.342</font>       10    <font color="lightgray">21.462</font>  2.146,2          4    <font color="lightgray">2.880</font>   720,0          .        .       .       
+ 201 <a href="javascript:dett(&#39;UMB013850&#39;);">Piscine Stadio Fitness W</a>           <font color="white">24.335</font>        8    <font color="lightgray">20.003</font>  2.500,4          2    <font color="lightgray">1.672</font>   836,0          3    <font color="lightgray">2.660</font>   886,7
+ 202 <a href="javascript:dett(&#39;VEN002185&#39;);">Nottoli Nuoto srl</a>                  <font color="white">24.212</font>       10    <font color="lightgray">24.212</font>  2.421,2          .        .       .          .        .       .       
+ 203 <a href="javascript:dett(&#39;LOM037007&#39;);">Spazio Sport One - Palazz</a>          <font color="white">23.797</font>       11    <font color="lightgray">23.797</font>  2.163,4          .        .       .          .        .       .       
+ 204 <a href="javascript:dett(&#39;CAM000036&#39;);">Jolly Nuoto Cl. Benevento</a>          <font color="white">23.581</font>       11    <font color="lightgray">22.755</font>  2.068,6          1      <font color="lightgray">826</font>   826,0          .        .       .       
+ 205 <a href="javascript:dett(&#39;VEN042095&#39;);">Centro Sportivo Hof ssd</a>            <font color="white">23.510</font>       11    <font color="lightgray">23.510</font>  2.137,3          .        .       .          .        .       .       
+ 206 <a href="javascript:dett(&#39;LIG015247&#39;);">Lerici Nuoto Master</a>                <font color="white">23.237</font>       10    <font color="lightgray">23.237</font>  2.323,7          .        .       .          .        .       .       
+ 207 <a href="javascript:dett(&#39;LOM052188&#39;);">Wet Life Villa Guardia</a>             <font color="white">23.215</font>       11    <font color="lightgray">23.215</font>  2.110,5          .        .       .          .        .       .       
+ 208 <a href="javascript:dett(&#39;PUG027971&#39;);">Seven Sport Sistem ssd</a>             <font color="white">23.148</font>       11    <font color="lightgray">21.824</font>  1.984,0          2    <font color="lightgray">1.324</font>   662,0          .        .       .       
+ 209 <a href="javascript:dett(&#39;VEN009897&#39;);">CSS Coord.Serv.Sport ssd</a>           <font color="white">22.942</font>        9    <font color="lightgray">18.736</font>  2.081,8          6    <font color="lightgray">4.206</font>   701,0          .        .       .       
+ 210 <a href="javascript:dett(&#39;SAR000045&#39;);">Asd Gruppo in Forma - CA</a>           <font color="white">22.819</font>       11    <font color="lightgray">22.819</font>  2.074,5          .        .       .          .        .       .       
+ 211 <a href="javascript:dett(&#39;LIG020786&#39;);">on Sport Sestri Levante</a>            <font color="white">22.432</font>       10    <font color="lightgray">22.432</font>  2.243,2          .        .       .          .        .       .       
+ 212 <a href="javascript:dett(&#39;SAR015911&#39;);">Waterland Nuoto asd</a>                <font color="white">22.288</font>       11    <font color="lightgray">22.288</font>  2.026,2          .        .       .          .        .       .       
+ 213 <a href="javascript:dett(&#39;LAZ101829&#39;);">Village Nuoto asd</a>                  <font color="white">22.160</font>       10    <font color="lightgray">20.780</font>  2.078,0          2    <font color="lightgray">1.380</font>   690,0          .        .       .       
+ 214 <a href="javascript:dett(&#39;LOM103691&#39;);">Team Trezzo Sport ssd</a>              <font color="white">22.052</font>        9    <font color="lightgray">21.209</font>  2.356,6          .        .       .          1      <font color="lightgray">843</font>   843,0
+ 215 <a href="javascript:dett(&#39;TOS000777&#39;);">Centro Nuoto Cortona</a>               <font color="white">21.812</font>       10    <font color="lightgray">21.812</font>  2.181,2          .        .       .          .        .       .       
+ 216 <a href="javascript:dett(&#39;LAZ094571&#39;);">Atlantide sc  ssd</a>                  <font color="white">21.791</font>        9    <font color="lightgray">20.946</font>  2.327,3          1      <font color="lightgray">845</font>   845,0          .        .       .       
+ 217 <a href="javascript:dett(&#39;LOM036923&#39;);">asd Viribus Unitis - Bosi</a>          <font color="white">21.638</font>       10    <font color="lightgray">21.638</font>  2.163,8          .        .       .          .        .       .       
+ 218 <a href="javascript:dett(&#39;LIG000177&#39;);">Carisa Rari Nantes Savona</a>          <font color="white">21.637</font>        9    <font color="lightgray">21.637</font>  2.404,1          .        .       .          .        .       .       
+ 219 <a href="javascript:dett(&#39;PIE003669&#39;);">Polisp UISP River Borgaro</a>          <font color="white">21.001</font>        9    <font color="lightgray">19.723</font>  2.191,4          2    <font color="lightgray">1.278</font>   639,0          .        .       .       
+ 220 <a href="javascript:dett(&#39;LAZ093945&#39;);">G. SPORT VILLAGE SSD</a>               <font color="white">20.970</font>        8    <font color="lightgray">17.962</font>  2.245,3          4    <font color="lightgray">3.008</font>   752,0          .        .       .       
+ 221 <a href="javascript:dett(&#39;PUG021369&#39;);">Oltremare ssd - Lecce</a>              <font color="white">20.949</font>       10    <font color="lightgray">20.949</font>  2.094,9          .        .       .          .        .       .       
+ 222 <a href="javascript:dett(&#39;CAM019275&#39;);">Swimming Sorrento asd</a>              <font color="white">20.881</font>       10    <font color="lightgray">20.180</font>  2.018,0          1      <font color="lightgray">701</font>   701,0          .        .       .       
+ 223 <a href="javascript:dett(&#39;LOM017469&#39;);">asd Quanta Sp.Village - M</a>          <font color="white">20.808</font>       10    <font color="lightgray">20.808</font>  2.080,8          .        .       .          .        .       .       
+ 224 <a href="javascript:dett(&#39;SAR013316&#39;);">Acquamania asd - Cagliari</a>          <font color="white">20.782</font>       11    <font color="lightgray">20.782</font>  1.889,3          .        .       .          .        .       .       
+ 225 <a href="javascript:dett(&#39;EMI001449&#39;);">Nuoto Club Lugo</a>                    <font color="white">20.728</font>        9    <font color="lightgray">19.978</font>  2.219,8          .        .       .          1      <font color="lightgray">750</font>   750,0
+ 226 <a href="javascript:dett(&#39;EMI017845&#39;);">Masternuoto Fidenza</a>                <font color="white">20.638</font>        9    <font color="lightgray">20.638</font>  2.293,1          .        .       .          .        .       .       
+ 227 <a href="javascript:dett(&#39;SIC000044&#39;);">HdueO Sport &amp; Animaz.  CT</a>          <font color="white">20.633</font>       10    <font color="lightgray">20.633</font>  2.063,3          .        .       .          .        .       .       
+ 228 <a href="javascript:dett(&#39;VEN005227&#39;);">Leosport asd - Villafranc</a>          <font color="white">20.575</font>        9    <font color="lightgray">20.575</font>  2.286,1          .        .       .          .        .       .       
+ 229 <a href="javascript:dett(&#39;VEN002984&#39;);">Fondazione M.Bentegodi</a>             <font color="white">20.196</font>        9    <font color="lightgray">20.196</font>  2.244,0          .        .       .          .        .       .       
+ 230 <a href="javascript:dett(&#39;TOS003368&#39;);">Nuoto Valdinievole</a>                 <font color="white">20.092</font>        9    <font color="lightgray">19.364</font>  2.151,6          1      <font color="lightgray">728</font>   728,0          .        .       .       
+ 231 <a href="javascript:dett(&#39;CAM024092&#39;);">Villa delle Giade ssd</a>              <font color="white">19.924</font>        9    <font color="lightgray">19.169</font>  2.129,9          1      <font color="lightgray">755</font>   755,0          .        .       .       
+ 232 <a href="javascript:dett(&#39;LAZ067060&#39;);">Accademia Nuoto Marino</a>             <font color="white">19.868</font>       10    <font color="lightgray">19.868</font>  1.986,8          .        .       .          .        .       .       
+ 233 <a href="javascript:dett(&#39;VEN039721&#39;);">JesoloNuoto</a>                        <font color="white">19.802</font>       10    <font color="lightgray">19.802</font>  1.980,2          .        .       .          .        .       .       
+ 234 <a href="javascript:dett(&#39;SIC022485&#39;);">Athon asd - Augusta</a>                <font color="white">19.778</font>        9    <font color="lightgray">19.778</font>  2.197,6          .        .       .          .        .       .       
+ 235 <a href="javascript:dett(&#39;LOM059846&#39;);">SPM Sport ssd - Paullo</a>             <font color="white">19.769</font>        7    <font color="lightgray">15.007</font>  2.143,9          6    <font color="lightgray">4.762</font>   793,7          .        .       .       
+ 236 <a href="javascript:dett(&#39;LAZ064562&#39;);">Roman Sport City ssd</a>               <font color="white">19.632</font>        8    <font color="lightgray">18.159</font>  2.269,9          2    <font color="lightgray">1.473</font>   736,5          .        .       .       
+ 237 <a href="javascript:dett(&#39;EMI032228&#39;);">Pol.Bondeno Chi Gioca</a>              <font color="white">19.499</font>        9    <font color="lightgray">18.733</font>  2.081,4          1      <font color="lightgray">766</font>   766,0          .        .       .       
+ 238 <a href="javascript:dett(&#39;EMI001408&#39;);">CUS Bologna</a>                        <font color="white">19.311</font>        8    <font color="lightgray">18.563</font>  2.320,4          1      <font color="lightgray">748</font>   748,0          .        .       .       
+ 239 <a href="javascript:dett(&#39;LOM033364&#39;);">Pratogrande Sport - Garla</a>          <font color="white">19.289</font>        8    <font color="lightgray">19.289</font>  2.411,1          .        .       .          .        .       .       
+ 240 <a href="javascript:dett(&#39;EMI001569&#39;);">DLF Nuoto Rimini</a>                   <font color="white">19.129</font>        8    <font color="lightgray">17.604</font>  2.200,5          2    <font color="lightgray">1.525</font>   762,5          .        .       .       
+ 241 <a href="javascript:dett(&#39;MAR028274&#39;);">Centro Nuoto Macerata ssd</a>          <font color="white">19.021</font>        9    <font color="lightgray">19.021</font>  2.113,4          .        .       .          .        .       .       
+ 242 <a href="javascript:dett(&#39;CAM034357&#39;);">Pandora Sport asd</a>                  <font color="white">18.812</font>       11    <font color="lightgray">18.265</font>  1.660,5          1      <font color="lightgray">547</font>   547,0          .        .       .       
+ 243 <a href="javascript:dett(&#39;SIC000018&#39;);">CUS Palermo</a>                        <font color="white">18.471</font>        8    <font color="lightgray">18.471</font>  2.308,9          .        .       .          .        .       .       
+ 244 <a href="javascript:dett(&#39;LOM009389&#39;);">Canottieri Mincio</a>                  <font color="white">18.354</font>        8    <font color="lightgray">18.354</font>  2.294,3          .        .       .          .        .       .       
+ 245 <a href="javascript:dett(&#39;VEN032016&#39;);">Stella Marina ssd - Arcad</a>          <font color="white">18.258</font>        8    <font color="lightgray">18.258</font>  2.282,3          .        .       .          .        .       .       
+ 246 <a href="javascript:dett(&#39;MAR000566&#39;);">Pol Pian del Bruscolo</a>              <font color="white">18.196</font>        8    <font color="lightgray">17.469</font>  2.183,6          1      <font color="lightgray">727</font>   727,0          .        .       .       
+ 247 <a href="javascript:dett(&#39;TOS054740&#39;);">Masterlab Rosignano asd</a>            <font color="white">18.077</font>        8    <font color="lightgray">18.077</font>  2.259,6          .        .       .          .        .       .       
+ 248 <a href="javascript:dett(&#39;LAZ098737&#39;);">Gruppo Pesce Roma asd</a>              <font color="white">17.998</font>        9    <font color="lightgray">17.998</font>  1.999,8          .        .       .          .        .       .       
+ 249 <a href="javascript:dett(&#39;LAZ088701&#39;);">CS Santa Lucia Filippini</a>           <font color="white">17.636</font>        8    <font color="lightgray">17.636</font>  2.204,5          .        .       .          .        .       .       
+ 250 <a href="javascript:dett(&#39;TOS000724&#39;);">Nuoto Piombino</a>                     <font color="white">17.629</font>        8    <font color="lightgray">17.629</font>  2.203,6          .        .       .          .        .       .       
+ 251 <a href="javascript:dett(&#39;LAZ039648&#39;);">Ferratella Sport</a>                   <font color="white">17.619</font>        8    <font color="lightgray">17.619</font>  2.202,4          .        .       .          .        .       .       
+ 252 <a href="javascript:dett(&#39;LOM091868&#39;);">Tibidabo ssd - Concesio</a>            <font color="white">17.499</font>        8    <font color="lightgray">17.499</font>  2.187,4          .        .       .          .        .       .       
+ 253 <a href="javascript:dett(&#39;CAL000020&#39;);">Lacinia Nuoto</a>                      <font color="white">17.450</font>        7    <font color="lightgray">16.636</font>  2.376,6          .        .       .          1      <font color="lightgray">814</font>   814,0
+ 254 <a href="javascript:dett(&#39;EMI030077&#39;);">SAN MARINO NUOTO</a>                   <font color="white">17.358</font>        7    <font color="lightgray">16.535</font>  2.362,1          1      <font color="lightgray">823</font>   823,0          .        .       .       
+ 255 <a href="javascript:dett(&#39;LOM059845&#39;);">Lecco Olimpica Nuoto</a>               <font color="white">17.309</font>        8    <font color="lightgray">17.309</font>  2.163,6          .        .       .          .        .       .       
+ 256 <a href="javascript:dett(&#39;LOM009448&#39;);">asd Futura - Morbegno</a>              <font color="white">17.151</font>        8    <font color="lightgray">17.151</font>  2.143,9          .        .       .          .        .       .       
+ 257 <a href="javascript:dett(&#39;CAM000065&#39;);">Del Bo AQavion</a>                     <font color="white">16.965</font>        7    <font color="lightgray">16.147</font>  2.306,7          1      <font color="lightgray">818</font>   818,0          .        .       .       
+ 258 <a href="javascript:dett(&#39;LOM009460&#39;);">NC Castiglione delle Stiv</a>          <font color="white">16.904</font>        8    <font color="lightgray">16.904</font>  2.113,0          .        .       .          .        .       .       
+ 259 <a href="javascript:dett(&#39;CAM025702&#39;);">Country Sport Avellino sp</a>          <font color="white">16.795</font>        8    <font color="lightgray">16.060</font>  2.007,5          1      <font color="lightgray">735</font>   735,0          .        .       .       
+ 260 <a href="javascript:dett(&#39;LOM009339&#39;);">Bergamo Nuoto</a>                      <font color="white">16.684</font>        8    <font color="lightgray">16.684</font>  2.085,5          .        .       .          .        .       .       
+ 261 <a href="javascript:dett(&#39;PUG009190&#39;);">Aquarius Piscina Canosa</a>            <font color="white">16.530</font>        9    <font color="lightgray">16.530</font>  1.836,7          .        .       .          .        .       .       
+ 262 <a href="javascript:dett(&#39;LAZ080910&#39;);">H2O Nuoto asd</a>                      <font color="white">16.500</font>        7    <font color="lightgray">16.500</font>  2.357,1          .        .       .          .        .       .       
+ 263 <a href="javascript:dett(&#39;TOS001468&#39;);">Pallanuoto Benfica Viareg</a>          <font color="white">16.205</font>        7    <font color="lightgray">16.205</font>  2.315,0          .        .       .          .        .       .       
+ 264 <a href="javascript:dett(&#39;PIE025752&#39;);">L`Acqua di Pianeta Sport</a>           <font color="white">16.168</font>        8    <font color="lightgray">16.168</font>  2.021,0          .        .       .          .        .       .       
+ 265 <a href="javascript:dett(&#39;VEN002181&#39;);">Adria Nuoto</a>                        <font color="white">16.122</font>        8    <font color="lightgray">16.122</font>  2.015,3          .        .       .          .        .       .       
+ 266 <a href="javascript:dett(&#39;SAR004584&#39;);">Asd Swim Sassari</a>                   <font color="white">16.064</font>        7    <font color="lightgray">16.064</font>  2.294,9          .        .       .          .        .       .       
+ 267 <a href="javascript:dett(&#39;LOM080971&#39;);">San Carlo Sport - Milano</a>           <font color="white">15.800</font>        7    <font color="lightgray">15.800</font>  2.257,1          .        .       .          .        .       .       
+ 268 <a href="javascript:dett(&#39;CAL000010&#39;);">CN Sub Villa S.Giovanni</a>            <font color="white">15.754</font>        7    <font color="lightgray">15.754</font>  2.250,6          .        .       .          .        .       .       
+ 269 <a href="javascript:dett(&#39;TOS008179&#39;);">Pol Olimpia Colle Vd`Elsa</a>          <font color="white">15.737</font>        7    <font color="lightgray">15.737</font>  2.248,1          .        .       .          .        .       .       
+ 270 <a href="javascript:dett(&#39;SAR000042&#39;);">Oppidum Sport - Cagliari</a>           <font color="white">15.695</font>        8    <font color="lightgray">15.695</font>  1.961,9          .        .       .          .        .       .       
+ 271 <a href="javascript:dett(&#39;FRI000420&#39;);">Unione Nuoto Friuli</a>                <font color="white">15.611</font>        7    <font color="lightgray">15.611</font>  2.230,1          .        .       .          .        .       .       
+ 272 <a href="javascript:dett(&#39;LAZ062874&#39;);">Ifit Sport Center asd</a>              <font color="white">15.578</font>        7    <font color="lightgray">15.578</font>  2.225,4          .        .       .          .        .       .       
+ 273 <a href="javascript:dett(&#39;LAZ105337&#39;);">Sama Sporting ssd</a>                  <font color="white">15.565</font>        7    <font color="lightgray">15.565</font>  2.223,6          .        .       .          .        .       .       
+ 274 <a href="javascript:dett(&#39;ABR000967&#39;);">Swamp Swimming asd</a>                 <font color="white">15.552</font>        7    <font color="lightgray">15.552</font>  2.221,7          .        .       .          .        .       .       
+ 275 <a href="javascript:dett(&#39;TOS017204&#39;);">Amatori Nuoto Follonica</a>            <font color="white">15.309</font>        6    <font color="lightgray">15.309</font>  2.551,5          .        .       .          .        .       .       
+ 276 <a href="javascript:dett(&#39;AAS000755&#39;);">SSV Brixen</a>                         <font color="white">15.266</font>        6    <font color="lightgray">14.512</font>  2.418,7          1      <font color="lightgray">754</font>   754,0          .        .       .       
+ 277 <a href="javascript:dett(&#39;FRI000921&#39;);">San Vito Nuoto</a>                     <font color="white">15.136</font>        6    <font color="lightgray">14.320</font>  2.386,7          1      <font color="lightgray">816</font>   816,0          .        .       .       
+ 278 <a href="javascript:dett(&#39;LOM028349&#39;);">Libertas Merate Due asd</a>            <font color="white">14.964</font>        7    <font color="lightgray">14.964</font>  2.137,7          .        .       .          .        .       .       
+ 279 <a href="javascript:dett(&#39;EMI027000&#39;);">Multisport scsd</a>                    <font color="white">14.953</font>        6    <font color="lightgray">14.034</font>  2.339,0          1      <font color="lightgray">919</font>   919,0          .        .       .       
+ 280 <a href="javascript:dett(&#39;LOM100647&#39;);">Sport Club 12 sd - Ispra</a>           <font color="white">14.804</font>        7    <font color="lightgray">14.804</font>  2.114,9          .        .       .          .        .       .       
+ 281 <a href="javascript:dett(&#39;LAZ000847&#39;);">Coser Nuoto asd</a>                    <font color="white">14.788</font>        6    <font color="lightgray">14.788</font>  2.464,7          .        .       .          .        .       .       
+ 282 <a href="javascript:dett(&#39;PIE004816&#39;);">Libertas Due Valli - Luse</a>          <font color="white">14.749</font>        7    <font color="lightgray">14.749</font>  2.107,0          .        .       .          .        .       .       
+ 283 <a href="javascript:dett(&#39;LOM183276&#39;);">CSM Swim Team asd</a>                  <font color="white">14.738</font>        7    <font color="lightgray">14.738</font>  2.105,4          .        .       .          .        .       .       
+ 284 <a href="javascript:dett(&#39;TOS054741&#39;);">Rari Nantes Massa asd</a>              <font color="white">14.609</font>        5    <font color="lightgray">12.874</font>  2.574,8          .        .       .          2    <font color="lightgray">1.735</font>   867,5
+ 285 <a href="javascript:dett(&#39;PUG024870&#39;);">Vigor Nuoto Brindisi asd</a>           <font color="white">14.541</font>        7    <font color="lightgray">13.826</font>  1.975,1          1      <font color="lightgray">715</font>   715,0          .        .       .       
+ 286 <a href="javascript:dett(&#39;CAM000836&#39;);">Simar Delfino Nuoto - CE</a>           <font color="white">14.519</font>        7    <font color="lightgray">13.839</font>  1.977,0          1      <font color="lightgray">680</font>   680,0          .        .       .       
+ 287 <a href="javascript:dett(&#39;CAM000061&#39;);">Campolongo Hospital RN Sa</a>          <font color="white">14.512</font>        7    <font color="lightgray">14.512</font>  2.073,1          .        .       .          .        .       .       
+ 288 <a href="javascript:dett(&#39;SIC043921&#39;);">H2o Aquatic Center asd</a>             <font color="white">14.435</font>        6    <font color="lightgray">12.393</font>  2.065,5          3    <font color="lightgray">2.042</font>   680,7          .        .       .       
+ 289 <a href="javascript:dett(&#39;CAM000097&#39;);">CUS Salerno asd</a>                    <font color="white">14.293</font>        6    <font color="lightgray">14.293</font>  2.382,2          .        .       .          .        .       .       
+ 290 <a href="javascript:dett(&#39;VEN019195&#39;);">Sporting Club Arbizzano</a>            <font color="white">14.015</font>        6    <font color="lightgray">14.015</font>  2.335,8          .        .       .          .        .       .       
+ 291 <a href="javascript:dett(&#39;TOS002471&#39;);">Arezzo Nuoto</a>                       <font color="white">14.016</font>        7    <font color="lightgray">13.388</font>  1.912,6          1      <font color="lightgray">628</font>   628,0          .        .       .       
+ 292 <a href="javascript:dett(&#39;LAZ070945&#39;);">Villa York Sporting Club</a>           <font color="white">13.840</font>        5    <font color="lightgray">11.526</font>  2.305,2          3    <font color="lightgray">2.314</font>   771,3          .        .       .       
+ 293 <a href="javascript:dett(&#39;LOM009406&#39;);">Fanfulla Nuoto e Pallanuo</a>          <font color="white">13.839</font>        5    <font color="lightgray">12.135</font>  2.427,0          2    <font color="lightgray">1.704</font>   852,0          .        .       .       
+ 294 <a href="javascript:dett(&#39;PUG000061&#39;);">Pol Centrosport Brindisi</a>           <font color="white">13.822</font>        5    <font color="lightgray">12.133</font>  2.426,6          2    <font color="lightgray">1.689</font>   844,5          .        .       .       
+ 295 <a href="javascript:dett(&#39;UMB010448&#39;);">Team Orte asd</a>                      <font color="white">13.718</font>        5    <font color="lightgray">11.491</font>  2.298,2          3    <font color="lightgray">2.227</font>   742,3          .        .       .       
+ 296 <a href="javascript:dett(&#39;CAL002114&#39;);">Calabria Swim Race asd</a>             <font color="white">13.240</font>        6    <font color="lightgray">13.240</font>  2.206,7          .        .       .          .        .       .       
+ 297 <a href="javascript:dett(&#39;CAM000066&#39;);">Carpisa Yamamay Acquachia</a>          <font color="white">13.150</font>        6    <font color="lightgray">13.150</font>  2.191,7          .        .       .          .        .       .       
+ 298 <a href="javascript:dett(&#39;VEN002887&#39;);">Piave Nuoto - San Dona`</a>            <font color="white">13.022</font>        6    <font color="lightgray">13.022</font>  2.170,3          .        .       .          .        .       .       
+ 299 <a href="javascript:dett(&#39;PUG026065&#39;);">Accademia Nuoto  Barletta</a>          <font color="white">13.016</font>        6    <font color="lightgray">12.303</font>  2.050,5          1      <font color="lightgray">713</font>   713,0          .        .       .       
+ 300 <a href="javascript:dett(&#39;TOS029563&#39;);">Certaldo Nuoto</a>                     <font color="white">12.941</font>        6    <font color="lightgray">12.941</font>  2.156,8          .        .       .          .        .       .       
+ 301 <a href="javascript:dett(&#39;EMI028451&#39;);">Team Futura asd - Emilia</a>           <font color="white">12.880</font>        5    <font color="lightgray">12.024</font>  2.404,8          1      <font color="lightgray">856</font>   856,0          .        .       .       
+ 302 <a href="javascript:dett(&#39;CAM000787&#39;);">Pallanuoto Salerno</a>                 <font color="white">12.870</font>        6    <font color="lightgray">12.870</font>  2.145,0          .        .       .          .        .       .       
+ 303 <a href="javascript:dett(&#39;LOM051598&#39;);">Nuoto Sud Milano - Pieve</a>           <font color="white">12.619</font>        5    <font color="lightgray">12.619</font>  2.523,8          .        .       .          .        .       .       
+ 304 <a href="javascript:dett(&#39;CAM015647&#39;);">Asd Cavasports</a>                     <font color="white">12.575</font>        6    <font color="lightgray">12.575</font>  2.095,8          .        .       .          .        .       .       
+ 305 <a href="javascript:dett(&#39;ABR000205&#39;);">Acqua Azzurra Atri</a>                 <font color="white">11.924</font>        5    <font color="lightgray">11.924</font>  2.384,8          .        .       .          .        .       .       
+ 306 <a href="javascript:dett(&#39;MAR000146&#39;);">Senigallia Nuoto asd</a>               <font color="white">11.881</font>        5    <font color="lightgray">11.122</font>  2.224,4          1      <font color="lightgray">759</font>   759,0          .        .       .       
+ 307 <a href="javascript:dett(&#39;CAL008053&#39;);">CS Il Gabbiano Paola ssd</a>           <font color="white">11.700</font>        5    <font color="lightgray">11.700</font>  2.340,0          .        .       .          .        .       .       
+ 308 <a href="javascript:dett(&#39;TOS030471&#39;);">Nuoto Livorno</a>                      <font color="white">11.622</font>        5    <font color="lightgray">11.622</font>  2.324,4          .        .       .          .        .       .       
+ 309 <a href="javascript:dett(&#39;CAL011435&#39;);">Scorpion Nuoto asd</a>                 <font color="white">11.097</font>        5    <font color="lightgray">11.097</font>  2.219,4          .        .       .          .        .       .       
+ 310 <a href="javascript:dett(&#39;LAZ088409&#39;);">Aquarea Water Project ssd</a>          <font color="white">10.964</font>        5    <font color="lightgray">10.964</font>  2.192,8          .        .       .          .        .       .       
+ 311 <a href="javascript:dett(&#39;CAM000067&#39;);">Partenope Nuoto</a>                    <font color="white">10.881</font>        5    <font color="lightgray">10.881</font>  2.176,2          .        .       .          .        .       .       
+ 312 <a href="javascript:dett(&#39;MAR027044&#39;);">Q-Bo Sporting Club ssd</a>             <font color="white">10.876</font>        5     <font color="lightgray">9.547</font>  1.909,4          2    <font color="lightgray">1.329</font>   664,5          .        .       .       
+ 313 <a href="javascript:dett(&#39;VEN041897&#39;);">Parco Livenza Srl S.D.</a>             <font color="white">10.773</font>        5    <font color="lightgray">10.773</font>  2.154,6          .        .       .          .        .       .       
+ 314 <a href="javascript:dett(&#39;EMI001458&#39;);">Centro Nuoto Copparo</a>               <font color="white">10.692</font>        5    <font color="lightgray">10.692</font>  2.138,4          .        .       .          .        .       .       
+ 315 <a href="javascript:dett(&#39;CAM029275&#39;);">Special - Team asd</a>                 <font color="white">10.641</font>        4    <font color="lightgray">10.641</font>  2.660,3          .        .       .          .        .       .       
+ 316 <a href="javascript:dett(&#39;SIC023483&#39;);">asd Aquademia</a>                      <font color="white">10.598</font>        5    <font color="lightgray">10.598</font>  2.119,6          .        .       .          .        .       .       
+ 317 <a href="javascript:dett(&#39;LOM023054&#39;);">Lambro Nuoto</a>                       <font color="white">10.573</font>        5    <font color="lightgray">10.573</font>  2.114,6          .        .       .          .        .       .       
+ 318 <a href="javascript:dett(&#39;LOM009316&#39;);">Canottieri Nino Bixio</a>              <font color="white">10.338</font>        5    <font color="lightgray">10.338</font>  2.067,6          .        .       .          .        .       .       
+ 319 <a href="javascript:dett(&#39;LAZ000878&#39;);">Athlon ssd - Roma</a>                  <font color="white">10.293</font>        4     <font color="lightgray">8.826</font>  2.206,5          2    <font color="lightgray">1.467</font>   733,5          .        .       .       
+ 320 <a href="javascript:dett(&#39;EMI021925&#39;);">Pol.Villaggio Fanciullo</a>             <font color="white">9.898</font>        4     <font color="lightgray">9.898</font>  2.474,5          .        .       .          .        .       .       
+ 321 <a href="javascript:dett(&#39;LAZ045527&#39;);">Circ.Nuoto SC Cassino</a>               <font color="white">9.847</font>        4     <font color="lightgray">9.847</font>  2.461,8          .        .       .          .        .       .       
+ 322 <a href="javascript:dett(&#39;CAM021450&#39;);">Swiming Club Quattroventi</a>           <font color="white">9.799</font>        5     <font color="lightgray">9.799</font>  1.959,8          .        .       .          .        .       .       
+ 323 <a href="javascript:dett(&#39;LOM009322&#39;);">Como Nuoto</a>                          <font color="white">9.790</font>        4     <font color="lightgray">9.790</font>  2.447,5          .        .       .          .        .       .       
+ 324 <a href="javascript:dett(&#39;PIE017488&#39;);">Vivisport UISP Fossano as</a>           <font color="white">9.780</font>        4     <font color="lightgray">9.780</font>  2.445,0          .        .       .          .        .       .       
+ 325 <a href="javascript:dett(&#39;UMB005530&#39;);">Gryphus Sporting Club</a>               <font color="white">9.699</font>        3     <font color="lightgray">7.877</font>  2.625,7          2    <font color="lightgray">1.822</font>   911,0          .        .       .       
+ 326 <a href="javascript:dett(&#39;LAZ079535&#39;);">Anguillara Nuoto asd</a>                <font color="white">9.685</font>        5     <font color="lightgray">9.685</font>  1.937,0          .        .       .          .        .       .       
+ 327 <a href="javascript:dett(&#39;AAS000547&#39;);">AS Merano</a>                           <font color="white">9.577</font>        4     <font color="lightgray">9.577</font>  2.394,3          .        .       .          .        .       .       
+ 328 <a href="javascript:dett(&#39;LIG000179&#39;);">Amatori Nuoto Savona</a>                <font color="white">9.545</font>        4     <font color="lightgray">9.545</font>  2.386,3          .        .       .          .        .       .       
+ 329 <a href="javascript:dett(&#39;LIG008956&#39;);">Marina Militare  - Spezia</a>           <font color="white">9.527</font>        4     <font color="lightgray">9.527</font>  2.381,8          .        .       .          .        .       .       
+ 330 <a href="javascript:dett(&#39;PIE032662&#39;);">Ronchiverdi ssd</a>                     <font color="white">9.492</font>        5     <font color="lightgray">9.492</font>  1.898,4          .        .       .          .        .       .       
+ 331 <a href="javascript:dett(&#39;LOM107216&#39;);">CUS GEAS Milano asd</a>                 <font color="white">9.482</font>        4     <font color="lightgray">9.482</font>  2.370,5          .        .       .          .        .       .       
+ 332 <a href="javascript:dett(&#39;SIC026643&#39;);">Onda Azzurra asd -Scordia</a>           <font color="white">9.403</font>        5     <font color="lightgray">9.403</font>  1.880,6          .        .       .          .        .       .       
+ 333 <a href="javascript:dett(&#39;TOS039435&#39;);">Futura Club I Cavalieri</a>             <font color="white">9.402</font>        4     <font color="lightgray">9.402</font>  2.350,5          .        .       .          .        .       .       
+ 334 <a href="javascript:dett(&#39;LOM102231&#39;);">Nuoto Club Brebbia</a>                  <font color="white">9.401</font>        4     <font color="lightgray">9.401</font>  2.350,3          .        .       .          .        .       .       
+ 335 <a href="javascript:dett(&#39;MAR000437&#39;);">Salus Nuoto - Matelica</a>              <font color="white">9.255</font>        4     <font color="lightgray">9.255</font>  2.313,8          .        .       .          .        .       .       
+ 336 <a href="javascript:dett(&#39;MAR012503&#39;);">Usd Nuoto Montefeltro</a>               <font color="white">9.226</font>        4     <font color="lightgray">9.226</font>  2.306,5          .        .       .          .        .       .       
+ 337 <a href="javascript:dett(&#39;MAR025452&#39;);">Verdeazzurro asd</a>                    <font color="white">9.197</font>        4     <font color="lightgray">8.523</font>  2.130,8          1      <font color="lightgray">674</font>   674,0          .        .       .       
+ 338 <a href="javascript:dett(&#39;EMI022153&#39;);">Savena Nuoto Team</a>                   <font color="white">9.156</font>        4     <font color="lightgray">9.156</font>  2.289,0          .        .       .          .        .       .       
+ 339 <a href="javascript:dett(&#39;TOS001063&#39;);">Virtus Poggibonsi ssd</a>               <font color="white">9.119</font>        4     <font color="lightgray">9.119</font>  2.279,8          .        .       .          .        .       .       
+ 340 <a href="javascript:dett(&#39;LOM165632&#39;);">Il Cigno Coop.Sport Dil.</a>            <font color="white">8.937</font>        4     <font color="lightgray">8.937</font>  2.234,3          .        .       .          .        .       .       
+ 341 <a href="javascript:dett(&#39;CAM012010&#39;);">CIRCOLO VILLANI SSD</a>                 <font color="white">8.860</font>        4     <font color="lightgray">8.860</font>  2.215,0          .        .       .          .        .       .       
+ 342 <a href="javascript:dett(&#39;LOM109574&#39;);">asd Wolf`s Swimmer - C.Ar</a>           <font color="white">8.804</font>        3     <font color="lightgray">6.663</font>  2.221,0          3    <font color="lightgray">2.141</font>   713,7          .        .       .       
+ 343 <a href="javascript:dett(&#39;LIG020164&#39;);">Nuoto Club Liguria</a>                  <font color="white">8.782</font>        4     <font color="lightgray">8.782</font>  2.195,5          .        .       .          .        .       .       
+ 344 <a href="javascript:dett(&#39;CAM017122&#39;);">Asd Vanessa Nuoto Smile</a>             <font color="white">8.703</font>        4     <font color="lightgray">8.703</font>  2.175,8          .        .       .          .        .       .       
+ 345 <a href="javascript:dett(&#39;LOM049611&#39;);">Aqua Planet ssd - Broni</a>             <font color="white">8.542</font>        4     <font color="lightgray">8.542</font>  2.135,5          .        .       .          .        .       .       
+ 346 <a href="javascript:dett(&#39;PUG000013&#39;);">ACLI Nuoto Brindisi</a>                 <font color="white">8.511</font>        4     <font color="lightgray">7.846</font>  1.961,5          1      <font color="lightgray">665</font>   665,0          .        .       .       
+ 347 <a href="javascript:dett(&#39;LAZ001475&#39;);">Accademia di Salvamento</a>             <font color="white">8.377</font>        3     <font color="lightgray">6.921</font>  2.307,0          2    <font color="lightgray">1.456</font>   728,0          .        .       .       
+ 348 <a href="javascript:dett(&#39;PUG022790&#39;);">Master Valenzano ssd</a>                <font color="white">8.376</font>        4     <font color="lightgray">8.376</font>  2.094,0          .        .       .          .        .       .       
+ 349 <a href="javascript:dett(&#39;SAR011301&#39;);">asd Ogliastra Nuoto</a>                 <font color="white">8.288</font>        4     <font color="lightgray">8.288</font>  2.072,0          .        .       .          .        .       .       
+ 350 <a href="javascript:dett(&#39;LIG000135&#39;);">Rari Nantes Sori</a>                    <font color="white">8.130</font>        3     <font color="lightgray">8.130</font>  2.710,0          .        .       .          .        .       .       
+ 351 <a href="javascript:dett(&#39;CAM000064&#39;);">Asd Ariete - Napoli</a>                 <font color="white">8.114</font>        4     <font color="lightgray">8.114</font>  2.028,5          .        .       .          .        .       .       
+ 352 <a href="javascript:dett(&#39;PUG014269&#39;);">Framarossport ssd</a>                   <font color="white">7.972</font>        4     <font color="lightgray">7.972</font>  1.993,0          .        .       .          .        .       .       
+ 353 <a href="javascript:dett(&#39;LIG000180&#39;);">Doria Nuoto 2000 Loano</a>              <font color="white">7.948</font>        4     <font color="lightgray">7.948</font>  1.987,0          .        .       .          .        .       .       
+ 354 <a href="javascript:dett(&#39;PUG022469&#39;);">Feel Good ssd</a>                       <font color="white">7.893</font>        4     <font color="lightgray">7.893</font>  1.973,3          .        .       .          .        .       .       
+ 355 <a href="javascript:dett(&#39;PUG000222&#39;);">Acsd Pentotary - Foggia</a>             <font color="white">7.873</font>        4     <font color="lightgray">7.873</font>  1.968,3          .        .       .          .        .       .       
+ 356 <a href="javascript:dett(&#39;LOM161698&#39;);">Eracle Sports ssd</a>                   <font color="white">7.855</font>        4     <font color="lightgray">7.855</font>  1.963,8          .        .       .          .        .       .       
+ 357 <a href="javascript:dett(&#39;SAR000040&#39;);">Ssd Promosport - Cagliari</a>           <font color="white">7.791</font>        4     <font color="lightgray">7.791</font>  1.947,8          .        .       .          .        .       .       
+ 358 <a href="javascript:dett(&#39;VEN029044&#39;);">Sis Nuoto Verona</a>                    <font color="white">7.654</font>        3     <font color="lightgray">7.654</font>  2.551,3          .        .       .          .        .       .       
+ 359 <a href="javascript:dett(&#39;PUG024217&#39;);">OLIMPICA SALENTINA ASD</a>              <font color="white">7.580</font>        4     <font color="lightgray">7.580</font>  1.895,0          .        .       .          .        .       .       
+ 360 <a href="javascript:dett(&#39;LAZ008880&#39;);">SAN PAOLO OSTIENSE NUOTO</a>            <font color="white">7.579</font>        4     <font color="lightgray">7.579</font>  1.894,8          .        .       .          .        .       .       
+ 361 <a href="javascript:dett(&#39;SIC033918&#39;);">CIRC.CANOTTIERI 7 SCOGLI</a>            <font color="white">7.575</font>        3     <font color="lightgray">7.575</font>  2.525,0          .        .       .          .        .       .       
+ 362 <a href="javascript:dett(&#39;PIE005782&#39;);">Rari Nantes Gerbido</a>                 <font color="white">7.393</font>        3     <font color="lightgray">7.393</font>  2.464,3          .        .       .          .        .       .       
+ 363 <a href="javascript:dett(&#39;VEN038975&#39;);">Caorle Nuoto</a>                        <font color="white">7.219</font>        3     <font color="lightgray">7.219</font>  2.406,3          .        .       .          .        .       .       
+ 364 <a href="javascript:dett(&#39;LOM179585&#39;);">Campus Team</a>                         <font color="white">7.205</font>        3     <font color="lightgray">7.205</font>  2.401,7          .        .       .          .        .       .       
+ 365 <a href="javascript:dett(&#39;PUG028633&#39;);">HYDROPOLIS NUOTO SSD</a>                <font color="white">7.111</font>        3     <font color="lightgray">7.111</font>  2.370,3          .        .       .          .        .       .       
+ 366 <a href="javascript:dett(&#39;CAM000083&#39;);">Nantes Club Masters - NA</a>            <font color="white">6.922</font>        3     <font color="lightgray">6.922</font>  2.307,3          .        .       .          .        .       .       
+ 367 <a href="javascript:dett(&#39;VEN022073&#39;);">Progetto Nuoto Thiene ssd</a>           <font color="white">6.889</font>        3     <font color="lightgray">6.889</font>  2.296,3          .        .       .          .        .       .       
+ 368 <a href="javascript:dett(&#39;MAR000393&#39;);">GS Samb 87</a>                          <font color="white">6.868</font>        3     <font color="lightgray">6.868</font>  2.289,3          .        .       .          .        .       .       
+ 369 <a href="javascript:dett(&#39;LOM009333&#39;);">Olimpic Swim Pro sd - Vil</a>           <font color="white">6.863</font>        3     <font color="lightgray">6.863</font>  2.287,7          .        .       .          .        .       .       
+ 370 <a href="javascript:dett(&#39;EMI001438&#39;);">Amici Nuoto VVFF Modena</a>             <font color="white">6.761</font>        2     <font color="lightgray">5.210</font>  2.605,0          2    <font color="lightgray">1.551</font>   775,5          .        .       .       
+ 371 <a href="javascript:dett(&#39;TOS028297&#39;);">Circolo Sub Teseo Tesei</a>             <font color="white">6.745</font>        3     <font color="lightgray">6.745</font>  2.248,3          .        .       .          .        .       .       
+ 372 <a href="javascript:dett(&#39;LAZ053860&#39;);">ssd Freetime S.C.</a>                   <font color="white">6.718</font>        2     <font color="lightgray">4.465</font>  2.232,5          3    <font color="lightgray">2.253</font>   751,0          .        .       .       
+ 373 <a href="javascript:dett(&#39;MOL000002&#39;);">H2O Sport - Campobasso</a>              <font color="white">6.681</font>        3     <font color="lightgray">6.681</font>  2.227,0          .        .       .          .        .       .       
+ 374 <a href="javascript:dett(&#39;PUG000012&#39;);">Pol Delfinia - S.Vito d.N</a>           <font color="white">6.600</font>        3     <font color="lightgray">6.600</font>  2.200,0          .        .       .          .        .       .       
+ 375 <a href="javascript:dett(&#39;CAM000068&#39;);">ASD RN Flegrea</a>                      <font color="white">6.598</font>        3     <font color="lightgray">6.598</font>  2.199,3          .        .       .          .        .       .       
+ 376 <a href="javascript:dett(&#39;CAM025696&#39;);">Centro Sportivo Play Off</a>            <font color="white">6.479</font>        3     <font color="lightgray">6.479</font>  2.159,7          .        .       .          .        .       .       
+ 377 <a href="javascript:dett(&#39;LOM033517&#39;);">New Swim asd - Castiglion</a>           <font color="white">6.440</font>        3     <font color="lightgray">6.440</font>  2.146,7          .        .       .          .        .       .       
+ 378 <a href="javascript:dett(&#39;PIE018460&#39;);">Torino Nuoto</a>                        <font color="white">6.391</font>        3     <font color="lightgray">6.391</font>  2.130,3          .        .       .          .        .       .       
+ 379 <a href="javascript:dett(&#39;PUG012866&#39;);">Molfetta Nuoto</a>                      <font color="white">6.368</font>        3     <font color="lightgray">6.368</font>  2.122,7          .        .       .          .        .       .       
+ 380 <a href="javascript:dett(&#39;VEN002968&#39;);">Nuoto Venezia</a>                       <font color="white">6.359</font>        3     <font color="lightgray">6.359</font>  2.119,7          .        .       .          .        .       .       
+ 381 <a href="javascript:dett(&#39;PUG027897&#39;);">Blue &amp; Isola Verde ssd</a>              <font color="white">6.090</font>        3     <font color="lightgray">6.090</font>  2.030,0          .        .       .          .        .       .       
+ 382 <a href="javascript:dett(&#39;SIC000188&#39;);">Aquagym asd - Trapani</a>               <font color="white">5.951</font>        3     <font color="lightgray">5.951</font>  1.983,7          .        .       .          .        .       .       
+ 383 <a href="javascript:dett(&#39;SIC034418&#39;);">ONDABLU RAGUSA ASD</a>                  <font color="white">5.828</font>        3     <font color="lightgray">5.828</font>  1.942,7          .        .       .          .        .       .       
+ 384 <a href="javascript:dett(&#39;LOM094181&#39;);">Rari Nantes Crema</a>                   <font color="white">5.774</font>        3     <font color="lightgray">5.774</font>  1.924,7          .        .       .          .        .       .       
+ 385 <a href="javascript:dett(&#39;LAZ058246&#39;);">Nuoto Club Viterbo ssd</a>              <font color="white">5.772</font>        3     <font color="lightgray">5.772</font>  1.924,0          .        .       .          .        .       .       
+ 386 <a href="javascript:dett(&#39;LAZ091885&#39;);">Pol. Univ. Foro Italico</a>             <font color="white">5.633</font>        2     <font color="lightgray">5.633</font>  2.816,5          .        .       .          .        .       .       
+ 387 <a href="javascript:dett(&#39;EMI000245&#39;);">Imolanuoto</a>                          <font color="white">5.472</font>        2     <font color="lightgray">5.472</font>  2.736,0          .        .       .          .        .       .       
+ 388 <a href="javascript:dett(&#39;LAZ039638&#39;);">Nuoto e Can.Civitavecchia</a>           <font color="white">5.305</font>        2     <font color="lightgray">5.305</font>  2.652,5          .        .       .          .        .       .       
+ 389 <a href="javascript:dett(&#39;SIC014371&#39;);">Pol SC Catania</a>                      <font color="white">5.257</font>        2     <font color="lightgray">5.257</font>  2.628,5          .        .       .          .        .       .       
+ 390 <a href="javascript:dett(&#39;VEN013139&#39;);">Rari Nantes Marostica</a>               <font color="white">5.197</font>        2     <font color="lightgray">4.444</font>  2.222,0          1      <font color="lightgray">753</font>   753,0          .        .       .       
+ 391 <a href="javascript:dett(&#39;LAZ042987&#39;);">Gs VVF Roma F.Sorgini</a>               <font color="white">5.194</font>        3     <font color="lightgray">5.194</font>  1.731,3          .        .       .          .        .       .       
+ 392 <a href="javascript:dett(&#39;LOM167326&#39;);">Qswim asd</a>                           <font color="white">4.948</font>        2     <font color="lightgray">4.948</font>  2.474,0          .        .       .          .        .       .       
+ 393 <a href="javascript:dett(&#39;ABR014278&#39;);">Interamnia Fitness asd</a>              <font color="white">4.885</font>        2     <font color="lightgray">4.885</font>  2.442,5          .        .       .          .        .       .       
+ 394 <a href="javascript:dett(&#39;LAZ106504&#39;);">AREA NUOTO ASD</a>                      <font color="white">4.877</font>        2     <font color="lightgray">4.877</font>  2.438,5          .        .       .          .        .       .       
+ 395 <a href="javascript:dett(&#39;VEN002329&#39;);">Antares Nuoto - Castelfra</a>           <font color="white">4.852</font>        2     <font color="lightgray">4.852</font>  2.426,0          .        .       .          .        .       .       
+ 396 <a href="javascript:dett(&#39;PUG012881&#39;);">Meridiana Nuoto - Taranto</a>           <font color="white">4.849</font>        2     <font color="lightgray">4.849</font>  2.424,5          .        .       .          .        .       .       
+ 397 <a href="javascript:dett(&#39;LOM009907&#39;);">Soncino Sporting Club</a>               <font color="white">4.706</font>        2     <font color="lightgray">4.706</font>  2.353,0          .        .       .          .        .       .       
+ 398 <a href="javascript:dett(&#39;TRE010043&#39;);">Sport Management Pergine</a>            <font color="white">4.540</font>        2     <font color="lightgray">4.540</font>  2.270,0          .        .       .          .        .       .       
+ 399 <a href="javascript:dett(&#39;LAZ062246&#39;);">CSI Roma Est ssd</a>                    <font color="white">4.481</font>        2     <font color="lightgray">4.481</font>  2.240,5          .        .       .          .        .       .       
+ 400 <a href="javascript:dett(&#39;CAM013477&#39;);">Alba Oriens - Casandrino</a>            <font color="white">4.345</font>        2     <font color="lightgray">4.345</font>  2.172,5          .        .       .          .        .       .       
+ 401 <a href="javascript:dett(&#39;LOM038444&#39;);">Activa Nuoto asd - Piacen</a>           <font color="white">4.311</font>        2     <font color="lightgray">4.311</font>  2.155,5          .        .       .          .        .       .       
+ 402 <a href="javascript:dett(&#39;LAZ034407&#39;);">Sport Team 2000 Colleferr</a>           <font color="white">4.285</font>        2     <font color="lightgray">4.285</font>  2.142,5          .        .       .          .        .       .       
+ 403 <a href="javascript:dett(&#39;VEN049422&#39;);">Aquafit 2.0 ssd rl</a>                  <font color="white">4.139</font>        2     <font color="lightgray">4.139</font>  2.069,5          .        .       .          .        .       .       
+ 404 <a href="javascript:dett(&#39;CAL011236&#39;);">Blu Team Nuoto asd</a>                  <font color="white">4.072</font>        2     <font color="lightgray">4.072</font>  2.036,0          .        .       .          .        .       .       
+ 405 <a href="javascript:dett(&#39;VEN004723&#39;);">Swimming Why Not ssd</a>                <font color="white">4.024</font>        2     <font color="lightgray">4.024</font>  2.012,0          .        .       .          .        .       .       
+ 406 <a href="javascript:dett(&#39;CAM000048&#39;);">AQUILA NUOTO NAPOLI</a>                 <font color="white">4.014</font>        2     <font color="lightgray">4.014</font>  2.007,0          .        .       .          .        .       .       
+ 407 <a href="javascript:dett(&#39;LAZ048725&#39;);">Life Per Te - Cecchina</a>              <font color="white">3.861</font>        1     <font color="lightgray">2.365</font>  2.365,0          2    <font color="lightgray">1.496</font>   748,0          .        .       .       
+ 408 <a href="javascript:dett(&#39;MAR000407&#39;);">Delphinia Team Piceno</a>               <font color="white">3.630</font>        1     <font color="lightgray">2.112</font>  2.112,0          2    <font color="lightgray">1.518</font>   759,0          .        .       .       
+ 409 <a href="javascript:dett(&#39;BAS002307&#39;);">CN Lucano Savigi - PZ</a>               <font color="white">3.566</font>        2     <font color="lightgray">3.566</font>  1.783,0          .        .       .          .        .       .       
+ 410 <a href="javascript:dett(&#39;LOM009398&#39;);">Canottieri Milano</a>                   <font color="white">3.166</font>        1     <font color="lightgray">2.320</font>  2.320,0          .        .       .          1      <font color="lightgray">846</font>   846,0
+ 411 <a href="javascript:dett(&#39;ABR019150&#39;);">S.Francesco Histonium Nuo</a>           <font color="white">2.776</font>        1     <font color="lightgray">2.776</font>  2.776,0          .        .       .          .        .       .       
+ 412 <a href="javascript:dett(&#39;LIG021955&#39;);">Albaro Nervi asd</a>                    <font color="white">2.743</font>        1     <font color="lightgray">2.743</font>  2.743,0          .        .       .          .        .       .       
+ 413 <a href="javascript:dett(&#39;BAS000014&#39;);">AICS Nuoto - Potenza</a>                <font color="white">2.727</font>        1     <font color="lightgray">2.727</font>  2.727,0          .        .       .          .        .       .       
+ 414 <a href="javascript:dett(&#39;SIC000137&#39;);">Pol GIFA Città di Palermo</a>           <font color="white">2.721</font>        1     <font color="lightgray">2.721</font>  2.721,0          .        .       .          .        .       .       
+ 415 <a href="javascript:dett(&#39;LAZ000857&#39;);">Club Nuoto Rieti asd</a>                <font color="white">2.642</font>        1     <font color="lightgray">2.642</font>  2.642,0          .        .       .          .        .       .       
+ 416 <a href="javascript:dett(&#39;LOM081110&#39;);">Acquarè Franciacorta asd</a>            <font color="white">2.585</font>        1     <font color="lightgray">2.585</font>  2.585,0          .        .       .          .        .       .       
+ 417 <a href="javascript:dett(&#39;PIE018842&#39;);">LIBERTAS TEAM NOVARA ASD</a>            <font color="white">2.554</font>        1     <font color="lightgray">2.554</font>  2.554,0          .        .       .          .        .       .       
+ 418 <a href="javascript:dett(&#39;TRE000004&#39;);">Amici Nuoto Riva</a>                    <font color="white">2.546</font>        1     <font color="lightgray">2.546</font>  2.546,0          .        .       .          .        .       .       
+ 419 <a href="javascript:dett(&#39;SAR013941&#39;);">X - TEAM OLBIA ASD</a>                  <font color="white">2.525</font>        1     <font color="lightgray">2.525</font>  2.525,0          .        .       .          .        .       .       
+ 420 <a href="javascript:dett(&#39;LOM009447&#39;);">Chiavenna Nuoto</a>                     <font color="white">2.525</font>        1     <font color="lightgray">2.525</font>  2.525,0          .        .       .          .        .       .       
+ 421 <a href="javascript:dett(&#39;AAS000775&#39;);">SSV Leifers Schwimmen</a>               <font color="white">2.488</font>        1     <font color="lightgray">2.488</font>  2.488,0          .        .       .          .        .       .       
+ 422 <a href="javascript:dett(&#39;CAM034127&#39;);">Massa Lubrense Nuoto asd</a>            <font color="white">2.475</font>        1     <font color="lightgray">2.475</font>  2.475,0          .        .       .          .        .       .       
+ 423 <a href="javascript:dett(&#39;TOS000767&#39;);">Sportiva Nuoto Grosseto</a>             <font color="white">2.364</font>        1     <font color="lightgray">2.364</font>  2.364,0          .        .       .          .        .       .       
+ 424 <a href="javascript:dett(&#39;TOS002275&#39;);">Club Nautico M.na Carrara</a>           <font color="white">2.360</font>        1     <font color="lightgray">2.360</font>  2.360,0          .        .       .          .        .       .       
+ 425 <a href="javascript:dett(&#39;LIG000176&#39;);">Rari Nantes Spezia</a>                  <font color="white">2.359</font>        1     <font color="lightgray">2.359</font>  2.359,0          .        .       .          .        .       .       
+ 426 <a href="javascript:dett(&#39;CAL006918&#39;);">RN San Francesco - Paola</a>            <font color="white">2.348</font>        1     <font color="lightgray">2.348</font>  2.348,0          .        .       .          .        .       .       
+ 427 <a href="javascript:dett(&#39;TRE004219&#39;);">RNV Team</a>                            <font color="white">2.331</font>        1     <font color="lightgray">2.331</font>  2.331,0          .        .       .          .        .       .       
+ 428 <a href="javascript:dett(&#39;PIE005055&#39;);">Libertas Nuoto Rivoli</a>               <font color="white">2.311</font>        1     <font color="lightgray">2.311</font>  2.311,0          .        .       .          .        .       .       
+ 429 <a href="javascript:dett(&#39;LOM009321&#39;);">Fiorenzuola Nuoto 90</a>                <font color="white">2.269</font>        1     <font color="lightgray">2.269</font>  2.269,0          .        .       .          .        .       .       
+ 430 <a href="javascript:dett(&#39;LAZ079092&#39;);">Centro Nuoto Fiuggi ssd</a>             <font color="white">2.236</font>        1     <font color="lightgray">2.236</font>  2.236,0          .        .       .          .        .       .       
+ 431 <a href="javascript:dett(&#39;SAR013942&#39;);">Dolphin - Delfino asd</a>               <font color="white">2.209</font>        1     <font color="lightgray">2.209</font>  2.209,0          .        .       .          .        .       .       
+ 432 <a href="javascript:dett(&#39;VEN024332&#39;);">Atlantic Sport ssd - Vill</a>           <font color="white">2.198</font>        1     <font color="lightgray">2.198</font>  2.198,0          .        .       .          .        .       .       
+ 433 <a href="javascript:dett(&#39;SAR015052&#39;);">Nuoto San Sperate asd</a>               <font color="white">2.165</font>        1     <font color="lightgray">2.165</font>  2.165,0          .        .       .          .        .       .       
+ 434 <a href="javascript:dett(&#39;CAM031411&#39;);">La Masseria Aqua asd</a>                <font color="white">2.155</font>        1     <font color="lightgray">2.155</font>  2.155,0          .        .       .          .        .       .       
+ 435 <a href="javascript:dett(&#39;FRI003390&#39;);">Kuma ssd Arl</a>                        <font color="white">2.141</font>        1     <font color="lightgray">2.141</font>  2.141,0          .        .       .          .        .       .       
+ 436 <a href="javascript:dett(&#39;LAZ077481&#39;);">Tennis Club New Country</a>             <font color="white">2.113</font>        1     <font color="lightgray">2.113</font>  2.113,0          .        .       .          .        .       .       
+ 437 <a href="javascript:dett(&#39;CAL000013&#39;);">Cosenza Nuoto asd</a>                   <font color="white">2.092</font>        1     <font color="lightgray">2.092</font>  2.092,0          .        .       .          .        .       .       
+ 438 <a href="javascript:dett(&#39;SIC027023&#39;);">Sicilia Nuoto ssd</a>                   <font color="white">2.045</font>        1     <font color="lightgray">2.045</font>  2.045,0          .        .       .          .        .       .       
+ 439 <a href="javascript:dett(&#39;TOS016428&#39;);">CS Velathri Nuoto</a>                   <font color="white">2.041</font>        1     <font color="lightgray">2.041</font>  2.041,0          .        .       .          .        .       .       
+ 440 <a href="javascript:dett(&#39;SAR010736&#39;);">ssd. Antares - Iglesias</a>             <font color="white">2.024</font>        1     <font color="lightgray">2.024</font>  2.024,0          .        .       .          .        .       .       
+ 441 <a href="javascript:dett(&#39;FRI000424&#39;);">Gorizia Nuoto asd</a>                   <font color="white">2.022</font>        1     <font color="lightgray">2.022</font>  2.022,0          .        .       .          .        .       .       
+ 442 <a href="javascript:dett(&#39;LAZ079703&#39;);">Fly On The Water asd</a>                <font color="white">1.980</font>        1     <font color="lightgray">1.980</font>  1.980,0          .        .       .          .        .       .       
+ 443 <a href="javascript:dett(&#39;SIC010264&#39;);">NUOTATORI PALERMO 2000</a>              <font color="white">1.942</font>        1     <font color="lightgray">1.942</font>  1.942,0          .        .       .          .        .       .       
+ 444 <a href="javascript:dett(&#39;LOM083761&#39;);">H2O SSD - MUGGIÒ</a>                    <font color="white">1.924</font>        1     <font color="lightgray">1.924</font>  1.924,0          .        .       .          .        .       .       
+ 445 <a href="javascript:dett(&#39;UMB005243&#39;);">Il Delfino Spoleto</a>                  <font color="white">1.889</font>        1     <font color="lightgray">1.889</font>  1.889,0          .        .       .          .        .       .       
+ 446 <a href="javascript:dett(&#39;SIC018868&#39;);">Asd Italia MCN - Pedara</a>             <font color="white">1.887</font>        1     <font color="lightgray">1.887</font>  1.887,0          .        .       .          .        .       .       
+ 447 <a href="javascript:dett(&#39;LAZ091037&#39;);">Disc.Sport.Belle Arti ss</a>            <font color="white">1.813</font>        1     <font color="lightgray">1.813</font>  1.813,0          .        .       .          .        .       .       
+ 448 <a href="javascript:dett(&#39;SIC000151&#39;);">Asd Swim Power - Bagheria</a>           <font color="white">1.788</font>        1     <font color="lightgray">1.788</font>  1.788,0          .        .       .          .        .       .       
+ 449 <a href="javascript:dett(&#39;SIC037468&#39;);">Team Nuoto Siracusa asd</a>             <font color="white">1.787</font>        1     <font color="lightgray">1.787</font>  1.787,0          .        .       .          .        .       .       
+ 450 <a href="javascript:dett(&#39;ABR000187&#39;);">Pinguino Nuoto - Avezzano</a>           <font color="white">1.761</font>        1     <font color="lightgray">1.761</font>  1.761,0          .        .       .          .        .       .       
+ 451 <a href="javascript:dett(&#39;CAM026902&#39;);">Atlantide Nuoto asd</a>                 <font color="white">1.437</font>        1     <font color="lightgray">1.437</font>  1.437,0          .        .       .          .        .       .       
+ 452 <a href="javascript:dett(&#39;CAM024001&#39;);">Gym Sport Mania ssd</a>                 <font color="white">1.411</font>        1     <font color="lightgray">1.411</font>  1.411,0          .        .       .          .        .       .       
+ 453 <a href="javascript:dett(&#39;SAR015862&#39;);">Luna Socio Culturale asd</a>            <font color="white">1.350</font>        1     <font color="lightgray">1.350</font>  1.350,0          .        .       .          .        .       .       
+
+ Totali fascia
+ Atleti: 4658     Staffette: 1229 ...... ( 936 - 293 )
+	
+</pre>
+
+
+<div class="tit_fascia"><a name="e">Fascia E - 26÷50 atleti</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;LOM033537&#39;);">Milano Nuoto Master asd</a>           <font color="white">165.603</font>       50   <font color="lightgray">125.141</font>  2.502,8         22   <font color="lightgray">19.965</font>   907,5         23   <font color="lightgray">20.497</font>   891,2
+   2 <a href="javascript:dett(&#39;PIE000903&#39;);">Derthona Nuoto</a>                    <font color="white">150.804</font>       50   <font color="lightgray">121.411</font>  2.428,2         16   <font color="lightgray">13.403</font>   837,7         18   <font color="lightgray">15.990</font>   888,3
+   3 <a href="javascript:dett(&#39;LOM009400&#39;);">Nuotatori Milanesi</a>                <font color="white">150.750</font>       50   <font color="lightgray">119.468</font>  2.389,4         20   <font color="lightgray">17.104</font>   855,2         17   <font color="lightgray">14.178</font>   834,0
+   4 <a href="javascript:dett(&#39;VEN002880&#39;);">Riviera Nuoto - Dolo</a>              <font color="white">140.319</font>       48   <font color="lightgray">116.416</font>  2.425,3         16   <font color="lightgray">14.207</font>   887,9         11    <font color="lightgray">9.696</font>   881,5
+   5 <a href="javascript:dett(&#39;LAZ000887&#39;);">Sporting Club Tuscolano</a>           <font color="white">138.593</font>       50   <font color="lightgray">118.417</font>  2.368,3         16   <font color="lightgray">13.850</font>   865,6          7    <font color="lightgray">6.326</font>   903,7
+   6 <a href="javascript:dett(&#39;EMI014536&#39;);">Pol Garden Rimini</a>                 <font color="white">132.852</font>       47   <font color="lightgray">105.996</font>  2.255,2         19   <font color="lightgray">14.442</font>   760,1         16   <font color="lightgray">12.414</font>   775,9
+   7 <a href="javascript:dett(&#39;LOM009465&#39;);">Gestisport Coop ssd - Car</a>         <font color="white">131.257</font>       48   <font color="lightgray">111.427</font>  2.321,4         15   <font color="lightgray">12.239</font>   815,9          9    <font color="lightgray">7.591</font>   843,4
+   8 <a href="javascript:dett(&#39;VEN002336&#39;);">ARCA ssd - Oderzo</a>                 <font color="white">130.779</font>       48   <font color="lightgray">108.902</font>  2.268,8         22   <font color="lightgray">17.747</font>   806,7          5    <font color="lightgray">4.130</font>   826,0
+   9 <a href="javascript:dett(&#39;EMI001426&#39;);">Pol Comunale Riccione</a>             <font color="white">129.442</font>       46   <font color="lightgray">108.938</font>  2.368,2         12   <font color="lightgray">10.122</font>   843,5         12   <font color="lightgray">10.382</font>   865,2
+  10 <a href="javascript:dett(&#39;LAZ094060&#39;);">PANTA REI SPORT ASD</a>               <font color="white">128.643</font>       49   <font color="lightgray">113.058</font>  2.307,3         15   <font color="lightgray">12.478</font>   831,9          4    <font color="lightgray">3.107</font>   776,8
+  11 <a href="javascript:dett(&#39;LOM033669&#39;);">Sporting Club 63 ssd</a>              <font color="white">127.109</font>       48   <font color="lightgray">105.775</font>  2.203,6         22   <font color="lightgray">16.562</font>   752,8          6    <font color="lightgray">4.772</font>   795,3
+  12 <a href="javascript:dett(&#39;LOM009417&#39;);">ASA asd - Cinisello Balsa</a>         <font color="white">121.264</font>       42    <font color="lightgray">99.633</font>  2.372,2         16   <font color="lightgray">13.055</font>   815,9         10    <font color="lightgray">8.576</font>   857,6
+  13 <a href="javascript:dett(&#39;CAM000041&#39;);">Circolo Canottieri Napoli</a>         <font color="white">120.633</font>       48   <font color="lightgray">109.771</font>  2.286,9         10    <font color="lightgray">8.205</font>   820,5          3    <font color="lightgray">2.657</font>   885,7
+  14 <a href="javascript:dett(&#39;LIG000128&#39;);">Rapallo Nuoto</a>                     <font color="white">120.023</font>       46   <font color="lightgray">103.976</font>  2.260,3         20   <font color="lightgray">15.328</font>   766,4          1      <font color="lightgray">719</font>   719,0
+  15 <a href="javascript:dett(&#39;FRI000003&#39;);">G - Udine asd</a>                     <font color="white">118.483</font>       48   <font color="lightgray">102.933</font>  2.144,4         21   <font color="lightgray">15.550</font>   740,5          .        .       .       
+  16 <a href="javascript:dett(&#39;CAM000079&#39;);">Robertozeno Posillipo</a>             <font color="white">118.244</font>       44    <font color="lightgray">94.362</font>  2.144,6         10    <font color="lightgray">7.753</font>   775,3         21   <font color="lightgray">16.129</font>   768,0
+  17 <a href="javascript:dett(&#39;TRE000001&#39;);">Rari Nantes Trento</a>                <font color="white">116.042</font>       47   <font color="lightgray">104.812</font>  2.230,0         14   <font color="lightgray">11.230</font>   802,1          .        .       .       
+  18 <a href="javascript:dett(&#39;LOM009433&#39;);">Master Melzo Nuoto</a>                <font color="white">112.687</font>       35    <font color="lightgray">81.372</font>  2.324,9         20   <font color="lightgray">16.493</font>   824,6         18   <font color="lightgray">14.822</font>   823,4
+  19 <a href="javascript:dett(&#39;EMI029641&#39;);">Villa Bonelli Nuoto asd</a>           <font color="white">112.232</font>       41    <font color="lightgray">96.983</font>  2.365,4         14   <font color="lightgray">11.717</font>   836,9          4    <font color="lightgray">3.532</font>   883,0
+  20 <a href="javascript:dett(&#39;TOS017267&#39;);">CSI Nuoto Prato</a>                   <font color="white">110.374</font>       43    <font color="lightgray">97.682</font>  2.271,7         12    <font color="lightgray">9.482</font>   790,2          4    <font color="lightgray">3.210</font>   802,5
+  21 <a href="javascript:dett(&#39;PUG020456&#39;);">New Olimpic ssd</a>                   <font color="white">108.220</font>       46    <font color="lightgray">92.255</font>  2.005,5         22   <font color="lightgray">15.965</font>   725,7          .        .       .       
+  22 <a href="javascript:dett(&#39;LOM009326&#39;);">Clorolesi Treviglio asd</a>           <font color="white">107.992</font>       48   <font color="lightgray">107.192</font>  2.233,2          .        .       .          1      <font color="lightgray">800</font>   800,0
+  23 <a href="javascript:dett(&#39;VEN002306&#39;);">UOEI Candido Cabbia - Tre</a>         <font color="white">106.747</font>       41    <font color="lightgray">92.970</font>  2.267,6         17   <font color="lightgray">13.777</font>   810,4          .        .       .       
+  24 <a href="javascript:dett(&#39;LOM009440&#39;);">AICS Pavia Nuoto</a>                  <font color="white">105.396</font>       35    <font color="lightgray">82.495</font>  2.357,0         16   <font color="lightgray">13.714</font>   857,1         10    <font color="lightgray">9.187</font>   918,7
+  25 <a href="javascript:dett(&#39;UMB000010&#39;);">Polisport srl - C.Castell</a>         <font color="white">104.220</font>       48    <font color="lightgray">95.536</font>  1.990,3          8    <font color="lightgray">5.613</font>   701,6          4    <font color="lightgray">3.071</font>   767,8
+  26 <a href="javascript:dett(&#39;PUG000015&#39;);">Brindisi Nuoto</a>                    <font color="white">103.675</font>       45    <font color="lightgray">86.192</font>  1.915,4         14    <font color="lightgray">9.811</font>   700,8         11    <font color="lightgray">7.672</font>   697,5
+  27 <a href="javascript:dett(&#39;VEN004725&#39;);">Nuoto Vicenza Libertas</a>            <font color="white">103.088</font>       38    <font color="lightgray">87.326</font>  2.298,1         19   <font color="lightgray">15.762</font>   829,6          .        .       .       
+  28 <a href="javascript:dett(&#39;PUG027876&#39;);">Aquatika ssd arl</a>                  <font color="white">101.937</font>       41    <font color="lightgray">91.406</font>  2.229,4         11    <font color="lightgray">9.019</font>   819,9          2    <font color="lightgray">1.512</font>   756,0
+  29 <a href="javascript:dett(&#39;TOS032331&#39;);">Pol. Amatori Prato</a>                <font color="white">101.716</font>       43    <font color="lightgray">96.197</font>  2.237,1          7    <font color="lightgray">5.519</font>   788,4          .        .       .       
+  30 <a href="javascript:dett(&#39;EMI001451&#39;);">Rinascita Team Romagna</a>            <font color="white">101.706</font>       42    <font color="lightgray">96.323</font>  2.293,4          4    <font color="lightgray">3.541</font>   885,2          2    <font color="lightgray">1.842</font>   921,0
+  31 <a href="javascript:dett(&#39;SIC033644&#39;);">Torre Del Grifo Village</a>            <font color="white">99.601</font>       44    <font color="lightgray">98.667</font>  2.242,4          1      <font color="lightgray">934</font>   934,0          .        .       .       
+  32 <a href="javascript:dett(&#39;LOM152203&#39;);">Nuotatori del Carroccio</a>            <font color="white">98.353</font>       45    <font color="lightgray">96.214</font>  2.138,1          .        .       .          3    <font color="lightgray">2.139</font>   713,0
+  33 <a href="javascript:dett(&#39;PUG004147&#39;);">Icos Sporting Club</a>                 <font color="white">95.851</font>       39    <font color="lightgray">87.585</font>  2.245,8         11    <font color="lightgray">8.266</font>   751,5          .        .       .       
+  34 <a href="javascript:dett(&#39;EMI001457&#39;);">Nuoto Club 2000 Faenza</a>             <font color="white">94.766</font>       41    <font color="lightgray">94.766</font>  2.311,4          .        .       .          .        .       .       
+  35 <a href="javascript:dett(&#39;MAR000403&#39;);">Pool Nuoto Sambenedettese</a>          <font color="white">93.282</font>       37    <font color="lightgray">84.265</font>  2.277,4          9    <font color="lightgray">7.343</font>   815,9          2    <font color="lightgray">1.674</font>   837,0
+  36 <a href="javascript:dett(&#39;LOM009429&#39;);">Nuoto Club Milano</a>                  <font color="white">92.862</font>       35    <font color="lightgray">83.018</font>  2.371,9         12    <font color="lightgray">9.844</font>   820,3          .        .       .       
+  37 <a href="javascript:dett(&#39;VEN031923&#39;);">Sportivamente Belluno ssd</a>          <font color="white">90.470</font>       33    <font color="lightgray">75.581</font>  2.290,3         18   <font color="lightgray">14.889</font>   827,2          .        .       .       
+  38 <a href="javascript:dett(&#39;LOM033285&#39;);">SMGM Team Nuoto Lombardia</a>          <font color="white">89.856</font>       41    <font color="lightgray">89.856</font>  2.191,6          .        .       .          .        .       .       
+  39 <a href="javascript:dett(&#39;VEN029059&#39;);">ssd Team Euganeo - Montag</a>          <font color="white">89.478</font>       40    <font color="lightgray">83.651</font>  2.091,3          8    <font color="lightgray">5.827</font>   728,4          .        .       .       
+  40 <a href="javascript:dett(&#39;MAR026694&#39;);">Rari Master Pesaro asd</a>             <font color="white">89.168</font>       33    <font color="lightgray">76.910</font>  2.330,6         11    <font color="lightgray">9.240</font>   840,0          4    <font color="lightgray">3.018</font>   754,5
+  41 <a href="javascript:dett(&#39;LAZ025488&#39;);">Parco Paradiso ssd</a>                 <font color="white">88.268</font>       35    <font color="lightgray">78.907</font>  2.254,5         11    <font color="lightgray">9.361</font>   851,0          .        .       .       
+  42 <a href="javascript:dett(&#39;VEN019259&#39;);">Centro Nuoto Tezze</a>                 <font color="white">87.719</font>       33    <font color="lightgray">75.236</font>  2.279,9         12    <font color="lightgray">9.889</font>   824,1          3    <font color="lightgray">2.594</font>   864,7
+  43 <a href="javascript:dett(&#39;PIE017798&#39;);">SA-FA 2000 ssd - Torino</a>            <font color="white">87.338</font>       33    <font color="lightgray">75.022</font>  2.273,4         11    <font color="lightgray">8.638</font>   785,3          4    <font color="lightgray">3.678</font>   919,5
+  44 <a href="javascript:dett(&#39;UMB008611&#39;);">Azzurra Race Team</a>                  <font color="white">86.596</font>       40    <font color="lightgray">80.449</font>  2.011,2          9    <font color="lightgray">6.147</font>   683,0          .        .       .       
+  45 <a href="javascript:dett(&#39;LOM009315&#39;);">Can. Vittorino da Feltre</a>           <font color="white">85.995</font>       37    <font color="lightgray">81.030</font>  2.190,0          6    <font color="lightgray">4.965</font>   827,5          .        .       .       
+  46 <a href="javascript:dett(&#39;TRE005749&#39;);">Nuotatori Trentini</a>                 <font color="white">85.014</font>       34    <font color="lightgray">77.209</font>  2.270,9          9    <font color="lightgray">7.023</font>   780,3          1      <font color="lightgray">782</font>   782,0
+  47 <a href="javascript:dett(&#39;TOS002726&#39;);">Canottieri Arno - Pisa</a>             <font color="white">84.744</font>       33    <font color="lightgray">76.760</font>  2.326,1         10    <font color="lightgray">7.984</font>   798,4          .        .       .       
+  48 <a href="javascript:dett(&#39;PUG017221&#39;);">Otrè ssd - Noci</a>                    <font color="white">84.338</font>       38    <font color="lightgray">78.527</font>  2.066,5          8    <font color="lightgray">5.811</font>   726,4          .        .       .       
+  49 <a href="javascript:dett(&#39;LOM009467&#39;);">Forum ssd - Assago</a>                 <font color="white">83.701</font>       36    <font color="lightgray">82.118</font>  2.281,1          .        .       .          2    <font color="lightgray">1.583</font>   791,5
+  50 <a href="javascript:dett(&#39;EMI001436&#39;);">Molinella Nuoto</a>                    <font color="white">82.854</font>       33    <font color="lightgray">70.521</font>  2.137,0         16   <font color="lightgray">12.333</font>   770,8          .        .       .       
+  51 <a href="javascript:dett(&#39;SIC043264&#39;);">Altair Nuoto ssd</a>                   <font color="white">81.535</font>       36    <font color="lightgray">81.535</font>  2.264,9          .        .       .          .        .       .       
+  52 <a href="javascript:dett(&#39;SAR000021&#39;);">Promogest Coop - Cagliari</a>          <font color="white">81.482</font>       38    <font color="lightgray">81.482</font>  2.144,3          .        .       .          .        .       .       
+  53 <a href="javascript:dett(&#39;PUG000005&#39;);">Fimco Sport ssd</a>                    <font color="white">80.557</font>       35    <font color="lightgray">73.832</font>  2.109,5          9    <font color="lightgray">6.725</font>   747,2          .        .       .       
+  54 <a href="javascript:dett(&#39;CAM025302&#39;);">Peppe Lamberti N.C. asd</a>            <font color="white">80.273</font>       33    <font color="lightgray">73.190</font>  2.217,9          8    <font color="lightgray">6.247</font>   780,9          1      <font color="lightgray">836</font>   836,0
+  55 <a href="javascript:dett(&#39;LOM179115&#39;);">Mioclub ssd</a>                        <font color="white">79.477</font>       35    <font color="lightgray">79.477</font>  2.270,8          .        .       .          .        .       .       
+  56 <a href="javascript:dett(&#39;MAR000068&#39;);">Vela Nuoto  Ancona</a>                 <font color="white">78.481</font>       26    <font color="lightgray">61.380</font>  2.360,8         12   <font color="lightgray">10.180</font>   848,3          8    <font color="lightgray">6.921</font>   865,1
+  57 <a href="javascript:dett(&#39;SIC035063&#39;);">Swimblu asd</a>                        <font color="white">78.076</font>       35    <font color="lightgray">69.810</font>  1.994,6         12    <font color="lightgray">8.266</font>   688,8          .        .       .       
+  58 <a href="javascript:dett(&#39;CAM027905&#39;);">Sintesi ssd</a>                        <font color="white">77.678</font>       38    <font color="lightgray">75.436</font>  1.985,2          3    <font color="lightgray">2.242</font>   747,3          .        .       .       
+  59 <a href="javascript:dett(&#39;FRI000423&#39;);">Gymnasium Spilimbergo</a>              <font color="white">77.534</font>       29    <font color="lightgray">65.887</font>  2.272,0         14   <font color="lightgray">11.647</font>   831,9          .        .       .       
+  60 <a href="javascript:dett(&#39;PUG024481&#39;);">Sport Club ssd - Bari</a>              <font color="white">76.809</font>       34    <font color="lightgray">66.361</font>  1.951,8         15   <font color="lightgray">10.448</font>   696,5          .        .       .       
+  61 <a href="javascript:dett(&#39;LAZ054929&#39;);">SIS - Roma</a>                         <font color="white">76.593</font>       31    <font color="lightgray">68.894</font>  2.222,4          9    <font color="lightgray">7.699</font>   855,4          .        .       .       
+  62 <a href="javascript:dett(&#39;LAZ097852&#39;);">Fonte Meravigliosa Sport</a>           <font color="white">76.306</font>       29    <font color="lightgray">66.417</font>  2.290,2         13    <font color="lightgray">9.889</font>   760,7          .        .       .       
+  63 <a href="javascript:dett(&#39;LAZ000824&#39;);">SS Lazio Nuoto ssd</a>                 <font color="white">74.392</font>       31    <font color="lightgray">69.604</font>  2.245,3          6    <font color="lightgray">4.788</font>   798,0          .        .       .       
+  64 <a href="javascript:dett(&#39;EMI001455&#39;);">asd Fanatik Team Forli`</a>            <font color="white">74.148</font>       33    <font color="lightgray">74.148</font>  2.246,9          .        .       .          .        .       .       
+  65 <a href="javascript:dett(&#39;LAZ078007&#39;);">Villaggio Sport. Eschilo</a>           <font color="white">74.056</font>       27    <font color="lightgray">64.575</font>  2.391,7         10    <font color="lightgray">8.561</font>   856,1          1      <font color="lightgray">920</font>   920,0
+  66 <a href="javascript:dett(&#39;PUG010225&#39;);">Airon Club Bio-Sport ssd</a>           <font color="white">73.686</font>       35    <font color="lightgray">70.926</font>  2.026,5          4    <font color="lightgray">2.760</font>   690,0          .        .       .       
+  67 <a href="javascript:dett(&#39;VEN022588&#39;);">Acquambiente ssd - Rovigo</a>          <font color="white">72.902</font>       26    <font color="lightgray">60.086</font>  2.311,0         12   <font color="lightgray">10.101</font>   841,8          3    <font color="lightgray">2.715</font>   905,0
+  68 <a href="javascript:dett(&#39;PUG000091&#39;);">Asd Sottosopra - Brindisi</a>          <font color="white">72.307</font>       31    <font color="lightgray">67.535</font>  2.178,5          6    <font color="lightgray">4.772</font>   795,3          .        .       .       
+  69 <a href="javascript:dett(&#39;LOM150415&#39;);">San Giuseppe ssd - Arese</a>           <font color="white">71.704</font>       28    <font color="lightgray">64.091</font>  2.289,0         10    <font color="lightgray">7.613</font>   761,3          .        .       .       
+  70 <a href="javascript:dett(&#39;LOM099683&#39;);">Leaena ssd </a>                        <font color="white">67.822</font>       30    <font color="lightgray">67.822</font>  2.260,7          .        .       .          .        .       .       
+  71 <a href="javascript:dett(&#39;VEN002116&#39;);">Ondablu ssd - Santa Giust</a>          <font color="white">67.766</font>       26    <font color="lightgray">59.239</font>  2.278,4         10    <font color="lightgray">8.527</font>   852,7          .        .       .       
+  72 <a href="javascript:dett(&#39;TOS046783&#39;);">H. Sport ssd - Firenze</a>             <font color="white">67.696</font>       28    <font color="lightgray">67.696</font>  2.417,7          .        .       .          .        .       .       
+  73 <a href="javascript:dett(&#39;PUG020429&#39;);">XSporting ssd</a>                      <font color="white">67.321</font>       28    <font color="lightgray">56.048</font>  2.001,7         16   <font color="lightgray">11.273</font>   704,6          .        .       .       
+  74 <a href="javascript:dett(&#39;CAM025695&#39;);">Fritz Dennerlein ssd</a>               <font color="white">67.281</font>       27    <font color="lightgray">59.927</font>  2.219,5          7    <font color="lightgray">5.657</font>   808,1          2    <font color="lightgray">1.697</font>   848,5
+  75 <a href="javascript:dett(&#39;SIC048880&#39;);">Synthesis ssd</a>                      <font color="white">65.769</font>       29    <font color="lightgray">61.267</font>  2.112,7          6    <font color="lightgray">4.502</font>   750,3          .        .       .       
+  76 <a href="javascript:dett(&#39;LOM009376&#39;);">Canottieri Lecco</a>                   <font color="white">64.882</font>       27    <font color="lightgray">62.351</font>  2.309,3          .        .       .          3    <font color="lightgray">2.531</font>   843,7
+  77 <a href="javascript:dett(&#39;SIC043273&#39;);">Città dello Sport SSD</a>              <font color="white">64.376</font>       28    <font color="lightgray">60.578</font>  2.163,5          5    <font color="lightgray">3.798</font>   759,6          .        .       .       
+  78 <a href="javascript:dett(&#39;CAM014800&#39;);">Blue Team Stabiae Nuoto</a>            <font color="white">63.368</font>       28    <font color="lightgray">57.547</font>  2.055,3          8    <font color="lightgray">5.821</font>   727,6          .        .       .       
+  79 <a href="javascript:dett(&#39;EMI027603&#39;);">Seven Master Nuoto asd</a>             <font color="white">62.347</font>       26    <font color="lightgray">59.816</font>  2.300,6          1      <font color="lightgray">878</font>   878,0          2    <font color="lightgray">1.653</font>   826,5
+  80 <a href="javascript:dett(&#39;LOM165724&#39;);">Aquatic Center ssd</a>                 <font color="white">62.079</font>       28    <font color="lightgray">62.079</font>  2.217,1          .        .       .          .        .       .       
+  81 <a href="javascript:dett(&#39;PIE018901&#39;);">Aquarium ssd - Novi Ligur</a>          <font color="white">61.343</font>       26    <font color="lightgray">56.896</font>  2.188,3          6    <font color="lightgray">4.447</font>   741,2          .        .       .       
+  82 <a href="javascript:dett(&#39;LAZ087556&#39;);">Nuova Campus Primavera as</a>          <font color="white">60.850</font>       28    <font color="lightgray">60.850</font>  2.173,2          .        .       .          .        .       .       
+  83 <a href="javascript:dett(&#39;LAZ000836&#39;);">Rari Nantes Nomentano</a>              <font color="white">60.670</font>       27    <font color="lightgray">58.441</font>  2.164,5          3    <font color="lightgray">2.229</font>   743,0          .        .       .       
+  84 <a href="javascript:dett(&#39;LAZ034304&#39;);">Pol Time Out - Formello</a>            <font color="white">58.343</font>       27    <font color="lightgray">58.343</font>  2.160,9          .        .       .          .        .       .       
+  85 <a href="javascript:dett(&#39;PUG026091&#39;);">Nuoto Giovinazzo ssd</a>               <font color="white">58.186</font>       26    <font color="lightgray">54.623</font>  2.100,9          5    <font color="lightgray">3.563</font>   712,6          .        .       .       
+  86 <a href="javascript:dett(&#39;TOS004483&#39;);">Versilianuoto - Viareggio</a>          <font color="white">58.155</font>       26    <font color="lightgray">57.487</font>  2.211,0          .        .       .          1      <font color="lightgray">668</font>   668,0
+  87 <a href="javascript:dett(&#39;LOM009409&#39;);">Vimercate Nuoto</a>                    <font color="white">58.104</font>       27    <font color="lightgray">58.104</font>  2.152,0          .        .       .          .        .       .       
+  88 <a href="javascript:dett(&#39;SAR010784&#39;);">Acquasport ssd - Cagliari</a>          <font color="white">57.842</font>       26    <font color="lightgray">57.842</font>  2.224,7          .        .       .          .        .       .       
+  89 <a href="javascript:dett(&#39;LOM009365&#39;);">G.A.M. Team ssd - Brescia</a>          <font color="white">57.429</font>       26    <font color="lightgray">57.429</font>  2.208,8          .        .       .          .        .       .       
+  90 <a href="javascript:dett(&#39;CAL010481&#39;);">Catanzaro Nuoto asd</a>                <font color="white">48.564</font>       26    <font color="lightgray">48.564</font>  1.867,8          .        .       .          .        .       .       
+
+ Totali fascia
+ Atleti: 3275     Staffette: 1081 ...... ( 822 - 259 )
+	
+</pre>
+
+
+<div class="tit_fascia"><a name="d">Fascia D - 51÷75 atleti</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;LOM009335&#39;);">AICS Acquarè Mafeco</a>               <font color="white">230.750</font>       75   <font color="lightgray">190.051</font>  2.534,0         24   <font color="lightgray">22.440</font>   935,0         20   <font color="lightgray">18.259</font>   913,0
+   2 <a href="javascript:dett(&#39;LAZ000954&#39;);">Due Ponti ssd</a>                     <font color="white">187.760</font>       74   <font color="lightgray">172.640</font>  2.333,0         17   <font color="lightgray">13.700</font>   805,9          2    <font color="lightgray">1.420</font>   710,0
+   3 <a href="javascript:dett(&#39;LAZ000821&#39;);">Circolo Canottieri Aniene</a>         <font color="white">186.169</font>       66   <font color="lightgray">162.668</font>  2.464,7         15   <font color="lightgray">13.390</font>   892,7         11   <font color="lightgray">10.111</font>   919,2
+   4 <a href="javascript:dett(&#39;VEN004616&#39;);">Acquaviva 2001 ssd - egna</a>         <font color="white">181.918</font>       69   <font color="lightgray">160.699</font>  2.329,0         26   <font color="lightgray">21.219</font>   816,1          .        .       .       
+   5 <a href="javascript:dett(&#39;TOS034786&#39;);">Amici Nuoto Firenze</a>               <font color="white">179.115</font>       74   <font color="lightgray">164.449</font>  2.222,3         12    <font color="lightgray">9.151</font>   762,6          7    <font color="lightgray">5.515</font>   787,9
+   6 <a href="javascript:dett(&#39;PUG019367&#39;);">Adriatika Nuoto ssd</a>               <font color="white">178.343</font>       75   <font color="lightgray">157.787</font>  2.103,8         22   <font color="lightgray">17.456</font>   793,5          4    <font color="lightgray">3.100</font>   775,0
+   7 <a href="javascript:dett(&#39;LAZ086420&#39;);">Roma Nuoto Master asd</a>             <font color="white">177.272</font>       65   <font color="lightgray">149.893</font>  2.306,0         23   <font color="lightgray">19.736</font>   858,1          9    <font color="lightgray">7.643</font>   849,2
+   8 <a href="javascript:dett(&#39;PUG011434&#39;);">Ssd GP Modugno</a>                    <font color="white">171.282</font>       70   <font color="lightgray">150.568</font>  2.151,0         27   <font color="lightgray">20.714</font>   767,2          .        .       .       
+   9 <a href="javascript:dett(&#39;EMI001427&#39;);">Coopernuoto</a>                       <font color="white">166.473</font>       60   <font color="lightgray">139.656</font>  2.327,6         17   <font color="lightgray">14.683</font>   863,7         14   <font color="lightgray">12.134</font>   866,7
+  10 <a href="javascript:dett(&#39;MAR013981&#39;);">Team Marche Master</a>                <font color="white">163.498</font>       67   <font color="lightgray">150.008</font>  2.238,9         12   <font color="lightgray">10.019</font>   834,9          4    <font color="lightgray">3.471</font>   867,8
+  11 <a href="javascript:dett(&#39;LAZ074109&#39;);">Empire Roma ssd</a>                   <font color="white">161.729</font>       55   <font color="lightgray">130.192</font>  2.367,1         22   <font color="lightgray">19.297</font>   877,1         14   <font color="lightgray">12.240</font>   874,3
+  12 <a href="javascript:dett(&#39;LOM173856&#39;);">Effetto Sport ssd</a>                 <font color="white">158.307</font>       73   <font color="lightgray">157.445</font>  2.156,8          .        .       .          1      <font color="lightgray">862</font>   862,0
+  13 <a href="javascript:dett(&#39;CAM020133&#39;);">asd Il Gabbiano Napoli</a>            <font color="white">157.917</font>       73   <font color="lightgray">138.068</font>  1.891,3         27   <font color="lightgray">19.101</font>   707,4          1      <font color="lightgray">748</font>   748,0
+  14 <a href="javascript:dett(&#39;EMI001481&#39;);">Nuotatori Modenesi</a>                <font color="white">156.867</font>       67   <font color="lightgray">154.260</font>  2.302,4          3    <font color="lightgray">2.607</font>   869,0          .        .       .       
+  15 <a href="javascript:dett(&#39;PIE004493&#39;);">Swimming Club Alessandria</a>         <font color="white">155.913</font>       58   <font color="lightgray">130.459</font>  2.249,3         24   <font color="lightgray">19.487</font>   812,0          7    <font color="lightgray">5.967</font>   852,4
+  16 <a href="javascript:dett(&#39;PUG000003&#39;);">CUS Bari asd</a>                      <font color="white">152.556</font>       61   <font color="lightgray">134.869</font>  2.211,0         22   <font color="lightgray">17.687</font>   804,0          .        .       .       
+  17 <a href="javascript:dett(&#39;VEN002135&#39;);">SSD 2001 SRL - PADOVA</a>             <font color="white">151.108</font>       55   <font color="lightgray">120.713</font>  2.194,8         27   <font color="lightgray">20.013</font>   741,2         13   <font color="lightgray">10.382</font>   798,6
+  18 <a href="javascript:dett(&#39;TOS001096&#39;);">Dimensione N Pontedera</a>            <font color="white">148.236</font>       63   <font color="lightgray">137.493</font>  2.182,4         15   <font color="lightgray">10.743</font>   716,2          .        .       .       
+  19 <a href="javascript:dett(&#39;LOM153405&#39;);">Esc ssd - Brescia</a>                 <font color="white">145.301</font>       62   <font color="lightgray">144.505</font>  2.330,7          .        .       .          1      <font color="lightgray">796</font>   796,0
+  20 <a href="javascript:dett(&#39;LIG000142&#39;);">Genova Nuoto</a>                      <font color="white">140.878</font>       58   <font color="lightgray">129.980</font>  2.241,0         13   <font color="lightgray">10.898</font>   838,3          .        .       .       
+  21 <a href="javascript:dett(&#39;LAZ085952&#39;);">Nautilus ssd</a>                      <font color="white">138.568</font>       52   <font color="lightgray">119.425</font>  2.296,6         20   <font color="lightgray">17.167</font>   858,4          2    <font color="lightgray">1.976</font>   988,0
+  22 <a href="javascript:dett(&#39;SIC000073&#39;);">Sporting Club Catania asd</a>         <font color="white">134.859</font>       61   <font color="lightgray">134.859</font>  2.210,8          .        .       .          .        .       .       
+  23 <a href="javascript:dett(&#39;EMI032229&#39;);">CUS Ferrara asd</a>                   <font color="white">134.850</font>       59   <font color="lightgray">128.029</font>  2.170,0          9    <font color="lightgray">6.821</font>   757,9          .        .       .       
+  24 <a href="javascript:dett(&#39;TOS000766&#39;);">Virtus Buonconvento ssd</a>           <font color="white">123.542</font>       56   <font color="lightgray">116.456</font>  2.079,6          9    <font color="lightgray">7.086</font>   787,3          .        .       .       
+  25 <a href="javascript:dett(&#39;EMI006504&#39;);">De Akker Team ssd arl</a>             <font color="white">118.819</font>       52   <font color="lightgray">112.152</font>  2.156,8          5    <font color="lightgray">4.007</font>   801,4          3    <font color="lightgray">2.660</font>   886,7
+  26 <a href="javascript:dett(&#39;VEN028111&#39;);">GIS Gest.Imp.Sp - C.franc</a>         <font color="white">116.192</font>       53   <font color="lightgray">115.424</font>  2.177,8          1      <font color="lightgray">768</font>   768,0          .        .       .       
+  27 <a href="javascript:dett(&#39;LAZ049712&#39;);">Arvalia Swimming Fitness</a>          <font color="white">114.822</font>       51   <font color="lightgray">109.825</font>  2.153,4          6    <font color="lightgray">4.997</font>   832,8          .        .       .       
+
+ Totali fascia
+ Atleti: 1704     Staffette: 511 ...... ( 398 - 113 )
+	
+</pre>
+
+
+<div class="tit_fascia"><a name="c">Fascia C - 76÷100 atleti</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;LOM009399&#39;);">Rari Nantes Legnano</a>               <font color="white">264.835</font>       96   <font color="lightgray">225.491</font>  2.348,9         28   <font color="lightgray">23.452</font>   837,6         18   <font color="lightgray">15.892</font>   882,9
+   2 <a href="javascript:dett(&#39;LOM009455&#39;);">Rari Nantes Saronno</a>               <font color="white">259.998</font>       99   <font color="lightgray">222.939</font>  2.251,9         28   <font color="lightgray">23.253</font>   830,5         17   <font color="lightgray">13.806</font>   812,1
+   3 <a href="javascript:dett(&#39;LAZ000854&#39;);">Larus Nuoto</a>                       <font color="white">244.531</font>       97   <font color="lightgray">225.956</font>  2.329,4         15   <font color="lightgray">13.006</font>   867,1          6    <font color="lightgray">5.569</font>   928,2
+   4 <a href="javascript:dett(&#39;LAZ000831&#39;);">Forum Sport Center</a>                <font color="white">241.293</font>       79   <font color="lightgray">195.816</font>  2.478,7         28   <font color="lightgray">24.795</font>   885,5         23   <font color="lightgray">20.682</font>   899,2
+   5 <a href="javascript:dett(&#39;UMB004046&#39;);">Centro Nuoto Bastia asd</a>           <font color="white">236.734</font>       76   <font color="lightgray">187.768</font>  2.470,6         26   <font color="lightgray">22.496</font>   865,2         30   <font color="lightgray">26.470</font>   882,3
+   6 <a href="javascript:dett(&#39;EMI003946&#39;);">CN UISP - Bologna</a>                 <font color="white">232.980</font>       97   <font color="lightgray">218.899</font>  2.256,7         14   <font color="lightgray">11.623</font>   830,2          3    <font color="lightgray">2.458</font>   819,3
+   7 <a href="javascript:dett(&#39;CAM020925&#39;);">asd Nuotatori Campani</a>             <font color="white">216.922</font>       96   <font color="lightgray">201.526</font>  2.099,2         21   <font color="lightgray">15.396</font>   733,1          .        .       .       
+   8 <a href="javascript:dett(&#39;SIC020090&#39;);">Pol.Mimmo Ferrito ssd</a>             <font color="white">209.724</font>       88   <font color="lightgray">192.012</font>  2.182,0         22   <font color="lightgray">17.712</font>   805,1          .        .       .       
+   9 <a href="javascript:dett(&#39;LIG014863&#39;);">Nuotatori Genovesi ssd</a>            <font color="white">207.990</font>       83   <font color="lightgray">186.968</font>  2.252,6         21   <font color="lightgray">16.643</font>   792,5          5    <font color="lightgray">4.379</font>   875,8
+  10 <a href="javascript:dett(&#39;EMI000248&#39;);">Nuovo Nuoto - Bologna</a>             <font color="white">204.212</font>       83   <font color="lightgray">182.442</font>  2.198,1         21   <font color="lightgray">16.211</font>   772,0          7    <font color="lightgray">5.559</font>   794,1
+  11 <a href="javascript:dett(&#39;CAM037019&#39;);">Il Delfino Napoli asd</a>             <font color="white">192.214</font>       82   <font color="lightgray">165.532</font>  2.018,7         26   <font color="lightgray">18.474</font>   710,5         11    <font color="lightgray">8.208</font>   746,2
+  12 <a href="javascript:dett(&#39;PIE032595&#39;);">Natatio Master Team asd</a>           <font color="white">186.887</font>       77   <font color="lightgray">168.079</font>  2.182,8         20   <font color="lightgray">15.738</font>   786,9          4    <font color="lightgray">3.070</font>   767,5
+  13 <a href="javascript:dett(&#39;CAM018555&#39;);">Portofiori San Mauro Nuot</a>         <font color="white">175.767</font>       78   <font color="lightgray">163.421</font>  2.095,1         17   <font color="lightgray">12.346</font>   726,2          .        .       .       
+
+ Totali fascia
+ Atleti: 1131     Staffette: 411 ...... ( 287 - 124 )
+	
+</pre>
+
+
+<div class="tit_fascia"><a name="b">Fascia B - 101÷125 atleti</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;TOS037248&#39;);">Nuotopiù Academy asd</a>              <font color="white">342.012</font>      120   <font color="lightgray">293.868</font>  2.448,9         28   <font color="lightgray">25.086</font>   895,9         26   <font color="lightgray">23.058</font>   886,8
+   2 <a href="javascript:dett(&#39;TOS000538&#39;);">DLF Nuoto Livorno</a>                 <font color="white">298.890</font>      124   <font color="lightgray">270.930</font>  2.184,9         15   <font color="lightgray">12.593</font>   839,5         18   <font color="lightgray">15.367</font>   853,7
+   3 <a href="javascript:dett(&#39;LOM009380&#39;);">Canottieri Baldesio</a>               <font color="white">266.406</font>      112   <font color="lightgray">245.417</font>  2.191,2         21   <font color="lightgray">18.399</font>   876,1          3    <font color="lightgray">2.590</font>   863,3
+
+ Totali fascia
+ Atleti: 356     Staffette: 111 ...... ( 64 - 47 )
+	
+</pre>
+
+
+<div class="tit_fascia"><a name="a">Fascia A - più di 125 atleti</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<font face="Arial" size="3">
+
+<pre>     Società                            Totale      Atl     P.ind    Media       Stf_I   P.stf   Media       Stf_E   P.stf   Media
+ ----------------------------------------------------------------------------------------------------------------------------------
+   1 <a href="javascript:dett(&#39;SIC000142&#39;);">Pol Nadir - Palermo</a>               <font color="white">521.128</font>      231   <font color="lightgray">473.204</font>  2.048,5         30   <font color="lightgray">25.898</font>   863,3         27   <font color="lightgray">22.026</font>   815,8
+   2 <a href="javascript:dett(&#39;SIC000140&#39;);">Collage Waterpolo Palermo</a>         <font color="white">449.220</font>      208   <font color="lightgray">419.551</font>  2.017,1         34   <font color="lightgray">28.106</font>   826,6          2    <font color="lightgray">1.563</font>   781,5
+   3 <a href="javascript:dett(&#39;TOS039376&#39;);">Firenze Nuota Extremo</a>             <font color="white">396.562</font>      156   <font color="lightgray">356.934</font>  2.288,0         29   <font color="lightgray">25.241</font>   870,4         16   <font color="lightgray">14.387</font>   899,2
+   4 <a href="javascript:dett(&#39;LAZ000899&#39;);">Flaminio Sporting Club</a>            <font color="white">394.852</font>      147   <font color="lightgray">339.150</font>  2.307,1         35   <font color="lightgray">30.002</font>   857,2         30   <font color="lightgray">25.700</font>   856,7
+   5 <a href="javascript:dett(&#39;LOM037241&#39;);">Sport Management Lombardi</a>         <font color="white">363.303</font>      144   <font color="lightgray">328.649</font>  2.282,3         27   <font color="lightgray">22.140</font>   820,0         15   <font color="lightgray">12.514</font>   834,3
+
+ Totali fascia
+ Atleti: 886     Staffette: 245 ...... ( 155 - 90 )
+	
+</pre>
+
+</font>
+
+
+<div class="tit_fascia"><a name="t">Riepiloghi generali</a></div>
+<div class="su"><a href="javascript:window.scrollTo(0,0);">torna su</a></div>
+<div style="clear:both"></div>
+
+<font face="Arial" size="3">
+
+<pre>                              Soc     Atl     med      Staf     med
+ -------------------------------------------------------------------
+ Fascia F -    1÷25 atleti    453    4658    10,3      1229     2,7
+ Fascia E -   26÷50 atleti     90    3275    36,4      1081      12
+ Fascia C -   51÷75 atleti     27    1704    63,1       511    18,9
+ Fascia D -  76÷100 atleti     13    1131      87       411    31,6
+ Fascia E - 101÷125 atleti      3     356   118,7       111      37
+ Fascia F -   &gt; 125 atleti      5     886   177,2       245      49
+ -------------------------------------------------------------------
+                              591    12010              3588
+ 
+ 
+ 
+ Punteggi medi migliori
+ ----------------------------------------
+ Pol. Univ. Foro Italico         2.816,3
+ S.Francesco Histonium Nuo       2.775,7
+ Albaro Nervi asd                2.742,8
+ Imolanuoto                      2.735,9
+ AICS Nuoto - Potenza            2.727,2
+
+</pre>
+
+</font>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+</div>
+
+<form name="f_01" action="http://www.nuotomaster.it/nuoto/SocDett01.asp" method="POST">
+  <input type="hidden" name="p_cod" value="">
+</form>
+
+
+
+
+
+
+
+
+
+</body></html>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  source: string;
+  updatedAt?: string;
+}
+const { source, updatedAt = '2026-12-01' } = Astro.props;
+---
+<p class="mt-8 border-t border-slate-200 dark:border-slate-800 pt-3 text-xs text-muted dark:text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+  <span>Fonte dati: <code class="font-mono text-[11px] bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">{source}</code></span>
+  <span aria-hidden="true">·</span>
+  <span>Ultimo aggiornamento: <time datetime={updatedAt}>{updatedAt}</time></span>
+</p>

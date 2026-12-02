@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { getSeasons, getMeta } from '../../lib/data';
+
+const seasons = getSeasons();
+const meta = getMeta();
+---
+<BaseLayout
+  title="Archivio Storico — Stagioni 2011–2027"
+  description="Consulta le stagioni passate del nuoto master italiano: classifiche società, Supermaster, Ironmaster e documenti PDF."
+>
+  <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Archivio stagioni</h1>
+  <p class="mt-2 text-muted dark:text-slate-400">
+    Esplora classifiche, manifestazioni e documenti storici anno per anno.
+  </p>
+
+  <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {seasons.map((s) => (
+      <a
+        href={`/archivio/${s.id}`}
+        class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 hover:border-pool dark:hover:border-sky-400 transition-colors flex flex-col justify-between gap-3"
+      >
+        <div>
+          <div class="font-display text-3xl font-extrabold text-pool dark:text-sky-300 tabular-nums">{s.id}</div>
+          <div class="text-xs text-muted dark:text-slate-400 mt-0.5">Stagione {s.label}</div>
+        </div>
+        <div class="text-xs text-muted dark:text-slate-400 space-y-0.5 tabular-nums">
+          {s.meetsCount > 0 && <div>{s.meetsCount} manifestazioni</div>}
+          {s.rankingsCount > 0 && <div>{s.rankingsCount} classifiche</div>}
+          {s.documentsCount > 0 && <div>{s.documentsCount} documenti PDF</div>}
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <ProvenanceBadge source="NUOTO/STORICO/ + FONDO/ + data/seasons.json" updatedAt={meta.snapshotDate} />
+</BaseLayout>

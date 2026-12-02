@@ -1,0 +1,15 @@
+---
+interface Props {
+  code: string;
+  tip: string;
+}
+const { code, tip } = Astro.props;
+---
+<span
+  class="inline-flex items-center gap-1 border-b border-dotted border-pool/60 dark:border-sky-400/60 cursor-help"
+  title={tip}
+  tabindex="0"
+  aria-label={`${code}: ${tip}`}
+>
+  {code}
+</span>

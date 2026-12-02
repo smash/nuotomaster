@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge.astro';
+import { getMeta, getMeets, getRankings, formatDateIt } from '../lib/data';
+
+const meta = getMeta();
+const allMeets = getMeets();
+const allRankings = getRankings();
+
+const upcomingVasca = allMeets
+  .filter((m) => m.ambito === 'vasca' && m.dateStart && m.dateStart >= meta.snapshotDate)
+  .sort((a, b) => (a.dateStart || '').localeCompare(b.dateStart || ''))
+  .slice(0, 6);
+
+const latestResultsVasca = allMeets
+  .filter((m) => m.ambito === 'vasca' && m.hasResults)
+  .slice(0, 6);
+
+const latestResultsFondo = allMeets
+  .filter((m) => m.ambito === 'acque-libere' && m.hasResults)
+  .slice(0, 6);
+
+const featuredRankings = [
+  allRankings.find((r) => r.id === 'vasca-2027-supermaster-m'),
+  allRankings.find((r) => r.id === 'vasca-2027-supermaster-f'),
+  allRankings.find((r) => r.id === 'vasca-2026-societa'),
+  allRankings.find((r) => r.id === 'acque-libere-2026-fo-m'),
+  allRankings.find((r) => r.id === 'acque-libere-2026-ms-f'),
+  allRankings.find((r) => r.id === 'vasca-2023-extra-lpa-m'),
+].filter(Boolean);
+
+const statusBadge: Record<string, { label: string; cls: string }> = {
+  aperte: { label: 'Iscrizioni aperte', cls: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200' },
+  'in-scadenza': { label: 'In scadenza', cls: 'bg-amber-100 text-amber-950 dark:bg-amber-900/50 dark:text-amber-200' },
+  chiuse: { label: 'Conclusa', cls: 'bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-300' },
+  'da-verificare': { label: 'Vedi locandina', cls: 'bg-sky-100 text-sky-900 dark:bg-sky-900/50 dark:text-sky-200' },
+};
+---
+<BaseLayout
+  title="NuotoMaster Italia — Vasca e Acque Libere"
+  description="Cerca subito tempi, atleti, società, prossime gare e classifiche del nuoto master italiano (vasca e acque libere)."
+  pagefindBody={false}
+>
+  <!-- HERO + SINGLE INSTANT SEARCH -->
+  <section class="rounded-2xl bg-night text-white p-6 sm:p-10 shadow-lg relative overflow-hidden">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-action mb-2">Nuoto Master Italia · Vasca & Acque Libere</p>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        Tempi, gare e classifiche in un solo posto.
+      </h1>
+      <p class="mt-3 text-slate-300 text-base sm:text-lg">
+        {meta.counts.athletes.toLocaleString('it-IT')} atleti, {meta.counts.clubs.toLocaleString('it-IT')} società, {meta.counts.meets} manifestazioni e {meta.counts.results.toLocaleString('it-IT')} risultati pronti da consultare.
+      </p>
+
+      <div class="mt-6 relative">
+        <label for="home-search" class="sr-only">Cerca atleta, società, gara o città</label>
+        <input
+          id="home-search"
+          type="search"
+          autocomplete="off"
+          placeholder="Cerca atleta, società, gara o città (es. Sabbadin, Padova, Rovigo)..."
+          class="w-full min-h-[54px] rounded-xl bg-white text-night placeholder:text-slate-500 px-4 pr-12 text-base sm:text-lg font-medium shadow-md focus:outline-none focus:ring-4 focus:ring-action/60"
+        />
+        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 text-xl" aria-hidden="true">⌕</span>
+
+        <div
+          id="search-results"
+          class="hidden absolute left-0 right-0 mt-2 rounded-xl bg-white dark:bg-slate-900 text-night dark:text-slate-100 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[420px] overflow-y-auto z-30"
+          role="listbox"
+          aria-label="Risultati ricerca"
+        ></div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap gap-2 text-xs">
+        <span class="text-slate-400 py-1">Accesso rapido:</span>
+        <a href="/calendario" class="min-h-[36px] inline-flex items-center px-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold">Prossime gare</a>
+        <a href="/classifiche" class="min-h-[36px] inline-flex items-center px-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold">Classifiche</a>
+        <a href="/confronta" class="min-h-[36px] inline-flex items-center px-3 rounded-full bg-action text-night font-bold">Confronta 2 atleti</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AMBITO SELECTOR (Vasca / Acque libere) -->
+  <section class="mt-8" aria-label="Selettore ambito">
+    <div class="flex items-center justify-between flex-wrap gap-3">
+      <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-800 p-1" role="tablist" aria-label="Scegli ambito">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-ambito-tab="vasca"
+          class="ambito-tab min-h-[44px] px-5 rounded-lg font-display font-bold text-sm bg-pool text-white shadow"
+        >
+          Vasca (25/50 m)
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-ambito-tab="acque-libere"
+          class="ambito-tab min-h-[44px] px-5 rounded-lg font-display font-bold text-sm text-night dark:text-slate-200"
+        >
+          Acque libere
+        </button>
+      </div>
+      <a href="/calendario" class="min-h-[44px] inline-flex items-center text-sm font-semibold text-pool dark:text-sky-300 hover:underline">
+        Vedi tutto il calendario →
+      </a>
+    </div>
+
+    <!-- VASCA PANEL -->
+    <div data-ambito-panel="vasca" class="mt-6 space-y-8">
+      <div>
+        <div class="flex items-baseline justify-between mb-3">
+          <h2 class="font-display text-2xl font-bold">Prossime gare in vasca</h2>
+          <span class="text-xs text-muted dark:text-slate-400">Stagione 2026/2027</span>
+        </div>
+        {upcomingVasca.length === 0 ? (
+          <p class="rounded-xl bg-white dark:bg-slate-900 p-6 text-muted dark:text-slate-400 border border-slate-200 dark:border-slate-800">
+            Nessuna gara futura trovata nello snapshot corrente. Consulta l'<a href="/calendario" class="text-pool underline">intero calendario</a>.
+          </p>
+        ) : (
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {upcomingVasca.map((m) => {
+              const st = statusBadge[m.registrationStatus] || statusBadge['da-verificare'];
+              return (
+                <a
+                  href={`/gara/${m.id}`}
+                  class="group rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool dark:hover:border-sky-400 transition-colors flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                      <span class="font-semibold text-pool dark:text-sky-300 tabular-nums">{formatDateIt(m.dateStart)}</span>
+                      <span class={`px-2 py-0.5 rounded-full font-semibold ${st.cls}`}>{st.label}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-base text-night dark:text-white group-hover:text-pool dark:group-hover:text-sky-300">{m.name}</h3>
+                    <p class="mt-1 text-sm text-muted dark:text-slate-400">
+                      {m.city || 'Località da verificare'}{m.poolLength ? ` · Vasca ${m.poolLength} m` : ''}
+                    </p>
+                  </div>
+                  {m.registrationDeadline && (
+                    <p class="text-xs text-muted dark:text-slate-400">
+                      Scadenza iscrizioni: <strong class="text-night dark:text-slate-200 tabular-nums">{formatDateIt(m.registrationDeadline)}</strong>
+                    </p>
+                  )}
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <h2 class="font-display text-2xl font-bold mb-3">Ultimi risultati in vasca</h2>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {latestResultsVasca.map((m) => (
+            <a
+              href={`/gara/${m.id}`}
+              class="group rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool dark:hover:border-sky-400 transition-colors"
+            >
+              <div class="flex items-center justify-between text-xs text-muted dark:text-slate-400 mb-1">
+                <span class="tabular-nums">{formatDateIt(m.dateStart)}</span>
+                <span class="font-semibold text-pool dark:text-sky-300 tabular-nums">{m.resultCount} risultati</span>
+              </div>
+              <h3 class="font-display font-bold text-base group-hover:text-pool dark:group-hover:text-sky-300">{m.name}</h3>
+              <p class="mt-1 text-sm text-muted dark:text-slate-400">{m.city || 'Italia'}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- ACQUE LIBERE PANEL -->
+    <div data-ambito-panel="acque-libere" class="hidden mt-6 space-y-6">
+      <div>
+        <div class="flex items-baseline justify-between mb-3">
+          <h2 class="font-display text-2xl font-bold">Ultimi risultati Acque Libere (2026)</h2>
+          <a href="/classifiche/acque-libere" class="text-sm font-semibold text-pool dark:text-sky-300 hover:underline">Classifiche per settore →</a>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {latestResultsFondo.map((m) => (
+            <a
+              href={`/gara/${m.id}`}
+              class="group rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool dark:hover:border-sky-400 transition-colors"
+            >
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="px-2 py-0.5 rounded bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 font-bold">{m.sector}</span>
+                <span class="text-muted dark:text-slate-400 tabular-nums">{m.resultCount} arrivi</span>
+              </div>
+              <h3 class="font-display font-bold text-base group-hover:text-pool dark:group-hover:text-sky-300">{m.name}</h3>
+              <p class="mt-1 text-sm text-muted dark:text-slate-400">{m.city || 'Italia'}{m.distance ? ` · ${m.distance}` : ''}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED RANKINGS -->
+  <section class="mt-10">
+    <div class="flex items-baseline justify-between mb-3">
+      <h2 class="font-display text-2xl font-bold">Classifiche in evidenza</h2>
+      <a href="/classifiche" class="text-sm font-semibold text-pool dark:text-sky-300 hover:underline">Tutte le {meta.counts.rankings} classifiche →</a>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {featuredRankings.map((r) => r && (
+        <a
+          href={`/classifiche/${r.type}/${r.id}`}
+          class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool dark:hover:border-sky-400 transition-colors flex flex-col justify-between gap-2"
+        >
+          <div>
+            <div class="flex items-center gap-2 text-xs mb-1">
+              <span class="px-2 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 font-semibold">
+                {r.ambito === 'vasca' ? 'Vasca' : 'Acque libere'}
+              </span>
+              {r.isArchive && (
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 dark:bg-amber-900/50 dark:text-amber-200 font-bold">
+                  Archivio {r.season}
+                </span>
+              )}
+            </div>
+            <h3 class="font-display font-bold text-base">{r.title}</h3>
+            <p class="mt-1 text-xs text-muted dark:text-slate-400">{r.description}</p>
+          </div>
+          <p class="text-xs font-semibold text-pool dark:text-sky-300 tabular-nums">{r.entryCount} righe →</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <ProvenanceBadge source="NUOTO/master.asp.html + FONDO/fondo.asp.html + dynamic/" updatedAt={meta.snapshotDate} />
+
+  <script is:inline>
+    (function () {
+      // Ambito switcher
+      const tabs = document.querySelectorAll('.ambito-tab');
+      const panels = document.querySelectorAll('[data-ambito-panel]');
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-ambito-tab');
+          tabs.forEach((t) => {
+            const active = t.getAttribute('data-ambito-tab') === target;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'ambito-tab min-h-[44px] px-5 rounded-lg font-display font-bold text-sm bg-pool text-white shadow'
+              : 'ambito-tab min-h-[44px] px-5 rounded-lg font-display font-bold text-sm text-night dark:text-slate-200';
+          });
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.getAttribute('data-ambito-panel') !== target);
+          });
+        });
+      });
+
+      // Instant search (JSON autocomplete + Pagefind fallback for all 14k athletes)
+      const input = document.getElementById('home-search');
+      const box = document.getElementById('search-results');
+      let indexPromise = null;
+      let pagefindPromise = null;
+
+      function getIndex() {
+        if (!indexPromise) indexPromise = fetch('/search-index.json').then((r) => r.json());
+        return indexPromise;
+      }
+
+      async function getPagefind() {
+        if (!pagefindPromise) {
+          pagefindPromise = import('/pagefind/pagefind.js').catch(() => null);
+        }
+        return pagefindPromise;
+      }
+
+      const badges = {
+        atleta: 'Atleta',
+        societa: 'Società',
+        gara: 'Gara',
+      };
+
+      function renderItems(items, query) {
+        if (!box) return;
+        if (!items.length) {
+          box.innerHTML = `<div class="p-4 text-sm text-muted dark:text-slate-400">Nessun risultato per <strong>${query.replace(/</g, '&lt;')}</strong>. Prova con un cognome, una società o una città.</div>`;
+          box.classList.remove('hidden');
+          return;
+        }
+        box.innerHTML = items
+          .slice(0, 12)
+          .map(
+            (it) => `
+          <a href="${it.url}" role="option" class="flex items-center justify-between gap-3 px-4 py-3 min-h-[48px] hover:bg-surface dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">${it.n}</div>
+              ${it.sub ? `<div class="text-xs text-muted dark:text-slate-400 truncate">${it.sub}</div>` : ''}
+            </div>
+            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/60 dark:text-sky-200">${badges[it.t] || 'Pagina'}</span>
+          </a>`
+          )
+          .join('');
+        box.classList.remove('hidden');
+      }
+
+      let timer = null;
+      input?.addEventListener('input', () => {
+        clearTimeout(timer);
+        const q = input.value.trim();
+        if (q.length < 2) {
+          box?.classList.add('hidden');
+          return;
+        }
+        timer = setTimeout(async () => {
+          const ql = q.toLowerCase();
+          const data = await getIndex();
+          const hits = [];
+          for (const g of [data.athletes, data.clubs, data.meets]) {
+            for (const item of g) {
+              if (item.n.toLowerCase().includes(ql) || (item.sub && item.sub.toLowerCase().includes(ql))) {
+                hits.push(item);
+                if (hits.length >= 12) break;
+              }
+            }
+            if (hits.length >= 12) break;
+          }
+          if (hits.length > 0) {
+            renderItems(hits, q);
+            return;
+          }
+          // Fallback to Pagefind full-text index (all 14,060 athletes)
+          const pf = await getPagefind();
+          if (pf) {
+            const res = await pf.search(q);
+            const loaded = await Promise.all(res.results.slice(0, 8).map((r) => r.data()));
+            renderItems(
+              loaded.map((d) => ({
+                t: d.url.startsWith('/atleta') ? 'atleta' : d.url.startsWith('/societa') ? 'societa' : 'gara',
+                n: (d.meta && d.meta.title) || d.url,
+                sub: d.excerpt ? d.excerpt.replace(/<[^>]+>/g, '').slice(0, 80) : '',
+                url: d.url,
+              })),
+              q
+            );
+          } else {
+            renderItems([], q);
+          }
+        }, 90);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!box || !input) return;
+        if (!box.contains(e.target) && e.target !== input) box.classList.add('hidden');
+      });
+    })();
+  </script>
+</BaseLayout>

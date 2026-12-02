@@ -1,0 +1,258 @@
+
+	a.bar:LINK    {text-decoration:none;Color:#AAD2FF;}
+	a.bar:VISITED {text-decoration:none;Color:#AAD2FF;}
+	a.bar:HOVER   {text-decoration:none;Color:White;}    
+
+	A.fb:HOVER    {text-decoration:none; font-weight:bold; color:RED;}
+
+	body{
+		margin:0px;
+		padding:0px;
+		background-color:#AAD2FF;
+//		background-color:#3769D0;
+//		background-color:#FFFCEA;
+		font:100.01% Arial, Helvetica, sans-serif;
+//		background-repeat: no-repeat;
+//		background-position: 0 0;
+//		-moz-background-size: cover;
+//		-webkit-background-size: cover;
+//		background-size: cover;
+	}
+	
+	h1.tipo1{
+		font-family:Arial;
+		font-size:18px;
+		font-weight:bold;
+	}
+
+	h2{
+		font-family:Arial;
+		font-size:140%;
+		font-weight:bold;
+	}
+
+	h3{
+		font-family:Arial;
+		font-size:18px;
+		font-weight:bold;
+		color:#3769D0;
+		margin-bottom:0px;
+	}
+
+	p, ul, p.tipo1 {
+		font-family:Arial;
+		font-size:12px;
+		font-weight:normal;
+	}	
+	
+	#contenitore{
+		width:760px;
+		padding:0px;
+		margin-left:auto;
+		margin-right:auto;
+		margin-top:35px;
+		margin-bottom:250px;
+//		position:relative;
+	}
+
+	#testata{
+		border-style:solid;
+		border-width:5px;
+		border-color:gray;
+		background-image:url('../ELTRA/IMMAGINI/image3.gif');
+		background-repeat:no-repeat;
+		background-position: 6px 3px;
+		border-radius: 10px 10px 0px 0px;
+		-moz-border-radius: 10px 10px 0px 0px;
+		-webkit-border-radius: 10px 10px 0px 0px;
+		background-color:lightgray;
+		padding:3px 6px;
+		margin:0px;
+		width:738px;
+		text-align:left;
+		height:59px;
+		overflow:hidden;
+	}
+
+	#barra{
+		padding:0px 15px;
+		padding-top:5px;
+		margin:0px;
+		width:730px;
+		height:25px;
+		background:#1e5799;
+		background:-webkit-gradient(linear, left top, left bottom, color-stop(0%,#1e5799), color-stop(100%,#7db9e8));
+		background:-webkit-linear-gradient( top, #1e5799 0%, #7db9e8 100%);
+		background:-ms-linear-gradient(top, #1e5799 0%, #7db9e8 100%);
+		background:linear-gradient(top, #1e5799 0%, #7db9e8 100%);
+		filter:progid:DXImageTransform.Microsoft.gradient( startColorstr='#1e5799', endColorstr='#7db9e8', GradientType=0 );
+		text-align:left;
+		font-size:18px;
+		color:white;
+		font-weight:bold;
+	}
+
+	#corpo{
+		border-style:solid;
+		border-width:5px;
+//		border-color:gold;
+		border-color:gray;
+		border-radius: 0px 0px 10px 10px;
+		-moz-border-radius: 0px 0px 10px 10px;
+		-webkit-border-radius: 0px 0px 10px 10px;
+//		background-color:white;
+		background-color:lightgray;
+		padding:10px;
+		margin:0px;
+		width:730px;
+		min-height:560px;
+		overflow:hidden;
+	}
+
+	#sinistra{
+		border-style:solid;
+		border-width:1px;
+		border-color:gray;
+		border-radius: 0px 0px 10px 10px;
+		-moz-border-radius:  0px 0px 10px 10px;
+		-webkit-border-radius: 0px 0px 10px 10px;
+		background-color:white;
+		padding:10px;
+		width:570px;
+		min-height:520px;
+		float:left;		
+		text-align:left;
+		overflow:hidden;
+		position:relative;
+	}
+
+	#destra{
+		border-style:solid;
+		border-width:1px;
+		border-color:gray;
+		border-radius: 0px 0px 10px 10px;
+		-moz-border-radius: 0px 0px 10px 10px;
+		-webkit-border-radius: 0px 0px 10px 10px;
+		background-color:white;
+		margin-top:0px;
+		margin-left:10px;
+		padding:10px;
+		width:106px;
+		height:520px;
+		float:left;
+		font-family:Arial;
+		font-size:12px;
+		font-weight:normal;
+		text-align:left;
+		overflow:hidden;
+		display:table-cell;
+		vertical-align:top;
+	}
+
+	.parte{
+		width:540px;
+		min-height:490px;
+		padding:5px 15px;
+		position:absolute;
+		text-align:left;
+		font-family:Arial;
+		font-size:12px;
+		font-weight:normal;
+		visibility:hidden;
+		display:table-cell;
+		vertical-align:top;
+	}
+
+	#riq_info{
+		margin:0px;
+		margin-top:20px;
+		margin-left:20px;
+		margin-right:25px;
+		border-style:solid;
+		border-width:1px;
+		border-color:gray;
+		border-radius: 20px 20px 20px 20px;
+		-moz-border-radius: 20px 20px 20px 20px;
+		-webkit-border-radius: 20px 20px 20px 20px;
+		background-color:white;
+		padding:5px;
+		width:100px;
+		min-height:540px;
+		font-family:Arial;
+		font-size:12px;
+		float:left;		
+//		text-align:left;
+//		overflow:hidden;
+//		position:relative;
+	}
+
+	#riq_atle{
+		margin:0px;
+		margin-top:20px;
+		margin-left:200px;
+		margin-right:auto;
+		border-style:solid;
+		border-width:1px;
+		border-color:gray;
+		border-radius: 20px 20px 20px 20px;
+		-moz-border-radius:  20px 20px 20px 20px;
+		-webkit-border-radius: 20px 20px 20px 20px;
+		background-color:white;
+		padding:15px;
+		width:350px;
+		min-height:140px;
+		font-family:Arial;
+		font-size:12px;
+		font-weight:normal;
+		float:left;		
+//		text-align:left;
+//		overflow:hidden;
+//		position:relative;
+	}
+
+	#riq_orga{
+		margin:0px;
+		margin-top:130px;
+		margin-left:0px;
+		margin-right:auto;
+		border-style:solid;
+		border-width:0px;
+		border-color:gray;
+		border-radius: 20px 20px 20px 20px;
+		-moz-border-radius:  20px 20px 20px 20px;
+		-webkit-border-radius: 20px 20px 20px 20px;
+//		background-color:white;
+		padding:15px;
+		width:250px;
+		min-height:140px;
+		font-family:Arial;
+		font-size:12px;
+		font-weight:normal;
+		float:left;		
+//		text-align:left;
+//		overflow:hidden;
+//		position:relative;
+	}
+
+	#riq_avve{
+		margin:0px;
+		margin-top:20px;
+		margin-left:20px;
+		margin-right:auto;
+		border-style:solid;
+		border-width:0px;
+		border-color:gray;
+		border-radius: 20px 20px 20px 20px;
+		-moz-border-radius:  20px 20px 20px 20px;
+		-webkit-border-radius: 20px 20px 20px 20px;
+//		background-color:white;
+		padding:15px;
+		width:220px;
+		min-height:140px;
+		font-family:Arial;
+		font-size:12px;
+		float:left;		
+//		text-align:left;
+//		overflow:hidden;
+//		position:relative;
+	}

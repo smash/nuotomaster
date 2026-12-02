@@ -1,0 +1,255 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html>
+
+<head>
+ <title>Analisi dei Tempi Base</title>
+ <meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+ <meta name="Microsoft Border" content="none, default">
+ <style type="text/css">
+  <!--
+    A:LINK    {text-decoration:none; Color:#AAD2FF}
+    A:VISITED {text-decoration:none; Color:#AAD2FF}
+    A:HOVER {Color:#000080}    
+    
+	body{
+		background-color:#888888;
+	}
+
+    #ci{
+    	width:88px;
+    	border-style:solid;
+    	border-width:2px;
+    	border-color:yellow;
+    	padding:5px;
+    }
+    
+    .bx_ev{
+    	width:100px;
+    	height:100px;
+    	border-style:solid;
+    	border-width:2px;
+    	border-color:lightgray;
+    	padding:2px;
+    	margin:5px;
+    	float:left;
+    	background-color:gray;
+    	text-align:center;
+    	font-size:12px;
+    }
+    
+    .li_ev{
+    	width:100px;
+    	height:100px;
+    	border-style:solid;
+    	border-width:2px;
+    	border-color:yellow;
+    	padding:5px;
+    	margin:5px;
+//    	display:inline;
+    	float:left;
+    }
+    
+    .punto_bas{
+    	display:block;
+    	position:absolute;
+//    	border:1px solid gray;
+    	width:4px;
+    	height:4px;
+    	background-color:blue;
+    }
+    
+    .punto_mon{
+    	position:absolute;
+//    	border:1px solid red;
+    	width:4px;
+    	height:4px;
+    	background-color:#F00000;
+    }
+    
+    .riq_grafo{
+    	background-color:#C8C8C8;
+    	position:relative;
+//    	left:10px;
+//    	top:10px;
+    	width:648px;
+    	height:698px;
+    	border:1px solid #484848;
+    	padding:10px;
+    	font-family:Arial;
+    	font-size:12px;
+    }
+
+    .riq_grafo h1{
+//    	margin-left:10px;
+		margin-top:0px;
+//		margin-bottom:10px;
+    	font-family:Arial;
+    	font-size:32px;
+    	font-weight:bold;
+    	color:#F00000;
+    }
+
+	.cat_lbl{
+		position:absolute;
+		width:30px;
+		height:20px;
+		bottom:5px;
+	}
+
+	.contorni1{
+    	background-color:#888888;
+		width:678px;
+		height:728px;
+		border: 2px solid #C8C8C8;
+	}
+
+	.contorni2{
+    	background-color:#888888;
+		width:674px;
+		height:724px;
+		border: 2px solid #E8E8E8;;
+	}
+
+	.contorni3{
+    	background-color:#888888;
+		width:670px;
+		height:720px;
+		border: 2px solid #C8C8C8;
+	}
+  -->
+ </style> 
+</head>
+
+<body topmargin="0" leftmargin="0">
+
+<div class="contorni1" style="margin-left:auto;margin-right:auto;margin-top:20px;">
+<div class="contorni2" style="">
+<div class="contorni3" style="">
+
+<div class="riq_grafo" style="">
+  <h1 style="float:left;">50SL&nbsp;&nbsp;F</h1>
+  <div style="float:right;margin-right:100px;margin-top:6px;">
+
+<form method="post" action="" style="margin-left:10px;">
+  <select size="1" name="p_vas">
+    <option value="25"  selected>25</option>
+    <option value="50" >50</option>
+  </select><select size="1" name="p_sex">
+    <option value="F"  selected>F</option>
+    <option value="M" >M</option>
+  </select><select size="1" name="P_gar">
+    <option value="50SL"  selected>50SL</option>
+    <option value="100SL" >100SL</option>
+    <option value="200SL" >200SL</option>
+    <option value="400SL" >400SL</option>
+    <option value="800SL" >800SL</option>
+    <option value="1500SL" >1500SL</option>
+    <option value="50FA" >50FA</option>
+    <option value="100FA" >100FA</option>
+    <option value="200FA" >200FA</option>
+    <option value="50RA" >50RA</option>
+    <option value="100RA" >100RA</option>
+    <option value="200RA" >200RA</option>
+    <option value="50DO" >50DO</option>
+    <option value="100DO" >100DO</option>
+    <option value="200DO" >200DO</option>
+    <option value="100MI" >100MI</option>
+    <option value="200MI" >200MI</option>
+    <option value="400MI" >400MI</option>
+  </select>
+  <input type="submit" value=" >> ">
+</form>
+  
+  </div>
+  <div style="clear:both;">
+  </div>
+
+  <a href="master.asp.html"><img src="../IMAGES/exit.png" width="24" style="position:absolute;right:10px;top:15px;"></a>
+  <p>anno agonistico: 2027<br>vasca 25 mt.</p>
+<div class=cat_lbl style="left:18px;">M20</div><div class=cat_lbl style="left:61px;">M25</div><div class=cat_lbl style="left:104px;">M30</div><div class=cat_lbl style="left:147px;">M35</div><div class=cat_lbl style="left:190px;">M40</div><div class=cat_lbl style="left:233px;">M45</div><div class=cat_lbl style="left:276px;">M50</div><div class=cat_lbl style="left:319px;">M55</div><div class=cat_lbl style="left:362px;">M60</div><div class=cat_lbl style="left:405px;">M65</div><div class=cat_lbl style="left:448px;">M70</div><div class=cat_lbl style="left:491px;">M75</div><div class=cat_lbl style="left:534px;">M80</div><div class=cat_lbl style="left:577px;">M85</div><div class=cat_lbl style="left:620px;">M90</div>
+  <div class="punto_bas" style="bottom:60px;left:25px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:60px;left:25px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:25px;"></div>
+M20 : 00'24.48&nbsp;.... ( 00'24.84 )..... -<br>
+  <div class="punto_bas" style="bottom:64px;left:68px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:68px;left:68px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:68px;"></div>
+M25 : 00'25.11&nbsp;.... ( 00'25.17 )..... -<br>
+  <div class="punto_bas" style="bottom:69px;left:111px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:71px;left:111px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:111px;"></div>
+M30 : 00'25.31&nbsp;.... ( 00'25.50 )..... -<br>
+  <div class="punto_bas" style="bottom:75px;left:154px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:77px;left:154px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:154px;"></div>
+M35 : 00'25.82&nbsp;.... ( 00'26.03 )..... -<br>
+  <div class="punto_bas" style="bottom:82px;left:197px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:86px;left:197px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:197px;"></div>
+M40 : 00'26.45&nbsp;.... ( 00'26.54 )..... -<br>
+  <div class="punto_bas" style="bottom:86px;left:240px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:88px;left:240px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:240px;"></div>
+M45 : 00'26.67&nbsp;.... ( 00'26.83 )..... -<br>
+  <div class="punto_bas" style="bottom:91px;left:283px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:96px;left:283px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:283px;"></div>
+M50 : 00'27.23&nbsp;.... ( 00'27.22 )..... -<br>
+  <div class="punto_bas" style="bottom:103px;left:326px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:104px;left:326px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:326px;"></div>
+M55 : 00'27.90&nbsp;.... ( 00'28.12 )..... -<br>
+  <div class="punto_bas" style="bottom:119px;left:369px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:118px;left:369px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:369px;"></div>
+M60 : 00'28.98&nbsp;.... ( 00'29.40 )..... -<br>
+  <div class="punto_bas" style="bottom:133px;left:412px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:133px;left:412px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:412px;"></div>
+M65 : 00'30.13&nbsp;.... ( 00'30.48 )..... -<br>
+  <div class="punto_bas" style="bottom:165px;left:455px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:162px;left:455px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:455px;"></div>
+M70 : 00'32.35&nbsp;.... ( 00'32.95 )..... -<br>
+  <div class="punto_bas" style="bottom:198px;left:498px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:198px;left:498px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:498px;"></div>
+M75 : 00'35.13&nbsp;.... ( 00'35.47 )..... -<br>
+  <div class="punto_bas" style="bottom:240px;left:541px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:240px;left:541px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:541px;"></div>
+M80 : 00'38.36&nbsp;.... ( 00'38.68 )..... -<br>
+  <div class="punto_bas" style="bottom:313px;left:584px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:307px;left:584px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:584px;"></div>
+M85 : 00'43.48&nbsp;.... ( 00'44.29 )..... -<br>
+  <div class="punto_bas" style="bottom:438px;left:627px;background-color:yellow;"></div>
+  <div class="punto_bas" style="bottom:426px;left:627px;"></div>
+  <div class="punto_mon" style="bottom:58px;left:627px;"></div>
+M90 : 00'52.67&nbsp;.... ( 00'53.92 )..... -<br> <br>Coeff. di degrado M90 / M25 : 2,15<br>
+  <div class=cat_lbl style="width:200px;left:10px;bottom:318px;">&nbsp;&nbsp;&nbsp;&nbsp;tempi base precedenti
+    <div class="punto_bas" style="bottom:10px;left:2px;background-color:yellow;"></div>
+  </div>
+  <div class=cat_lbl style="width:200px;left:10px;bottom:300px;">&nbsp;&nbsp;&nbsp;&nbsp;tempi base 2027
+    <div class="punto_bas" style="bottom:10px;left:2px;"></div>
+  </div>
+  <div class=cat_lbl style="width:200px;left:10px;bottom:282px;">&nbsp;&nbsp;&nbsp;&nbsp;record mondiali
+    <div class="punto_mon" style="bottom:10px;left:2px;"></div>
+  </div>
+</div>
+
+</div>
+</div>
+</div>
+
+<p> </p>
+
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { getRankings, getMeta, RANKING_TYPE_META } from '../../lib/data';
+
+const rankings = getRankings();
+const meta = getMeta();
+const types = ['supermaster', 'ironmaster', 'individuali', 'societa', 'acque-libere', 'extra'];
+---
+<BaseLayout
+  title="Classifiche — Hub Nuoto Master e Acque Libere"
+  description="Supermaster, Ironmaster, classifiche individuali per categoria, società, Acque Libere per settore ed Extra (Archivio 2023)."
+>
+  <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Classifiche</h1>
+  <p class="mt-2 text-muted dark:text-slate-400">
+    Un unico punto di accesso per tutte le classifiche di vasca e acque libere, spiegate in modo semplice.
+  </p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {types.map((t) => {
+      const info = RANKING_TYPE_META[t];
+      const list = rankings.filter((r) => r.type === t);
+      return (
+        <a
+          href={`/classifiche/${t}`}
+          class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 hover:border-pool dark:hover:border-sky-400 transition-colors flex flex-col justify-between gap-4"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 tabular-nums">
+                {list.length} classifiche
+              </span>
+              {t === 'extra' && (
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 dark:bg-amber-900/50 dark:text-amber-200">
+                  Archivio 2023
+                </span>
+              )}
+            </div>
+            <h2 class="font-display text-xl font-bold group-hover:text-pool dark:group-hover:text-sky-300">{info.label}</h2>
+            <p class="mt-1.5 text-sm text-muted dark:text-slate-400">{info.description}</p>
+          </div>
+          <span class="text-sm font-semibold text-pool dark:text-sky-300">Esplora →</span>
+        </a>
+      );
+    })}
+  </div>
+
+  <ProvenanceBadge source="data/rankings.json (NUOTO + FONDO + STORICO)" updatedAt={meta.snapshotDate} />
+</BaseLayout>

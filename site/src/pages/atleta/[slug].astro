@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../components/ProvenanceBadge.astro';
+import { getAthletes, getAthleteResults, formatCs, formatDateIt } from '../../lib/data';
+import type { Athlete } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getAthletes().map((athlete) => ({
+    params: { slug: athlete.id },
+    props: { athlete },
+  }));
+}
+
+interface Props {
+  athlete: Athlete;
+}
+
+const { athlete } = Astro.props;
+const results = getAthleteResults(athlete.id);
+const pbs = Object.values(athlete.personalBests).sort((a, b) => a.eventCode.localeCompare(b.eventCode));
+const seasons = Array.from(new Set(results.map((r) => r.season))).sort().reverse();
+const events = Array.from(new Set(results.map((r) => r.eventCode))).sort();
+
+// Prepare series data for progress chart (only events with >= 2 timed swims)
+const chartSeries: Record<string, { labels: string[]; valuesSec: number[]; raw: string[] }> = {};
+const byEvent = new Map<string, typeof results>();
+for (const r of results) {
+  if (r.timeCs == null || r.status !== 'OK') continue;
+  const list = byEvent.get(r.eventCode) || [];
+  list.push(r);
+  byEvent.set(r.eventCode, list);
+}
+for (const [ev, list] of byEvent.entries()) {
+  if (list.length < 2) continue;
+  const sorted = [...list].sort((a, b) => (a.date || a.season).localeCompare(b.date || b.season));
+  chartSeries[ev] = {
+    labels: sorted.map((r) => `${r.season}${r.city ? ` (${r.city.slice(0, 10)})` : ''}`),
+    valuesSec: sorted.map((r) => Number((r.timeCs! / 100).toFixed(2))),
+    raw: sorted.map((r) => formatCs(r.timeCs)),
+  };
+}
+const chartEvents = Object.keys(chartSeries);
+
+const desc = [
+  athlete.currentCategory ? `Categoria ${athlete.currentCategory}` : null,
+  athlete.clubName ? athlete.clubName : null,
+  pbs.length ? `${pbs.length} migliori tempi` : null,
+  results.length ? `${results.length} gare registrate` : null,
+]
+  .filter(Boolean)
+  .join(' · ');
+---
+<BaseLayout
+  title={`${athlete.name} — Scheda Atleta`}
+  description={`Tempi, progressi e classifiche di ${athlete.name}${desc ? ` (${desc})` : ''}.`}
+  canonicalPath={`/atleta/${athlete.id}`}
+>
+  <!-- HEADER -->
+  <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-xs">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 text-xs mb-2">
+          {athlete.ambiti.map((am) => (
+            <span class="px-2.5 py-0.5 rounded-full bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200 font-bold">
+              {am === 'vasca' ? 'Vasca' : 'Acque libere'}
+            </span>
+          ))}
+          {athlete.currentCategory && (
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-night dark:text-slate-200 font-bold" title="Categoria nella stagione più recente">
+              {athlete.currentCategory}
+            </span>
+          )}
+          {athlete.birthYear && (
+            <span class="text-muted dark:text-slate-400">Classe {athlete.birthYear}</span>
+          )}
+        </div>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-night dark:text-white">
+          {athlete.name}
+        </h1>
+        {athlete.clubId && athlete.clubName && (
+          <p class="mt-1.5 text-base">
+            Società:{' '}
+            <a href={`/societa/${athlete.clubId}`} class="font-semibold text-pool dark:text-sky-300 hover:underline">
+              {athlete.clubName}
+            </a>
+          </p>
+        )}
+        {Object.keys(athlete.categoriesBySeason).length > 1 && (
+          <div class="mt-3 flex flex-wrap gap-1.5 text-xs text-muted dark:text-slate-400">
+            <span class="py-0.5">Categorie per stagione:</span>
+            {Object.entries(athlete.categoriesBySeason)
+              .sort(([a], [b]) => b.localeCompare(a))
+              .map(([yr, cat]) => (
+                <span class="px-2 py-0.5 rounded bg-surface dark:bg-slate-800 font-semibold text-night dark:text-slate-200 tabular-nums">
+                  {yr}: {cat}
+                </span>
+              ))}
+          </div>
+        )}
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <a
+          href={`/confronta?a=${athlete.id}`}
+          class="min-h-[44px] px-5 inline-flex items-center justify-center rounded-xl bg-action hover:bg-orange-400 text-night font-display font-bold text-sm shadow-xs transition-colors"
+        >
+          Confronta con…
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL BESTS -->
+  <section class="mt-8">
+    <h2 class="font-display text-2xl font-bold mb-3">Migliori tempi</h2>
+    {pbs.length === 0 ? (
+      <p class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 text-sm text-muted dark:text-slate-400">
+        Nessun tempo cronometrato individuale disponibile per questo atleta nelle fonti attuali.
+      </p>
+    ) : (
+      <div class="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+        {pbs.map((pb) => (
+          <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="font-display font-bold text-pool dark:text-sky-300">{pb.eventCode}</span>
+              <span class="text-muted dark:text-slate-400">
+                {pb.poolLength ? `${pb.poolLength} m` : pb.ambito === 'acque-libere' ? 'Acque libere' : ''}
+              </span>
+            </div>
+            <div class="mt-2 font-display text-2xl sm:text-3xl font-extrabold tabular-nums text-night dark:text-white">
+              {formatCs(pb.timeCs)}
+            </div>
+            <div class="mt-2 flex items-center justify-between text-xs text-muted dark:text-slate-400 tabular-nums">
+              <span>{pb.points != null ? `${pb.points.toFixed(2)} pt` : pb.season}</span>
+              <span class="truncate max-w-[110px]">{pb.city || formatDateIt(pb.date)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <!-- PROGRESS CHART -->
+  {chartEvents.length > 0 && (
+    <section class="mt-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-xl font-bold">Andamento tempi</h2>
+          <p class="text-xs text-muted dark:text-slate-400">In basso = tempo più veloce (secondi).</p>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto chip-row pb-1" role="group" aria-label="Scegli gara per il grafico">
+          {chartEvents.map((ev, i) => (
+            <button
+              type="button"
+              data-chart-ev={ev}
+              class:list={[
+                'chart-ev-btn shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold border transition-colors',
+                i === 0
+                  ? 'bg-pool text-white border-pool'
+                  : 'bg-surface dark:bg-slate-800 text-night dark:text-slate-200 border-slate-300 dark:border-slate-700',
+              ]}
+            >
+              {ev}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="relative h-64 w-full">
+        <canvas id="progress-chart" aria-label="Grafico andamento tempi per stagione"></canvas>
+      </div>
+      <script id="chart-data" type="application/json" set:html={JSON.stringify(chartSeries)} />
+    </section>
+  )}
+
+  <!-- RANKING POSITIONS -->
+  {athlete.rankingPositions.length > 0 && (
+    <section class="mt-8">
+      <h2 class="font-display text-2xl font-bold mb-3">Posizioni in classifica</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {athlete.rankingPositions.map((rp) => {
+          const rtype = rp.rankingId.includes('supermaster')
+            ? 'supermaster'
+            : rp.rankingId.includes('ironmaster')
+            ? 'ironmaster'
+            : rp.rankingId.includes('acque-libere')
+            ? 'acque-libere'
+            : 'individuali';
+          return (
+            <a
+              href={`/classifiche/${rtype}/${rp.rankingId}`}
+              class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 hover:border-pool dark:hover:border-sky-400 flex items-center justify-between gap-3"
+            >
+              <div class="min-w-0">
+                <div class="font-semibold text-sm truncate">{rp.title}</div>
+                {rp.points != null && (
+                  <div class="text-xs text-muted dark:text-slate-400 tabular-nums">{rp.points.toFixed(2)} punti</div>
+                )}
+              </div>
+              <span class="shrink-0 font-display text-2xl font-extrabold text-pool dark:text-sky-300 tabular-nums">
+                #{rp.rank}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- ALL RACES TABLE -->
+  <section class="mt-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+      <h2 class="font-display text-2xl font-bold">Tutte le gare ({results.length})</h2>
+      {seasons.length > 1 && (
+        <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Filtra gare per stagione">
+          <button type="button" data-season-filter="all" class="season-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white">Tutte</button>
+          {seasons.map((s) => (
+            <button type="button" data-season-filter={s} class="season-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-night dark:text-slate-200">{s}</button>
+          ))}
+        </div>
+      )}
+    </div>
+
+    {results.length === 0 ? (
+      <p class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-sm text-muted dark:text-slate-400">
+        Nessuna gara dettagliata presente nello snapshot per questo atleta.
+      </p>
+    ) : (
+      <div class="overflow-x-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 dark:bg-slate-800/80 text-xs uppercase text-muted dark:text-slate-300">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Stagione</th>
+              <th class="px-4 py-3 font-semibold">Gara</th>
+              <th class="px-4 py-3 font-semibold">Cat.</th>
+              <th class="px-4 py-3 font-semibold text-right">Tempo</th>
+              <th class="px-4 py-3 font-semibold text-right">Punti</th>
+              <th class="px-4 py-3 font-semibold text-right">Pos.</th>
+              <th class="px-4 py-3 font-semibold">Manifestazione / Luogo</th>
+            </tr>
+          </thead>
+          <tbody id="athlete-races-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+            {results.map((r) => (
+              <tr data-season={r.season} class="hover:bg-surface/70 dark:hover:bg-slate-800/50">
+                <td class="px-4 py-3 tabular-nums font-medium">{r.season}</td>
+                <td class="px-4 py-3 font-display font-bold text-pool dark:text-sky-300">
+                  {r.eventCode}{r.poolLength ? <span class="ml-1 text-[11px] font-sans font-normal text-muted dark:text-slate-400">{r.poolLength}m</span> : ''}
+                </td>
+                <td class="px-4 py-3 text-xs font-semibold">{r.category || '—'}</td>
+                <td class="px-4 py-3 text-right font-display font-bold tabular-nums">
+                  {r.timeCs != null ? formatCs(r.timeCs) : r.timeRaw}
+                </td>
+                <td class="px-4 py-3 text-right tabular-nums text-muted dark:text-slate-300">
+                  {r.points != null ? r.points.toFixed(2) : '—'}
+                </td>
+                <td class="px-4 py-3 text-right tabular-nums font-semibold">
+                  {r.rank === 1 ? '🥇 1°' : r.rank === 2 ? '🥈 2°' : r.rank === 3 ? '🥉 3°' : r.rank ? `${r.rank}°` : r.status}
+                </td>
+                <td class="px-4 py-3">
+                  {r.meetId ? (
+                    <a href={`/gara/${r.meetId}`} class="text-pool dark:text-sky-300 hover:underline font-medium">{r.meetName}</a>
+                  ) : (
+                    <span>{r.city || r.meetName}</span>
+                  )}
+                  {r.date && <span class="block text-xs text-muted dark:text-slate-400 tabular-nums">{formatDateIt(r.date)}</span>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <ProvenanceBadge source={athlete.source} updatedAt={athlete.updatedAt} />
+
+  <script>
+    // Season filter chips
+    const chips = document.querySelectorAll('.season-chip');
+    const rows = document.querySelectorAll('#athlete-races-body tr');
+    chips.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const s = btn.getAttribute('data-season-filter');
+        chips.forEach((c) => {
+          const active = c.getAttribute('data-season-filter') === s;
+          c.className = active
+            ? 'season-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-pool text-white'
+            : 'season-chip shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-night dark:text-slate-200';
+        });
+        rows.forEach((tr) => {
+          const match = s === 'all' || tr.getAttribute('data-season') === s;
+          (tr as HTMLElement).style.display = match ? '' : 'none';
+        });
+      });
+    });
+
+    // Lazy Chart.js only when chart canvas exists
+    const dataEl = document.getElementById('chart-data');
+    const canvas = document.getElementById('progress-chart') as HTMLCanvasElement | null;
+    if (dataEl && canvas) {
+      const series = JSON.parse(dataEl.textContent || '{}');
+      const keys = Object.keys(series);
+      if (keys.length > 0) {
+        import('chart.js/auto').then(({ default: Chart }) => {
+          let chart: any = null;
+          function draw(ev: string) {
+            const s = series[ev];
+            if (!s) return;
+            if (chart) chart.destroy();
+            const isDark = document.documentElement.classList.contains('dark');
+            chart = new Chart(canvas!, {
+              type: 'line',
+              data: {
+                labels: s.labels,
+                datasets: [
+                  {
+                    label: `${ev} (secondi)`,
+                    data: s.valuesSec,
+                    borderColor: '#0B5FA5',
+                    backgroundColor: 'rgba(11,95,165,0.14)',
+                    pointBackgroundColor: '#FF8A3D',
+                    pointRadius: 5,
+                    tension: 0.25,
+                    fill: true,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: { display: false },
+                  tooltip: {
+                    callbacks: {
+                      label: (ctx: any) => `Tempo: ${s.raw[ctx.dataIndex]} (${ctx.parsed.y}s)`,
+                    },
+                  },
+                },
+                scales: {
+                  y: {
+                    ticks: { color: isDark ? '#cbd5e1' : '#4A6178' },
+                    grid: { color: isDark ? 'rgba(148,163,184,0.15)' : 'rgba(15,23,42,0.08)' },
+                  },
+                  x: {
+                    ticks: { color: isDark ? '#cbd5e1' : '#4A6178' },
+                    grid: { display: false },
+                  },
+                },
+              },
+            });
+          }
+          draw(keys[0]);
+          const btns = document.querySelectorAll('.chart-ev-btn');
+          btns.forEach((b) => {
+            b.addEventListener('click', () => {
+              const ev = b.getAttribute('data-chart-ev')!;
+              btns.forEach((x) => {
+                const act = x.getAttribute('data-chart-ev') === ev;
+                x.className = act
+                  ? 'chart-ev-btn shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold border bg-pool text-white border-pool'
+                  : 'chart-ev-btn shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-bold border bg-surface dark:bg-slate-800 text-night dark:text-slate-200 border-slate-300 dark:border-slate-700';
+              });
+              draw(ev);
+            });
+          });
+        });
+      }
+    }
+  </script>
+</BaseLayout>

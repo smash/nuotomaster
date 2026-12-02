@@ -1,0 +1,1259 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html>
+
+<head>
+ <title>FONDO</title>
+ <link rel="icon" href="../IMAGES/lg_ico_azz.gif" />
+ <script language="Javascript">
+  <!-- hide
+	var x,y,nw;
+
+//	x=800;
+//	y=screen.height-20;
+//	window.resizeTo(x,y);
+	
+	function fdr(){
+		var a,b;
+		a="width=800,height=680,scrollbars=yes,titlebar=no,menubar=yes,resizable=yes";
+		b="http://www.federnuoto.it/finlombardia/feder/fondo/menu.asp";
+		if ( nw ){ 
+			if(nw.closed){
+				nw=window.open(b,"media",a);
+			} else {nw.focus();}
+		} else { 
+				nw=window.open(b,"media",a);
+		}
+	}
+	
+	function media(pagi) {
+	  var y;
+	  y=screen.height-50;
+	  var w2=window.open(pagi,"due","width=900,height=650,scrollbars=yes,titlebar=no,screenX=0");
+	  w2.focus(); 
+	}
+
+	function d_mani(mani,sett){
+		var mani,sett;
+		document.f_01.p_mani.value = mani;
+		document.f_01.p_sett.value = sett;
+		document.f_01.submit();
+	}
+
+	function lnk_sfnd(elemento,colore){
+		elemento.style.backgroundColor = colore;
+	}
+	
+	function mostra(k){
+
+		var y;
+		if (k > '@'){
+			y = document.getElementById("mese_" + k ).style.display;
+		}else{
+			y="none";
+		}
+
+		if (document.getElementById("mese_A")){ document.getElementById("mese_A").style.display = "none"; }
+		if (document.getElementById("mese_B")){ document.getElementById("mese_B").style.display = "none"; }
+		if (document.getElementById("mese_C")){ document.getElementById("mese_C").style.display = "none"; }
+		if (document.getElementById("mese_D")){ document.getElementById("mese_D").style.display = "none"; }
+		if (document.getElementById("mese_E")){ document.getElementById("mese_E").style.display = "none"; }
+		if (document.getElementById("mese_F")){ document.getElementById("mese_F").style.display = "none"; }
+		if (document.getElementById("mese_G")){ document.getElementById("mese_G").style.display = "none"; }
+		if (document.getElementById("mese_H")){ document.getElementById("mese_H").style.display = "none"; }
+		if (document.getElementById("mese_I")){ document.getElementById("mese_I").style.display = "none"; }
+		if (document.getElementById("mese_J")){ document.getElementById("mese_J").style.display = "none"; }
+		if (document.getElementById("mese_K")){ document.getElementById("mese_K").style.display = "none"; }
+		if (document.getElementById("mese_L")){ document.getElementById("mese_L").style.display = "none"; }
+		if (document.getElementById("mese_M")){ document.getElementById("mese_M").style.display = "none"; }
+		if (document.getElementById("mese_N")){ document.getElementById("mese_N").style.display = "none"; }
+		
+//		if (y != "block"){
+//			if (document.getElementById("mese_" + k )) { document.getElementById("mese_" + k ).style.display = "block";}
+//		}
+
+
+		if (document.getElementById("mese_A_N")){ document.getElementById("mese_A_N").style.display = "none"; }
+		if (document.getElementById("mese_B_N")){ document.getElementById("mese_B_N").style.display = "none"; }
+		if (document.getElementById("mese_C_N")){ document.getElementById("mese_C_N").style.display = "none"; }
+		if (document.getElementById("mese_D_N")){ document.getElementById("mese_D_N").style.display = "none"; }
+		if (document.getElementById("mese_E_N")){ document.getElementById("mese_E_N").style.display = "none"; }
+		if (document.getElementById("mese_F_N")){ document.getElementById("mese_F_N").style.display = "none"; }
+		if (document.getElementById("mese_G_N")){ document.getElementById("mese_G_N").style.display = "none"; }
+		if (document.getElementById("mese_H_N")){ document.getElementById("mese_H_N").style.display = "none"; }
+		if (document.getElementById("mese_I_N")){ document.getElementById("mese_I_N").style.display = "none"; }
+		if (document.getElementById("mese_J_N")){ document.getElementById("mese_J_N").style.display = "none"; }
+		if (document.getElementById("mese_K_N")){ document.getElementById("mese_K_N").style.display = "none"; }
+		if (document.getElementById("mese_L_N")){ document.getElementById("mese_L_N").style.display = "none"; }
+		if (document.getElementById("mese_M_N")){ document.getElementById("mese_M_N").style.display = "none"; }
+		if (document.getElementById("mese_N_N")){ document.getElementById("mese_N_N").style.display = "none"; }
+		
+		if (y != "block"){
+			if (document.getElementById("mese_" + k )) { document.getElementById("mese_" + k ).style.display = "block";}
+		}
+
+	}
+	
+
+
+
+
+
+	function mostra_luk(k){
+
+		var y;
+		if (k > '@'){
+			y = document.getElementById("luk_" + k ).style.display;
+		}else{
+			y="none";
+		}
+
+		if (document.getElementById("luk_A")){ document.getElementById("luk_A").style.display = "none"; }
+		if (document.getElementById("luk_B")){ document.getElementById("luk_B").style.display = "none"; }
+		if (document.getElementById("luk_C")){ document.getElementById("luk_C").style.display = "none"; }
+		if (document.getElementById("luk_D")){ document.getElementById("luk_D").style.display = "none"; }
+		if (document.getElementById("luk_E")){ document.getElementById("luk_E").style.display = "none"; }
+		if (document.getElementById("luk_F")){ document.getElementById("luk_F").style.display = "none"; }
+		if (document.getElementById("luk_G")){ document.getElementById("luk_G").style.display = "none"; }
+		if (document.getElementById("luk_H")){ document.getElementById("luk_H").style.display = "none"; }
+		if (document.getElementById("luk_I")){ document.getElementById("luk_I").style.display = "none"; }
+		if (document.getElementById("luk_L")){ document.getElementById("luk_L").style.display = "none"; }
+		if (document.getElementById("luk_M")){ document.getElementById("luk_M").style.display = "none"; }
+		if (document.getElementById("luk_N")){ document.getElementById("luk_N").style.display = "none"; }
+		
+		if (y != "block"){
+			if (document.getElementById("luk_" + k )) { document.getElementById("luk_" + k ).style.display = "block";}
+		}
+	}
+	
+	function clas_sett(sx,se){
+		var sx, se;
+		document.f_02.p_sess.value = sx;
+		document.f_02.p_sett.value = se;
+		document.f_02.submit();
+	}
+	
+  //  end hide -->
+ </script>
+ <style type="text/css">
+  <!--
+	A:LINK    {text-decoration : none; Color : WHITE}
+	A:VISITED {text-decoration : none; Color : WHITE}
+	A:HOVER   {color : blue}    
+	a.fa:link     {text-decoration : none; Color : #E0E0E0}
+	a.fa:visited  {text-decoration : none; Color : #E0E0E0}
+	a.fa:hover    {text-decoration : none; Color : blue}
+
+	body{
+     background-color:#3769D0;
+     background-image:url("http://www.eltra.net/images/bg_23.jpg");
+     background-repeat:no-repeat;
+     background-attachment:fixed;
+	}
+	
+	#contenitore{
+		width:810px;
+		min-height:1000px;
+		padding:0px;
+		margin-left:auto;
+		margin-right:auto;
+		margin-top:30px;
+		margin-bottom:50px;
+	}
+
+	#logo1{
+		position:fixed;
+		left:-45px;
+		top:15px;
+		z-index:-1;
+	}
+    
+	#logo2{
+		position:fixed;
+		right:50px;
+		top:15px;
+		z-index:-1;
+	}
+    
+    ul{
+    	padding-left:30px;
+    	max-width:565px;
+//    	max-width:495px;
+    }
+
+    li{
+    	max-width:550px;
+//    	max-width:475px;
+    }
+
+	.cal_old{
+		background-color:#517CD7;
+	}
+	
+	.cal_old:hover{
+		background-color:DodgerBlue;
+	}
+	
+	.cal_new{
+	}
+	
+	.cal_new:hover{
+		background-color:DodgerBlue;
+	}
+
+	.r_ann{
+		color:white;
+		font-family:calibri;
+		font-size:32px;
+		font-weight:bold;
+		font-style:italic;
+		text-shadow:4px 4px #808080;
+	}
+
+	.r_ann_o{
+		color:white;
+		font-family:calibri;
+		font-size:32px;
+		font-weight:bold;
+		font-style:italic;
+		text-shadow:4px 4px #808080;
+		width:90px;
+		height:45px;
+		float:left;
+	}
+
+	.riq_lnk{
+		width:73px;
+		height:73px;
+		border: solid 1px lightgray;
+		margin-bottom:5px;
+//		padding:14px 0px 6px 0px;
+		padding:0px;
+		display:block;
+		text-align:center;
+	}
+
+	.riq_lnk_ori{
+		width:73px;
+		height:73px;
+		border: solid 1px lightgray;
+		margin-left:5px;
+		margin-bottom:5px;
+		background-color:#3769D0;
+//		padding:14px 0px 6px 0px;
+		padding:0px;
+		display:block;
+		text-align:center;
+		float:left;
+	}
+
+	.riq_lnk:hover {
+		bacground-color:#FFFFCC;
+	}
+	
+	.riq_parti{
+		width:650px;
+		min-height:100px;
+		margin:0px 0px 50px 7px;
+		border:1px solid #517CD7;
+		border-radius:10px;
+		padding:10px;
+		font-family:Verdana;
+		font-size:12px;
+	}
+	
+	h1{
+		margin:0px;
+		margin-right:10px;
+		font-family:verdana;
+		font-size:32px;
+		color:#3769D0;
+		font-weight:bold;
+		font-style:italic;
+	}
+    
+   	.nome_mese{
+		width:650px;
+		height:26px;
+		font-family:arial;
+		font-size:20px;
+		color:white;
+		font-weight:bold;
+		background-color:#517CD7;
+		color:#AAD2FF;
+		margin-bottom:2px;
+	}
+
+	.clicca{
+		float:right;
+		font-size:12px;
+		font-weight:normal;
+		margin-right:10px;
+		margin-top:6px;
+	}	
+
+  -->
+ </style>		
+</head>
+
+<body>
+
+
+<div id="contenitore">
+
+  <a href="http://www.eltra.net" target="_blank" style="height:40px;width:100px;">\<img border="0" src="../IMAGES/image3.gif" width="600" id="logo1"style="top:25px;position:fixed;z-index=-2;"></a>
+
+
+
+<table border="0" cellpadding="0" cellspacing="0" width="850">
+
+  <tr>
+    <td width="130" bgcolor="#3769D0" height="1"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="5" bgcolor="#85B1F5"></td>
+    <td width="457" bgcolor="#85B1F5"></td>
+    <td width="140" bgcolor="#85B1F5"></td>
+    <td width="10" bgcolor="#85B1F5"></td>
+    <td width="85" bgcolor="#85B1F5"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="15" bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" align="center" style="">
+      <img border="0" src="../IMAGES/logo05.gif" style="margin-top:5px;">
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" colspan="2" valign="top">
+      <img border="0" src="../IMAGES/50x5.gif"><br>
+      <b><font face="Verdana" size="7" color="#517CD7"><i>acque libere *</i></font></b><br>
+      <font color="#AAC8FF" face="Verdana" size="1">&nbsp;<br>
+      &nbsp;<a href="#Dati"> risultati&nbsp;&nbsp;&nbsp; classifiche</a>&nbsp;|&nbsp;<a href="#Dati">regolamenti</a>&nbsp;|&nbsp;<a href="#Ca12">circuiti fin</a>&nbsp;|&nbsp;<a href="#Fc">fuori circuito</a>&nbsp;</font>
+    </td>
+    <td bgcolor="#85B1F5" align="center" valign="bottom"></td>
+    <td bgcolor="#85B1F5" align="center" valign="middle">
+      <div id="skd_div" class="r_ann" style="width:75px;height:75px;padding:0px;border:1px solid lightgray;margin-bottom:20px;">
+        <a href="../SK/schedaf.asp__SF26_001.html" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="70" height="15" border="0">2026</a>
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="400" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      &nbsp;<br>
+      <a href="../index.html">home page</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+
+<!--
+      <a href="http://www.seimeishop.it" target="_blank"><img border="0" src="../images/seimei_a.gif" width="100" height="100"></a><br>
+-->
+
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <a href="../master.html">in vasca</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <font size="1">by<br>
+      Giovanni Bozzolo<br>
+      <a href="mailto:giovanni.bozzolo@eltra.net">e-mail</a><br></font>
+      &nbsp;<br>
+      <a href="report_anno.asp.html">&nbsp;</a><br>
+      &nbsp;<br>
+      <img border="0" src="../IMAGES/50x5.gif"><br>
+
+<!--
+      <a href="http://www.masternuoto.it" target="_blank"><img src="/images/LG_MNT.jpg"></a>
+-->
+
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" colspan="2" valign="top" style="font-family: Comic Sans MS; font-size: 10pt">
+      <ul>
+
+<li><font size=3>Classifiche : </font>(03/10) Aggiornate le classifiche individuali e di società. Polisportiva Amatori Prato si conferma al primo posto anche quest'anno </li><li><font size=3>Risultati : </font>(03/10) Ricuperato anche l'ultimo risultato mancante</li><li><font size=3>Correzione errori : </font>(22/09) Nella Maratona degli Etruschi mancavano le ultime 11 righe. Inserite e ricalcolati i punteggi individuali e di Società</li><li><font size=3>Risultati e Classifiche : </font>(22/09) Caricati tutti i dati disponibili ed elaborate tutte le classifiche</li><li><font size=3>Correzione errori : </font>(22/09) La gara di fondo di Milazzo non veniva conteggiata in classifica. Risolto.</li><li><font size=3>Commenti : </font>(26/08) Dopo molti anni Raffaele e' tornato a <a href="art.asp__26_A003.html"> Grosseto </a></li><li><font size=3>Risultati e classifiche : </font>(10/08) Caricati tutti i risultati pervenuti (mancano due gare) ed elaborate le classifiche, compresa quella di Societa'</li><li><font size=3>Punteggi in sospeso : </font>(10/08) Assegnati i punteggi in sospeso, entrambi ridotti. Vedi dettagli nella sezione Note</li><li><font size=3>Classifiche : </font>(03/08) Attenzione, la 3km di Castelabate va ricontrollata</li><li><font size=3>Risultati e classifiche : </font>(01/08) Caricato un gruppo di risultati e assegnati tutti i punteggi definiti. Aggiornate poi le classifiche individuali.</li>
+
+      </ul>
+    </td>
+    <td bgcolor="#85B1F5" align="center" valign="top">
+<!--    
+      <table bgcolor="#3769D0" border="0" cellpadding="0" cellspacing="0" width="1"><tr><td height="420"></td></tr></table>
+-->
+    </td>
+    <td bgcolor="#85B1F5" valign="bottom" align="center" style="font-family: Verdana; font-size: 8pt">
+
+
+<!--
+      <div class="riq_lnk" style="background-color:orange;margin:2px 0px;margin-bottom:70px;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'orange')">
+        <a href="SuperMas_01.asp" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>Superclass<br>Master</a>
+      </div>
+      <a href="/sk/schedafb.asp?SF16_003"><img border="0" src="IMAGES/lg_amp_4.jpg" width="75" height="75" style="margin:2px 0px;"></a><br>
+      <a href="/sk/schedaf.asp?SF15_004"><img border="0" src="IMAGES/lg_uissic.JPG" width="75" height="75" style="margin:2px 0px;"></a><br>
+      <a href=""><img border="0" src="IMAGES/lg_snalsea15.JPG" width="75" height="75" style="margin:2px 0px;"></a><br>
+      <a href="/sk/schedaf.asp?SF16_002"><img border="0" src="IMAGES/lg_altoad.jpg" width="75" height="75" style="margin:2px 0px;"></a><br>
+      <a href=""><img border="0" src="IMAGES/lg_toscana.JPG" width="75" height="75" style="margin:2px 0px;"></a><br>
+-->
+
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="../SK/scheda_circuito.asp__GP_AGO_26.html" style="display:block;height:73px;">
+          &nbsp;<br>&nbsp;<br>Gran Prix<br>agonisti
+        </a>
+      </div>
+
+<!--
+      <a href="/sk/scheda_circuito.asp?GP_SIC_25">
+        <img border="0" src="IMAGES/lg_gpsic2.jpg" width="75" height="75" style="margin:2px 0px;margin-bottom:5px;">
+      </a><br>
+-->
+      <a href=""><img border="0" src="IMAGES/lg_amp_4.jpg" width="75" height="75" style="margin:2px 0px;"></a><br>
+      &nbsp;<br>
+<!--
+      <div class="riq_lnk" style="background-color:#3769D0;margin:2px 0px;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="/sk/schedaf.asp?SF15_004" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="15" border="0">Circuito<br>Agostino<br>Catalano</a>
+      </div>
+      <div class="riq_lnk" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#85B1F5')">
+        <a href="" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="23" border="0"><br>WEB<br>
+        masters</a><br>
+      </div>
+      <div>
+        <img border="0" src="../images/logo_tyr_piccolo.GIF" width="75" height="75" style="margin-bottom:5px;margin-top:2px;"><br>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+-->
+      <div class="riq_lnk_ori" style="background-color:red;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'red')">
+        <a href="art.asp__26_A001.html" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>2026: note<br>classifiche</a>
+      </div>
+      <div style="clear:both;"></div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0" valign="top" align="center" style="font-family: Verdana; font-size: 8pt"></td>
+  </tr>
+  
+  <tr>
+    <td bgcolor="#3769D0" height="1" style="font-family: Verdana; font-size: 8pt" align="middle">
+      <div class="riq_lnk_ori" style="float:none;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="societa_ago.asp.html" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>cls societ <br>agonisti</a>
+      </div>
+      <div style="clear:both;"></div>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" colspan="2" style="font-family: Verdana; font-size: 8pt">
+      <div class="riq_lnk_ori" style="margin-left:0px;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="societab.asp.html" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>cls societ <br>master</a>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:clas_sett('F','FO')" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>FO<br>F</a>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:clas_sett('M','FO')" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>FO<br>M</a>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:clas_sett('F','MF')" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>MF<br>F</a>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:clas_sett('M','MF')" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>MF<br>M</a>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:clas_sett('F','MS')" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>MS<br>F</a>
+      </div>
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:clas_sett('M','MS')" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>MS<br>M</a>
+      </div>
+      <div style="clear:both;"></div>
+    </td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="bottom" align="center" style="font-family: Verdana; font-size: 8pt">
+      <div class="riq_lnk_ori" style="" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="fo_stat_01.asp" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="50" height="25" border="0"><br>2022<br>statistiche</a>
+      </div>
+      <div style="clear:both;"></div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="165" valign="bottom" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+        <a href="http://www.omegatiming.com" target="_blank"><img border="0" src="IMAGES/Omega.jpg"></a>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="bottom" style="font-family: Verdana; font-size: 10pt">
+      &nbsp;<i><b><a href="nw2.asp.html" target="_blank">....
+      news precedenti</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <a href="javascript:media('mani_com.html');">commenti</a>&nbsp;&nbsp;&nbsp;&nbsp;
+      <a href="javascript:media('articoli.asp');">articoli</a></b></i>&nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+<!--
+      <a href="http://yaltamasters2011.org/news" target="_blank"><img border="0" src="IMAGES/Yalta.JPG"></a><img border="0" src="../images/5x20.gif"><a href="/SK/schedaf.asp?SF11_001"><img border="0" src="IMAGES/2011.JPG"></a>
+-->
+      <a href="../SK/schedaf.asp__SF12_001.html"><img border="0" src="../IMAGES/2012.JPG"></a>
+      <a href="../SK/schedaf.asp__SF13_001.html"><img border="0" src="../IMAGES/2013.JPG" width="75" height="75"></a>
+      <a href="../SK/schedaf.asp__SF14_001.html"><img border="0" src="../IMAGES/2014.JPG" width="75" height="75"></a>
+      <div class="r_ann" style="float:right;width:75px;height:75px;padding:0px;border:1px solid lightgray;margin-bottom:20px;">
+        <a href="../SK/schedaf.asp__SF25_001.html" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="70" height="15" border="0">2025</a>
+      </div>
+      <div class="r_ann" style="float:right;width:75px;height:75px;padding:0px;border:1px solid lightgray;margin-bottom:20px;margin-right:5px;">
+        <a href="../SK/schedaf.asp__SF24_001.html" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="70" height="15" border="0">2024</a>
+      </div>
+<!--
+      <div class="r_ann" style="float:right;width:75px;height:75px;padding:0px;border:1px solid lightgray;margin-bottom:20px;margin-right:5px;">
+        <a href="/sk/schedaf.asp?SF21_001" style="display:block;height:73px;"><img src="../IMAGES/50x5.gif" width="70" height="15" border="0">2021</a>
+      </div>
+-->
+        </td>
+    <td bgcolor="#85B1F5" colspan="3" align="right">
+      <img border="0" src="IMAGES/FOF-08.jpg" style="margin-right:5px;margin-top:5px;">
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  
+  <tr>
+    <td bgcolor="#3769D0" height="30"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+</table>
+
+
+<table border="0" cellpadding="0" cellspacing="0" width="850">
+
+<!-- ------------------ Prossimi Eventi --------------------------------------------------------------- -->
+  <tr>
+    <td width="130" bgcolor="#3769D0" height="25" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      <a name="Ca"><img border="0" src="../IMAGES/50x5.gif"></a><br>
+      <p><font size="1"><a href="javascript:window.scrollTo(0,0);"> inizio pagina</a></font></p>
+    </td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="5" bgcolor="#85B1F5"></td>
+    <td width="692" bgcolor="#85B1F5" valign="baseline" style="font-family: Comic Sans MS; font-size: 10pt" align="right">
+      <b><i><font color="#AAC8FF">&nbsp;<a name="Ca00">&nbsp;</a>&nbsp;&nbsp;</a>
+      &nbsp;</font><font color="#3769D0" face="Verdana" size="6">prossimi eventi&nbsp;&nbsp;</font></i></b>
+    </td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="15" bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="50" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold; color:lightgray;">
+      <p><font size="1">
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      Scadenze FIN<br>
+      &nbsp;<br>
+	
+      </p>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Comic Sans MS; font-size: 10pt">
+
+      <div class="riq_parti" style="">
+
+      <div style="width:600px;min-height:20px;margin-top:10px;padding:5px;font-family:Verdana;font-size:10pt;">
+        Gare del weekend, FIN e fuori circuito / solo manifestazioni confermate<br>
+        
+      </div>
+
+	   <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size: 10pt; margin-top:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="10"></td>
+	       <td width="320"></td>
+	       <td width="150"></td>
+	       <td width="70"></td>
+	     </tr>
+		<tr><td colspan=7>-/-</td></tr>
+      </table>
+      
+<!-- -------------------- eventi seguenti ------------------------------------------------------------------- -->
+
+      
+      </div>
+
+
+<!-- -------------------- calendario nuovo ------------------------------------------------------------------ -->
+
+      <h1 style="float:right;padding-right:10px;"><a id="astat" name="cale">&nbsp;</a> circuiti FIN</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+
+      <div style="width:600px;min-height:20px;padding:5px;font-family:Verdana;font-size:10pt;">
+        Calendario FIN, locandine e risultati : visualizza con 'apri/chiudi'
+      </div>
+
+      
+      <a href="javascript:mostra('G_N');">								<!-- --------------- tasto mese --------------- -->
+      <div class="nome_mese" style="">
+        &nbsp;aprile
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>																										<!-- --------------- fine tasto ---------------- -->
+      <div id="mese_G_N" style="min-height:10px;">						<!-- ----------- contenitore eventi ------------ -->
+      
+      
+       <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size:10pt; margin-top:10px;margin-bottom:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="80"></td>
+	     </tr>
+<tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Camp. Fondo Indoor - 5 km juniores</td><td><font color=#AAD2FF>Riccione</td><td align=right><b>.&nbsp;</b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Camp. Fondo Indoor - 3 km ragazzi</td><td><font color=#AAD2FF>Riccione</td><td align=right><b>.&nbsp;</b></b></td></tr>
+       </table>
+      
+      </div>																														<!-- ----------- fine contenitore ------------ -->
+      
+      <a href="javascript:mostra('H_N');">								<!-- --------------- tasto mese --------------- -->
+      <div class="nome_mese" style="">
+        &nbsp;maggio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>																										<!-- --------------- fine tasto ---------------- -->
+      <div id="mese_H_N" style="min-height:10px;">						<!-- ----------- contenitore eventi ------------ -->
+      
+      
+       <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size:10pt; margin-top:10px;margin-bottom:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="80"></td>
+	     </tr>
+<tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;17</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026H17M.pdf">Aquarius Open Water - Sprint</a></td><td><font color=#AAD2FF>Bisceglie</td><td align=right><b><a href="javascript:d_mani('H17M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;24</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026H24M.pdf">Blu Swim Race</a></td><td><font color=#AAD2FF>Livorno</td><td align=right><b><a href="javascript:d_mani('H24M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;24</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>6.5</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026H24T.pdf">Palmaria Island</a></td><td><font color=#AAD2FF>Portovenere</td><td align=right><b><a href="javascript:d_mani('H24T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;31</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026H31N.pdf">Cavi - Sestri</a></td><td><font color=#AAD2FF>Sestri Levante</td><td align=right><b><a href="javascript:d_mani('H31N','MF');">apri&nbsp;</a></b></b></td></tr>
+       </table>
+      
+      </div>																														<!-- ----------- fine contenitore ------------ -->
+      
+      <a href="javascript:mostra('I_N');">								<!-- --------------- tasto mese --------------- -->
+      <div class="nome_mese" style="">
+        &nbsp;giugno
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>																										<!-- --------------- fine tasto ---------------- -->
+      <div id="mese_I_N" style="min-height:10px;">						<!-- ----------- contenitore eventi ------------ -->
+      
+      
+       <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size:10pt; margin-top:10px;margin-bottom:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="80"></td>
+	     </tr>
+<tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;01</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>10.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>CI Assoluti 10 km</td><td><font color=#AAD2FF>Piombino</td><td align=right><b>.&nbsp;</b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;03</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>CI Assoluti 5 km</td><td><font color=#AAD2FF>Piombino</td><td align=right><b>.&nbsp;</b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;04</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>-</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>CI Assoluti Knockout</td><td><font color=#AAD2FF>Piombino</td><td align=right><b>.&nbsp;</b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>2.5</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>CI Assoluti 2.5 km</td><td><font color=#AAD2FF>Piombino</td><td align=right><b>.&nbsp;</b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I06M.pdf">Triangolo del Poetto Sprint</a></td><td><font color=#AAD2FF>Cagliari</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;07</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I07N.pdf">Trofeo S. Elia 2026</a></td><td><font color=#AAD2FF>Cagliari</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I13L.pdf">9°  Trofeo Pegaso - C.Reg. Toscana</a></td><td><font color=#AAD2FF>Piombino</td><td align=right><b><a href="javascript:d_mani('I13L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I13M.pdf">Lo Sprint del Coltellazzo</a></td><td><font color=#AAD2FF>Nora</td><td align=right><b><a href="javascript:d_mani('I13M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>2.8</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I13N.pdf">25° Le prime perle della costiera</a></td><td><font color=#AAD2FF>Vietri</td><td align=right><b><a href="javascript:d_mani('I13N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>2.6</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I13O.pdf">9° Trofeo Pegaso - C.Reg. Toscana</a></td><td><font color=#AAD2FF>Piombino</td><td align=right><b><a href="javascript:d_mani('I13O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;14</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I14M.pdf">GP Sicilia - 3° Trofeo Sabir</a></td><td><font color=#AAD2FF>Donnalucata</td><td align=right><b><a href="javascript:d_mani('I14M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;14</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.8</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I14N.pdf">Coppa a stile libero 2026</a></td><td><font color=#AAD2FF>Pula</td><td align=right><b><a href="javascript:d_mani('I14N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;14</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>4.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I14O.pdf">GP Sicilia - 3° Trofeo Open Water Sun</a></td><td><font color=#AAD2FF>Donnalucata</td><td align=right><b><a href="javascript:d_mani('I14O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;14</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I14T.pdf">9° Trofeo di Cetara</a></td><td><font color=#AAD2FF>Cetara</td><td align=right><b><a href="javascript:d_mani('I14T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;14</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL\2026I14U.pdf">9° Trofeo Pegaso - C.Reg. Toscana</a></td><td><font color=#AAD2FF>Piombino</td><td align=right><b><a href="javascript:d_mani('I14U','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I19T.pdf">Campionato Regionale Lazio</a></td><td><font color=#AAD2FF>Anguillara S</td><td align=right><b><a href="javascript:d_mani('I19T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I20K.pdf">Campionato Regionale Lazio</a></td><td><font color=#AAD2FF>Anguillara S</td><td align=right><b><a href="javascript:d_mani('I20K','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I20L.pdf">4° Trofeo Dino`s Challenge</a></td><td><font color=#AAD2FF>Praia a Mare</td><td align=right><b><a href="javascript:d_mani('I20L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I20M.pdf">Aquarius Sprint Summer</a></td><td><font color=#AAD2FF>Margherita di Savoia</td><td align=right><b><a href="javascript:d_mani('I20M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>4.2</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I20N.pdf">1° Trofeo Città di Eleonora</a></td><td><font color=#AAD2FF>Torregrande</td><td align=right><b><a href="javascript:d_mani('I20N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I20T.pdf">Nuota tra le Cantine</a></td><td><font color=#AAD2FF>Colico</td><td align=right><b><a href="javascript:d_mani('I20T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I20V.pdf">4  Trofeo Dino`s Challenge</a></td><td><font color=#AAD2FF>Praia a Mare</td><td align=right><b><a href="javascript:d_mani('I20V','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;21</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I21L.pdf">GP SICILIA - 2° Miglio dei Lancia</a></td><td><font color=#AAD2FF>Brolo</td><td align=right><b><a href="javascript:d_mani('I21L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;21</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I21M.pdf">Termoli Open Cup</a></td><td><font color=#AAD2FF>Termoli</td><td align=right><b><a href="javascript:d_mani('I21M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;21</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I21N.pdf">Termoli Open Cup</a></td><td><font color=#AAD2FF>Termoli</td><td align=right><b><a href="javascript:d_mani('I21N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;21</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I21O.pdf">4° Trofeo Dino`s Challenge</a></td><td><font color=#AAD2FF>Praia a Mare</td><td align=right><b><a href="javascript:d_mani('I21O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;21</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I21P.pdf">Campionato Regionale Lazio</a></td><td><font color=#AAD2FF>Anguillara S</td><td align=right><b><a href="javascript:d_mani('I21P','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;21</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I21T.pdf">GP SICILIA - 3° Trofeo Saracena</a></td><td><font color=#AAD2FF>Brolo</td><td align=right><b><a href="javascript:d_mani('I21T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;27</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I27L.pdf">Campionato Regionale Lombardia</a></td><td><font color=#AAD2FF>Salo`</td><td align=right><b><a href="javascript:d_mani('I27L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;27</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I27M.pdf">7° Trofeo Isola di Cirella</a></td><td><font color=#AAD2FF>Cirella</td><td align=right><b><a href="javascript:d_mani('I27M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;28</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026I28N.pdf">7° Trofeo Isola di Cirella</a></td><td><font color=#AAD2FF>Cirella</td><td align=right><b><a href="javascript:d_mani('I28N','MF');">apri&nbsp;</a></b></b></td></tr>
+       </table>
+      
+      </div>																														<!-- ----------- fine contenitore ------------ -->
+      
+      <a href="javascript:mostra('J_N');">								<!-- --------------- tasto mese --------------- -->
+      <div class="nome_mese" style="">
+        &nbsp;luglio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>																										<!-- --------------- fine tasto ---------------- -->
+      <div id="mese_J_N" style="min-height:10px;">						<!-- ----------- contenitore eventi ------------ -->
+      
+      
+       <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size:10pt; margin-top:10px;margin-bottom:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="80"></td>
+	     </tr>
+<tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;04</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J04M.pdf">Sprint di Castellabate</a></td><td><font color=#AAD2FF>Castellabate</td><td align=right><b><a href="javascript:d_mani('J04M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;04</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J04N.pdf">Punta Tresino Nuota</a></td><td><font color=#AAD2FF>Castellabate</td><td align=right><b><a href="javascript:d_mani('J04N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J05L.pdf">FVG Open Water Challenge - MS</a></td><td><font color=#AAD2FF>Barcola</td><td align=right><b><a href="javascript:d_mani('J05L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J05N.pdf">FVG Open Water Challenge - MF</a></td><td><font color=#AAD2FF>Barcola</td><td align=right><b><a href="javascript:d_mani('J05N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J05T.pdf">Travers. Golfo Castellabate</a></td><td><font color=#AAD2FF>Castellabate</td><td align=right><b><a href="javascript:d_mani('J05T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11H.pdf">Il Piccolo Pegaso - C.Reg. Esord A</a></td><td><font color=#AAD2FF>Baratti</td><td align=right><b>.&nbsp;</b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11I.pdf">6°  Memorial Enrico Criscitiello</a></td><td><font color=#AAD2FF>Baratti</td><td align=right><b><a href="javascript:d_mani('J11I','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11J.pdf">Nuotiamo Insieme 2026 - MS</a></td><td><font color=#AAD2FF>Caorle</td><td align=right><b><a href="javascript:d_mani('J11J','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11K.pdf">Miglio del Passetto 2026 - 32° Edizione</a></td><td><font color=#AAD2FF>Ancona</td><td align=right><b><a href="javascript:d_mani('J11K','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Lorica Lake</td><td><font color=#AAD2FF>S. G. in fiore</td><td align=right><b><a href="javascript:d_mani('J11L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11M.pdf">37° Trofeo Gambi</a></td><td><font color=#AAD2FF>Marina di Ravenna</td><td align=right><b><a href="javascript:d_mani('J11M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11N.pdf">Nuotiamo Insieme 2026 - MF</a></td><td><font color=#AAD2FF>Caorle</td><td align=right><b><a href="javascript:d_mani('J11N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>2.6</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11O.pdf">9° Trofeo Avis Citta` di Piombino</a></td><td><font color=#AAD2FF>Baratti</td><td align=right><b><a href="javascript:d_mani('J11O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;11</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J11T.pdf">35° Trofeo Bisanzio Nuota</a></td><td><font color=#AAD2FF>Marina di Ravenna</td><td align=right><b><a href="javascript:d_mani('J11T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>4.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J12N.pdf">1° Campus Swim 2026</a></td><td><font color=#AAD2FF>Villasimius</td><td align=right><b><a href="javascript:d_mani('J12N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Lorica Lake</td><td><font color=#AAD2FF>S. G. in fiore</td><td align=right><b><a href="javascript:d_mani('J12O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>7.6</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J12T.pdf">33°  Maratona degli Etruschi</a></td><td><font color=#AAD2FF>Baratti</td><td align=right><b><a href="javascript:d_mani('J12T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J12U.pdf">Nuotiamo Insieme 2026 - FO</a></td><td><font color=#AAD2FF>Caorle</td><td align=right><b><a href="javascript:d_mani('J12U','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;18</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J18N.pdf">Trittico Santerenzino</a></td><td><font color=#AAD2FF>S. Terenzo</td><td align=right><b><a href="javascript:d_mani('J18N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J19M.pdf">4° Memorial Antonio Casolino</a></td><td><font color=#AAD2FF>Termoli</td><td align=right><b><a href="javascript:d_mani('J19M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J19N.pdf">4° Memorial Antonio Casolino</a></td><td><font color=#AAD2FF>Termoli</td><td align=right><b><a href="javascript:d_mani('J19N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;24</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Campionato IT Master - FO</td><td><font color=#AAD2FF>Piombino</td><td align=right><b><a href="javascript:d_mani('J24T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;25</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Campionato IT Master - MS</td><td><font color=#AAD2FF>Piombino</td><td align=right><b><a href="javascript:d_mani('J25M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J26L.pdf">2° Miglio di Cala Sapone</a></td><td><font color=#AAD2FF>Cala Sapone</td><td align=right><b><a href="javascript:d_mani('J26L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J26M.pdf">GP SICILIA - 9° Miglio delle Sirene</a></td><td><font color=#AAD2FF>Siracusa</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J26N.pdf">3° Trofeo Settimio Frangella</a></td><td><font color=#AAD2FF>Torremezzo di Falcon</td><td align=right><b><a href="javascript:d_mani('J26N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Campionato IT Master - MF</td><td><font color=#AAD2FF>Piombino</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026J26T.pdf">GP SICILIA - 9° Trofeo Plemmirion</a></td><td><font color=#AAD2FF>Siracusa</td><td align=right><b><a href="javascript:d_mani('J26T','FO');">apri&nbsp;</a></b></b></td></tr>
+       </table>
+      
+      </div>																														<!-- ----------- fine contenitore ------------ -->
+      
+      <a href="javascript:mostra('K_N');">								<!-- --------------- tasto mese --------------- -->
+      <div class="nome_mese" style="">
+        &nbsp;agosto
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>																										<!-- --------------- fine tasto ---------------- -->
+      <div id="mese_K_N" style="min-height:10px;">						<!-- ----------- contenitore eventi ------------ -->
+      
+      
+       <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size:10pt; margin-top:10px;margin-bottom:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="80"></td>
+	     </tr>
+<tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;01</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K01N.pdf">Trofeo Isola del Giglio</a></td><td><font color=#AAD2FF>Isola del Giglio</td><td align=right><b><a href="javascript:d_mani('K01N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;01</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K01O.pdf">1° Meeting Citta` di Melito Porto Salvo</a></td><td><font color=#AAD2FF>Melito di Porto Salvo</td><td align=right><b><a href="javascript:d_mani('K01O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;02</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K02M.pdf">53° Nutata longa / Sprint</a></td><td><font color=#AAD2FF>Fano</td><td align=right><b><a href="javascript:d_mani('K02M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;02</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>6.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K02T.pdf">62° Trav. Dello Stretto</a></td><td><font color=#AAD2FF>Villa S. Giovanni</td><td align=right><b><a href="javascript:d_mani('K02T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;02</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>6.5</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K02U.pdf">Trav. Carloforte-Portoscuso</a></td><td><font color=#AAD2FF>Carloforte</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;02</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K02V.pdf">53° Nutata longa / Fondo</a></td><td><font color=#AAD2FF>Fano</td><td align=right><b><a href="javascript:d_mani('K02V','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;09</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K09M.pdf">9° Trofeo Mauro Lombardi</a></td><td><font color=#AAD2FF>Follonica</td><td align=right><b><a href="javascript:d_mani('K09M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;09</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K09N.pdf">3° Trofeo Alex Ghelfi</a></td><td><font color=#AAD2FF>Siderno</td><td align=right><b><a href="javascript:d_mani('K09N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;09</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K09T.pdf">13°  Memorial Conte - Merlini</a></td><td><font color=#AAD2FF>Follonica</td><td align=right><b><a href="javascript:d_mani('K09T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;09</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>8.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K09U.pdf">43° Coppa Byron</a></td><td><font color=#AAD2FF>Lerici</td><td align=right><b><a href="javascript:d_mani('K09U','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;22</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K22N.pdf">4° Trofeo Miglio Blu</a></td><td><font color=#AAD2FF>Trebisacce</td><td align=right><b><a href="javascript:d_mani('K22N','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;22</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K22O.pdf">15°  Trofeo Granducato di Toscana</a></td><td><font color=#AAD2FF>Marina di Grosseto</td><td align=right><b><a href="javascript:d_mani('K22O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;23</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>2.5</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K23L.pdf">Aquarius Natalonga - Memorial Cignarelli</a></td><td><font color=#AAD2FF>Trani</td><td align=right><b><a href="javascript:d_mani('K23L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;23</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K23M.pdf">15°  Trofeo Granducato di Toscana</a></td><td><font color=#AAD2FF>Marina di Grosseto</td><td align=right><b><a href="javascript:d_mani('K23M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;23</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K23T.pdf">15°  Trofeo Granducato di Toscana</a></td><td><font color=#AAD2FF>Marina di Grosseto</td><td align=right><b><a href="javascript:d_mani('K23T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;30</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K30M.pdf">GP SICILIA - 5° Memorial Aurelio Visalli</a></td><td><font color=#AAD2FF>Milazzo</td><td align=right><b><a href="javascript:d_mani('K30M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;30</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K30N.pdf">7  Trofeo Sergio Mirante</a></td><td><font color=#AAD2FF>Sellia Marina</td><td align=right><b><a href="javascript:d_mani('K30N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;30</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>10.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026K30T.pdf">GP SICILIA - 10°  Periplo del Capo</a></td><td><font color=#AAD2FF>Milazzo</td><td align=right><b><a href="javascript:d_mani('K30T','FO');">apri&nbsp;</a></b></b></td></tr>
+       </table>
+      
+      </div>																														<!-- ----------- fine contenitore ------------ -->
+      
+      <a href="javascript:mostra('L_N');">								<!-- --------------- tasto mese --------------- -->
+      <div class="nome_mese" style="">
+        &nbsp;settembre
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>																										<!-- --------------- fine tasto ---------------- -->
+      <div id="mese_L_N" style="min-height:10px;">						<!-- ----------- contenitore eventi ------------ -->
+      
+      
+       <table border="0" cellspacing="0" width="650" style="font-family: Verdana; font-size:10pt; margin-top:10px;margin-bottom:10px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="80"></td>
+	     </tr>
+<tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Nuotare in Acque libere</td><td><font color=#AAD2FF>Maratea</td><td align=right><b><a href="javascript:d_mani('L05K','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L05L.pdf">7°  Romito Swim Race - MS</a></td><td><font color=#AAD2FF>Quercianella</td><td align=right><b><a href="javascript:d_mani('L05L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L05M.pdf">5°  Trofeo Angelo Fabiano</a></td><td><font color=#AAD2FF>Le Castella</td><td align=right><b><a href="javascript:d_mani('L05M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;05</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>7.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L05T.pdf">Cagliari Poetto Fondo</a></td><td><font color=#AAD2FF>Cagliari</td><td align=right><b><a href="javascript:d_mani('L05T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L06L.pdf">GP SICILIA - 6° Avola OpenWater Sprint</a></td><td><font color=#AAD2FF>Avola</td><td align=right><b><a href="javascript:d_mani('L06L','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L06N.pdf">1° Trofeo N. Perrone</a></td><td><font color=#AAD2FF>Crotone</td><td align=right><b><a href="javascript:d_mani('L06N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.5</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L06O.pdf">Cagliari Poetto Mezzofondo</a></td><td><font color=#AAD2FF>Cagliari</td><td align=right><b><a href="javascript:d_mani('L06O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Nuotare in Acque libere</td><td><font color=#AAD2FF>Maratea</td><td align=right><b><a href="javascript:d_mani('L06P','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L06T.pdf">GP SICILIA - 6  Sicilia Open Water Classic</a></td><td><font color=#AAD2FF>Avola</td><td align=right><b><a href="javascript:d_mani('L06T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;06</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L06U.pdf">7°  Romito Swim Race - FO</a></td><td><font color=#AAD2FF>Quercianella</td><td align=right><b><a href="javascript:d_mani('L06U','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L12L.pdf">8° Trofeo Nuota per Fede</a></td><td><font color=#AAD2FF>Isola delle Femmine</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L12M.pdf">Mediterraneo OW - Taranto</a></td><td><font color=#AAD2FF>Taranto</td><td align=right><b><a href="javascript:d_mani('L12M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L12N.pdf">7° Meeting Isola dell`Asinara</a></td><td><font color=#AAD2FF>Porto Torres</td><td align=right><b><a href="javascript:d_mani('L12N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;12</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L12T.pdf">8°  Trf. Open Water M. Ferrito</a></td><td><font color=#AAD2FF>Isola delle Femmine</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>82° Miglio Marino</td><td><font color=#AAD2FF>GE Sturla</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L13M.pdf">7° Meeting Isola dell`Asinara</a></td><td><font color=#AAD2FF>Porto Torres</td><td align=right><b><a href="javascript:d_mani('L13M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>2.6</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L13N.pdf">11  Trofeo Citta` di Salerno</a></td><td><font color=#AAD2FF>Salerno</td><td align=right><b><a href="javascript:d_mani('L13N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;13</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L13O.pdf">Mediterraneo OW - Taranto</a></td><td><font color=#AAD2FF>Taranto</td><td align=right><b><a href="javascript:d_mani('L13O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Marinagri Open Water</td><td><font color=#AAD2FF>Policoro</td><td align=right><b><a href="javascript:d_mani('L19J','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L19K.pdf">3° Meeting Mega Swim</a></td><td><font color=#AAD2FF>Latina</td><td align=right><b><a href="javascript:d_mani('L19K','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L19L.pdf">La Nuotata del Nocchiero</a></td><td><font color=#AAD2FF>Centola</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L19M.pdf">Dominate the Water</a></td><td><font color=#AAD2FF>Cattolica</td><td align=right><b><a href="javascript:d_mani('L19M','MS');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L19N.pdf">3° Meeting Mega Swim</a></td><td><font color=#AAD2FF>Latina</td><td align=right><b><a href="javascript:d_mani('L19N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;19</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>9.5</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L19T.pdf">Golfo dei poeti Cup</a></td><td><font color=#AAD2FF>San Terenzo di Lerici</td><td align=right><b><a href="javascript:d_mani('L19T','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L20L.pdf">4° Miglio Marino di Quinto al Mare</a></td><td><font color=#AAD2FF>GE Quinto</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L20N.pdf">Campionato IT Master - MF - Ricupero</a></td><td><font color=#AAD2FF>Cattolica</td><td align=right><b><a href="javascript:d_mani('L20N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;20</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>Marinagri Open Water</td><td><font color=#AAD2FF>Policoro</td><td align=right><b><a href="javascript:d_mani('L20O','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>MS</td><td><font color=#AAD2FF>1 m</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>3°  Trofeo Queen Race</td><td><font color=#AAD2FF>Guardia Piemontese</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>3°  Trofeo Queen Race</td><td><font color=#AAD2FF>Guardia Piemontese</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;26</td><td align=center><font color=#AAD2FF>FO</td><td><font color=#AAD2FF>5.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L26U.pdf">1° Coppa Masua-Porto Flavia</a></td><td><font color=#AAD2FF>Masua</td><td align=right><b><a href="javascript:d_mani('L26U','FO');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;27</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF><a href="CAL/2026L27N.pdf">GP Sicilia - 1° Trofeo A Nuoto nel barocco</a></td><td><font color=#AAD2FF>Marina di Ragusa</td><td align=right><b><a href="javascript:d_mani('L27N','MF');">apri&nbsp;</a></b></b></td></tr><tr height=18 class=cal_old><td><font color=#AAD2FF>&nbsp;27</td><td align=center><font color=#AAD2FF>MF</td><td><font color=#AAD2FF>3.0</td><td><font color=#AAD2FF></td><td><font color=#AAD2FF>3°  Trofeo Queen Race</td><td><font color=#AAD2FF>Guardia Piemontese</td><td align=right><font color=#FFFF00>annull&nbsp;</b></td></tr>
+       </table>
+      
+      </div>																														<!-- ----------- fine contenitore ------------ -->
+      
+      </div>
+
+      </div>
+
+
+
+
+<!-- -------------------- eventi passati ------------------------------------------------------------------- -->
+
+
+
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+<!--
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      &nbsp;
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Comic Sans MS; font-size: 10pt"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+-->
+
+<!--
+  <tr>
+    <td width="130" bgcolor="#3769D0" height="25" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold"><font size="4" color="#AAC8FF"><a name="Ca"><img border="0" src="../IMAGES/50x5.gif"></a><br>
+      calendari</font></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="5" bgcolor="#85B1F5"></td>
+    <td width="652" bgcolor="#85B1F5" valign="baseline" style="font-family: Comic Sans MS; font-size: 10pt" align="right">
+      <b><i><font color="#AAC8FF">&nbsp;<a name="Ca04">&nbsp;</a>&nbsp;<a name="Ca05">&nbsp;</a>
+      &nbsp;</font><font color="#3769D0" face="Verdana" size="6">circuiti FIN 2018&nbsp;&nbsp;</font></i></b>
+    </td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="15" bgcolor="#3769D0"></td>
+  </tr>
+  <tr>
+    <td bgcolor="#3769D0" height="50" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      <p><font size="1"><a href="javascript:window.scrollTo(0,0);"> inizio pagina</a></font>&nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <a href="#Fc">fuori circuito<br>
+      2018</a><br>
+      &nbsp;<br>
+      <br>
+      <br>
+      <br>
+      &nbsp;<br>
+      <br>
+      <br>
+      <br>
+      <br>
+      <a href="http://www.baiadigrotta.it" target="_blank"><img border="0" src="IMAGES/BaiadiG.JPG"></a><br>
+      <img border="0" src="../IMAGES/50x5.gif"><br>
+      <a href="http://www.traversatadellostretto.it" target="_blank"><img border="0" src="IMAGES/stretto.JPG"></a><br>
+      <img border="0" src="../IMAGES/50x5.gif"><br>
+      <a href="http://www.snalsea.com/index.html">
+      <img border="0" src="IMAGES/lg_snalsea.jpg"></a><br>
+      </p>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Comic Sans MS; font-size: 10pt">
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+-->
+
+<!--
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      &nbsp;
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Comic Sans MS; font-size: 10pt"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+-->
+  <tr>
+    <td bgcolor="#3769D0" height="25" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+    <font size="4" color="#AAC8FF"><a name="Fc"><img border="0" src="../IMAGES/50x5.gif"></a><br>
+      calendari</font>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Verdana; font-size: 10pt" align="right">
+      <b><i><font color="#3769D0" size="6">fuori circuito&nbsp;2026&nbsp;&nbsp;</font></i></b>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+<!--
+  <tr>
+    <td bgcolor="#3769D0" height="1"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#3769D0"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+-->  
+  <tr>
+    <td bgcolor="#3769D0" height="620" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      <font size="1"><a href="javascript:window.scrollTo(0,0);"> inizio pagina</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <br>
+      &nbsp;<br>
+      &nbsp;<br>
+      </font>
+       <a href="CAL/SAR_13.pdf" target="_blank"><img border="0" src="IMAGES/SAR_11.gif" width="110"></a><br>
+       &nbsp;<br>
+       <a href="http://www.5terreswimming.it/" target="_blank"><img border="0" src="IMAGES/5terre.gif" width="110"></a><br>
+       &nbsp;<br>
+       <a href="http://www.circuitogranfondoitalia.it/gfi/wp-content/uploads/2018/02/GRAN-FONDO-ITALIA-2018-REGOLAMENTO-CIRCUITO.pdf" target="_blank"><img border="0" src="IMAGES/gfi.jpg" width="110"></a><br>
+       &nbsp;<br>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Verdana; font-size: 10pt">
+
+<!--
+      <h1 style="float:right;padding-right:10px;">prossimi eventi</h1>
+      <div style="clear:both"></div>
+-->
+      <div class="riq_parti" style="">
+
+	   <table border="0" cellspacing="0" width="650" style="font-family:Verdana;font-size: 12px;" cellpadding="0">
+	     <tr>
+	       <td width="35"></td>
+	       <td width="35"></td>
+	       <td width="30"></td>
+	       <td width="15"></td>
+	       <td width="295"></td>
+	       <td width="160"></td>
+	       <td width="25"></td>
+	       <td width="55"></td>
+	     </tr>
+		<tr><td width=605 height=40 colspan=8 bgcolor=#517CD7><font size=4><b><a name="Fc05">maggio</a></b></font></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>30</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>FO</td><td bgcolor=#517CD7><font color=#AAD2FF>20.0</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026H301.pdf">Egadi Ultra Swim - 1  Gran Fondo</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Levanzo, Egadi</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>30</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>FO</td><td bgcolor=#517CD7><font color=#AAD2FF>12.0</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026H300.pdf">Egadi Ultra Swim - 2  Giro dell`Isola</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Levanzo, Egadi</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>31</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MF</td><td bgcolor=#517CD7><font color=#AAD2FF>3.0</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026H310.pdf">Cavi - Sestri Open Mezzofondo</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Sestri Levante</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b><a href="RISFC/2026H310.pdf" target="_blank">... pdf&nbsp;</a></b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>31</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>1.5</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026H311.pdf">Cavi - Sestri Open Sprint</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Sestri Levante</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b><a href="RISFC/2026H311.pdf" target="_blank">... pdf&nbsp;</a></b></td></tr><tr><td width=605 height=40 colspan=8 bgcolor=#517CD7><font size=4><b><a name="Fc06">giugno</a></b></font></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>13</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MF</td><td bgcolor=#517CD7><font color=#AAD2FF>3.0</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026I13P.pdf">Camp. Regionale Emilia</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Riccione</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>13</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>1 m</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026I13K.pdf">Camp. Regionale Emilia</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Riccione</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>20</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>1.25</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF>Nuota tra le Cantine</td><td bgcolor=#517CD7><font color=#AAD2FF>Colico</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>20</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MF</td><td bgcolor=#517CD7><font color=#AAD2FF>2.5</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF>Nuota tra le Cantine</td><td bgcolor=#517CD7><font color=#AAD2FF>Colico</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr><td width=605 height=40 colspan=8 bgcolor=#517CD7><font size=4><b><a name="Fc07">luglio</a></b></font></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>05</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MF</td><td bgcolor=#517CD7><font color=#AAD2FF>2.6</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026J051.pdf">16° Trofeo Romagna Acque Libere - 1° tappa</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Cesenatico</td><td bgcolor=#517CD7><font color=#AAD2FF>Uisp</td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>05</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>-</td><td bgcolor=#517CD7><font color=#AAD2FF>-</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026J050.pdf">22° Traversata del lago d`Orta</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Orta S.Giulio</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>12</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>-</td><td bgcolor=#517CD7><font color=#AAD2FF>1.25</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026J120.pdf">Nuotiamo Insieme 2026 - staffette</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Caorle</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>24</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>-</td><td bgcolor=#517CD7><font color=#AAD2FF>1.25</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF>Campionato IT Master - staffette</td><td bgcolor=#517CD7><font color=#AAD2FF>Piombino</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b><font color=#FFFF00>annull&nbsp;</b></td></tr><tr><td width=605 height=40 colspan=8 bgcolor=#517CD7><font size=4><b><a name="Fc09">settembre</a></b></font></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>05</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>1m</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L051.pdf">7° Romito Swim Race - MS</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Quercianella</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>06</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>-</td><td bgcolor=#517CD7><font color=#AAD2FF>0.8</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L061.pdf">7° Romito Swim Race</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Quercianella</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>06</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MF</td><td bgcolor=#517CD7><font color=#AAD2FF>2.6</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L060.pdf">16° Trofeo Romagna Acque Libere - 2° tappa</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Cesenatico</td><td bgcolor=#517CD7><font color=#AAD2FF>Uisp</td><td bgcolor=#517CD7 align=right><b><font color=#FFFF00>annull&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>12</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>1 m</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2025L120.pdf">6° Un miglio con Fede</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Ardea</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>19</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>-</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L190.pdf">3° Meeting Mega Swim Open</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Latina</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b><a href="RISFC/2026L190.pdf" target="_blank">... pdf&nbsp;</a></b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>26</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MS</td><td bgcolor=#517CD7><font color=#AAD2FF>1 m</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L260.pdf">Open Water Race</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Isola d`Elba</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>26</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>MF</td><td bgcolor=#517CD7><font color=#AAD2FF>3.0</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L261.pdf">Campionato Regionale Liguria</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Sestri Levante</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr><tr height=18><td bgcolor=#517CD7><font color=#AAD2FF>27</td><td bgcolor=#517CD7 align=center><font color=#AAD2FF>FO</td><td bgcolor=#517CD7><font color=#AAD2FF>5.0</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL/2026L270.pdf">Open Water Race</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Isola d`Elba</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7 align=right><b>.&nbsp;</b></td></tr>
+      </table>
+      </div>
+      
+      <h1 style="float:right;padding-right:10px;"><a id="astat" name="stat">&nbsp;</a> archivio</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+        <p>Circuiti interregionali</p>
+        <ul>
+          <li>
+            <p><a href="CAL/GFIT_16.pdf" target="_blank">Gran Fondo Italia 2016&nbsp;</a></p>
+          </li>
+        </ul>
+            <p>Sardegna</p>
+        <ul>
+         <li><font face="Verdana" color="#2651A8"><b>Circuito regionale :&nbsp;&nbsp;
+          <a href="RISFC/Sar15_clas.PDF">2015</a>&nbsp; - <a href="RISFC/Sar14_clas.zip">2014</a>&nbsp; - <a href="RISFC/Sar13_clas.PDF">2013</a>&nbsp; -&nbsp; <a href="RISFC/Sar12_clas.PDF">2012&nbsp;</a>
+          -&nbsp; <a href="RISFC/sar11_clas.pdf">2011 </a>&nbsp;</b></font></li>
+        </ul>
+       <b>
+       <p><font face="Verdana" color="#2651A8">Emilia e Romagna</font>
+       <ul>
+        <li><font face="Verdana" color="#2651A8"><a href="CAL/2013_Uis_EMI.PDF" target="_blank">Campionato
+          regionale UISP</a></font></li>
+       </ul>
+       <p><font face="Verdana" color="#2651A8">Toscana</font>
+       <ul>
+        <li><font face="Verdana" color="#2651A8"><a href="RISFC/2012%20Etruschi.PDF">Coppa degli Etruschi</a></font></li>
+       </ul>
+       </b>
+       <p><font face="Verdana" color="#2651A8"><b>Lazio</b></font></p>
+       <ul>
+        <li><font face="Verdana" color="#2651A8"><b>Criterium Mario Perfetto&nbsp;<br>
+          2017<a href="art.asp?17_A012">regolamento</a>&nbsp;&nbsp;&nbsp;<a href="RISFC/2017 Crit_Class.zip">classifiche</a><br>
+          classifiche :  <a href="CLASSIFICHE/2015_Criterium_Class.pdf">2015</a> -&nbsp; <a href="CLASSIFICHE/Crit-14.html">2014</a> -&nbsp; <a href="CLASSIFICHE/Crit-13.html">2013</a> -&nbsp; <a href="CLASSIFICHE/Crit-12.html">2012</a> - <a href="CLASSIFICHE/Crit-11.html">2011</a> - <a href="CLASSIFICHE/Crit-10.html">2010</a> - <a href="CLASSIFICHE/Crit-09.html">2009</a> -&nbsp;<a href="CLASSIFICHE/Crit-08.html">2008</a><b> -&nbsp;<a href="CLASSIFICHE/Crit-07.html">2007</a>&nbsp;-&nbsp;<a href="art.asp?6_029">2006</a>&nbsp;</b></font></li>
+       </ul>
+       <p><font face="Verdana" color="#2651A8"><b>Liguria</b></font></p>
+       <ul>
+        <li><font face="Verdana" color="#2651A8"><b> <a href="CAL/2006-Acquefredde.html">campionato in Acque
+          Fredde 2006</a>&nbsp;
+          -&nbsp;<a href="CAL/2007-LIG-Amateur.html">Mare Ligure 2007</a><a href="CAL/2007-LIG-Amateur.html">&nbsp;</a>
+       </b></font></li>
+       </ul>
+       <p><font face="Verdana" color="#2651A8"><b>Basilicata</b></font>
+       <ul>
+        <li><font face="Verdana" color="#2651A8"><b>Policoro Trofeo
+          della Magna Grecia</b></font></li>
+       </ul>
+       </b>
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  <tr>
+    <td bgcolor="#3769D0" height="100" valign="top" align="center">&nbsp;</td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  <!-- ----------------------------------------------------- Ricerca risultati --------------------------------------- -->
+  <tr>
+    <td bgcolor="#3769D0" height="25" valign="middle" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold"><font size="4" color="#AAC8FF"><a name="Dati"><img border="0" src="../IMAGES/50x5.gif"><br>
+      </a>archivio</font></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="baseline" style="font-family: Comic Sans MS; font-size: 10pt" align="right"><b><i><font color="#3769D0" face="Verdana" size="6">risultati
+      circuiti FIN 2026&nbsp;&nbsp;</font></i></b>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  <tr>
+    <td bgcolor="#3769D0" height="500" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      <font size="1"><a href="javascript:window.scrollTo(0,0);"> inizio pagina</a></font><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <a href="http://www.nuoto.info/fondo/default.asp?1">
+      anni<br>
+      precedenti</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <font color="#AAC8FF" size="3" face="Arial">regolamenti<br>
+      </font><br>
+      &nbsp;<font size="1">FIN generale<br>
+      <a target="_blank" href="http://www.federnuoto.it/images/pdf/fondo/2015-2016/fnd_reg_2015-2016.pdf">ediz.
+      2016</a>&nbsp;<br>
+      <a href="http://www.federnuoto.it/images/pdf/masters/2014-2015/mst_reg_f_2014-2015.pdf" target="_blank"></a>
+      &nbsp;<br>
+      <font color="#AAC8FF">FIN agonisti</font><br>
+      GF&nbsp; FO&nbsp; MF<br>
+      &nbsp;<br>
+      <font color="#AAC8FF">FIN master</font><br>
+      <a target="_blank" href="http://www.federnuoto.it/images/pdf/masters/2015-2016/mst_reg_fnd_2015-2016.pdf">ediz.
+      2016</a>&nbsp;<br>
+      <a href="http://www.federnuoto.it/images/pdf/masters/2014-2015/mst_reg_f_2014-2015.pdf" target="_blank">ediz.
+      2015</a>&nbsp;<br>
+      <br>
+      &nbsp;</font><br>
+      UISP&nbsp;<br>
+      &nbsp;<br>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" style="font-family: Comic Sans MS; font-size: 10pt" valign="top">
+
+      <div class="riq_parti" style="height:350px;">
+        <table border="0" cellpadding="0" cellspacing="0" width="595" style="font-family: Comic Sans MS; font-size: 10pt; color:#3769D0;">
+
+<!-- ------------------------------- cerca manifestazione ------------------------------ -->
+          <tr>
+            <td width="150"><font color="#3769D0" face="Comic Sans MS" size="4">Manifestazioni</font></td>
+            <td width="445">
+              <form method="POST" action="chiede2.asp">
+				<select size="1" name="p_sett">
+                <option value="FO">Fondo</option>
+                <option value="MF">Mezzo F</option>
+                <option value="MS">Sprint</option>
+                <option value="GF">Gran F</option>
+				</select>&nbsp;
+              <input type="hidden" value="2026" name="p_anno">
+				<input type="submit" value="Invia" name="B1">
+				</form>
+		     </td>
+          </tr>
+          <tr height="30"><td colspan="2"></td></tr>
+
+<!-- ------------------------------- cerca atleta ------------------------------ -->
+          <tr>
+            <td valign="top"><font color="#3769D0" face="Comic Sans MS" size="4">Risultati Indiv.</font></td>
+            <td>
+              <form method="POST" action="RisInd3.asp">
+              <input type="text" name="p_nome" size="30" value="Cognome">
+              <input type="hidden" value="2026" name="p_anno"> <input type="submit" value=" >> " name="B1">&nbsp;<br>
+              <font face="Verdana" size="2" color="#5983D9">( inserire solo il cognome )</font>
+              </form>
+            </td>
+          </tr>
+          <tr height="5"><td colspan="2"></td></tr>
+
+<!-- ------------------------------- settore ordine alfabetico ------------------------------ -->
+          <tr>
+            <td height="10"><font color="#3769D0" face="Comic Sans MS" size="4">Ord. alfabetico</font></td>
+            <td height="10">
+              <form method="POST" action="RisTot2.asp">
+              <select size="1" name="p_sett">
+                <option value="FO">Fondo</option>
+                <option value="MF">Mezzo F</option>
+                <option value="MS">Sprint</option>
+                <option value="GF">Gran F</option>
+              </select>&nbsp; <font face="Arial"><select size="1" name="p_sess">
+    			  <option value="F">Fem</option>
+    			  <option value="M">Mas</option>
+              </select></font>&nbsp; <input type="submit" value="Vai" name="B1">
+              <input type="hidden" value="2026" name="p_anno">
+              </form>
+            </td>
+          </tr>
+          <tr height="10"><td colspan="2"></td></tr>
+
+<!-- ------------------------------- settore ordine punteggio ------------------------------ -->
+          <tr>
+            <td><font color="#3769D0" face="Comic Sans MS" size="4">Classifiche Ind</font></td>
+            <td>
+              <form method="POST" action="smista.asp">
+              <select size="1" name="p_sett">
+                <option value="FO">Fondo</option>
+                <option value="MF">Mezzo F</option>
+                <option value="MS">Sprint</option>
+                <option value="GF">Gran F</option>
+              </select>&nbsp; <font face="Arial"><select size="1" name="p_sess">
+    			  <option value="F">Fem</option>
+    			  <option value="M">Mas</option>
+              </select></font>
+<!--
+              </font>&nbsp; <select size="1" name="p_qual">
+                 <option value="T">Tutti</option>
+              </select> <select size="1" name="p_tipo">
+                  <option value="G">Generale</option>
+                  <option value="C">Categ</option>
+              </select>&nbsp;
+-->
+              <input type="submit" value="Vai" name="B1">
+              <input type="hidden" value="2016" name="p_anno">
+              <input type="hidden" value="G" name="p_tipo">
+              <input type="hidden" value="T" name="p_qual">
+              </form>
+            </td>
+          </tr>
+          <tr height="10"><td colspan="2"></td></tr>
+
+<!-- ------------------------------- societÃ   ------------------------------ -->
+          <tr>
+            <td><font color="#3769D0" face="Comic Sans MS" size="4">Classifica Soc</font></td>
+            <td><font face="Arial" size="3"><a href="societab.asp.html">master</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;agonisti</font></td>
+          </tr>
+          <tr>
+            <td height="30"></td>
+            <td height="30"></td>
+          </tr>
+        </table>
+      </div>
+
+      <p>&nbsp;</p>
+      <p>&nbsp;</p>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" align="center">
+      <a href="2023 Classifica di Societ .html">2023 Class Soc</a><br>
+      <a href="2024 Classifica di Societ .html">2024 Class Soc</a><br>
+      <a href="https://www.instagram.com/reel/C9l-w8hMHlZ/?igsh=MTV4aHA3bWw5anpiZA==">prova</a><br>
+      <a href="https://www.instagram.com/reel/C-U-PAmMs3m/?igsh=dDk1cHhjdmppaXFn">prova</a><br>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+</table>
+
+</div>
+
+<form name="f_01" method="POST" action="RisMani.asp">
+  <input type="hidden" name="p_anno" value="2026">
+  <input type="hidden" name="p_sett" value="">
+  <input type="hidden" name="p_mani" value="">
+</form>
+
+<form name="f_02" method="POST" action="smista.asp">
+  <input type="hidden" name="p_sett" value="">
+  <input type="hidden" name="p_sess" value="">
+  <input type="hidden" name="p_anno" value="2016">
+  <input type="hidden" name="p_tipo" value="G">
+  <input type="hidden" name="p_qual" value="T">
+</form>
+              
+<script>
+//	javascript:altezze();
+	mostra('@');
+//	mostra_luk('@');
+//   mostra_luk('C');
+</script>
+
+
+<script type="text/javascript">
+/* SWIM_MASTER_OFFLINE_PATCH */
+(function(){
+  function safeName(s){ return String(s).trim().replace(/[^A-Za-z0-9_.-]+/g, "_"); }
+  window.d_mani = function(mani, sett){
+    window.location.href = "dynamic/RisMani__2026_" + safeName(sett) + "_" + safeName(mani) + ".html";
+  };
+  window.clas_sett = function(sx, se){
+    window.location.href = "dynamic/smista__2016_" + safeName(se) + "_" + safeName(sx) + "_G_T.html";
+  };
+  document.addEventListener("submit", function(ev){
+    var f = ev.target;
+    if(!f || !f.action) return;
+    var act = f.getAttribute("action") || "";
+    var val = function(n){ var el = f.elements[n]; return el ? el.value : ""; };
+    if(/chiede2\.asp/i.test(act)){
+      ev.preventDefault();
+      window.location.href = "dynamic/chiede2__2026_" + safeName(val("p_sett")) + ".html";
+    } else if(/RisTot2\.asp/i.test(act)){
+      ev.preventDefault();
+      window.location.href = "dynamic/RisTot2__2026_" + safeName(val("p_sett")) + "_" + safeName(val("p_sess")) + ".html";
+    } else if(/smista\.asp/i.test(act)){
+      ev.preventDefault();
+      var tipo = val("p_tipo") || "G";
+      window.location.href = "dynamic/smista__2016_" + safeName(val("p_sett")) + "_" + safeName(val("p_sess")) + "_" + safeName(tipo) + "_T.html";
+    }
+  }, true);
+})();
+</script>
+</body>
+B30 - C07 - 30/11/2026 - 07/12/2026 - 20261215
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

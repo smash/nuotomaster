@@ -1,0 +1,409 @@
+
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <title>Manifestazioni master 2016-2017</title>
+  <link rel="icon" href="../../l.gif" />
+  <style type="text/css">
+  <!--
+
+	body{
+//		background-color:lightblue;
+//		background-color:#3399FF;
+		background-color:#3769D0;
+	}
+		
+	h1{
+		font-family:Arial;
+		font-size:36px;
+		font-weight:bold;
+//		color:#A80000;
+		color:white;
+		margin:0px;
+	}
+	
+	h2{
+		font-family:Arial;
+		font-size:16px;
+		font-weight:bold;
+		margin-bottom:0px;
+	}
+	
+	#container{
+		width:860px;
+		margin-left:auto;
+		margin-right:auto;
+		position:relative;
+	}
+	
+	#fr_loca{
+		width:990px;
+		height:4000px;
+		float:right;
+	}
+
+	#per_info{
+		border-style:solid;
+		border-width:1px;
+		width:860px;
+		overflow:hidden;
+		margin-left:auto;
+		margin-right:auto;
+		background-color:white;
+	}
+
+	#per_loca{
+		border-style:solid;
+		border-width:1px;
+		width:740px;
+		overflow:hidden;
+		background-color:white;
+		position:absolute;
+		top:170px;
+//		left:150px;
+		z-index:-2;
+	}
+
+	#per_news{
+		border-style:solid;
+		border-width:1px;
+		padding:10px;
+		width:590px;
+		height:390px;
+		overflow:hidden;
+		background-color:gray;
+		position:absolute;
+		top:120px;
+		left:251px;
+		z-index:-1;
+	}
+
+	#per_orga{
+		border-style:solid;
+		border-width:1px;
+		padding:10px;
+		width:100px;
+		min-height:640px;
+		overflow:hidden;
+//		background-color:#33CCFF;
+		background-color:#85B1F5;
+		position:absolute;
+		top:531px;
+		left:741px;
+//		z-index:-1;
+	}
+
+	#per_mete{
+		border-style:solid;
+		border-width:1px;
+		width:190px;
+		height:400px;
+		float:left;
+	}
+
+	#per_orig{
+		padding:5px;
+		border-style:solid;
+		border-color:gray;
+		border-width:0px;
+		width:340px;
+		height:85px;
+		position:absolute;
+		top:370px;
+		left:505px;
+		font-family:Arial;
+		font-size:12px;
+		color:gray;
+	}
+
+	#per_luna{
+		padding:5px;
+		border-style:solid;
+		border-color:gray;
+		border-width:0px;
+		width:75px;
+		height:420px;
+		position:relative;
+		top:30px;
+		left:-100px;
+		font-family:Arial;
+		font-size:12px;
+		color:#85B1F5;
+		text-align:center;
+		z-index:-2;
+	}
+
+	.miniatura{
+		margin-bottom:0px;
+		margin-left:2px;
+	}
+
+	table.foto {
+		font-size:75%;
+		position:fixed;
+		visibility:hidden;
+		top:69px;
+		left:12px;
+		z-index:1;
+	}
+
+	td.foto {
+		font-family:Calibri;
+		background:blue;
+		font-size:100%;
+		color:black;
+	}
+	
+  -->
+  </style>	
+  <script language="Javascript">
+  <!-- hide
+
+	var x,y,nw;
+ 	var nf=0, fmax=0;
+
+	function avanti() {
+		document.getElementById("per_news").style.backgroundColor = "#D0D0D0";
+		document.getElementById("per_news").style.zIndex = "2";
+	}
+
+	function dietro() {
+		document.getElementById("per_news").style.backgroundColor = "#808080";
+		document.getElementById("per_news").style.zIndex = "-1";
+	}
+
+	function margine(){
+		document.getElementById("tab_news").style.marginTop = (390 - document.getElementById("tab_news").scrollHeight) + "px";
+	}
+
+	function fa_foto_riq(f,n){
+		
+		y = window.pageYOffset;
+
+		document.getElementById("foto_riq").src = "http://www.eltra.net/SPORT/NUOTO/IMPI/" + f + ".jpg";
+
+		larg = document.getElementById(n).width;
+		altz = document.getElementById(n).height;
+
+		if ( larg > altz ){
+			document.getElementById("foto_riq").width = 825;
+		} else {
+			document.getElementById("foto_riq").width = larg * 660 / altz;
+		}
+
+		document.getElementById("riq_foto").style.visibility="visible";
+		window.scrollTo(0,0);
+	}
+
+	function nascondi(){
+		document.getElementById("riq_foto").style.visibility="hidden"
+		window.scrollTo(0,y);
+	}
+	
+	function conta(a){
+		nf = nf + a;
+		if ( nf > fmax ){ nf = fmax }; 
+		if ( nf < 1 ){ nf = 1 }; 
+//		document.write (nf);
+//		document.write (String(nf));
+//		document.write (document.getElementById("1").href);
+		var b = document.getElementById(String(nf)).name;
+//		document.write (b)
+		document.getElementById("foto_riq").src = "http://www.eltra.net/SPORT/NUOTO/IMPI/" + b + ".jpg";
+	}
+
+  //  end hide -->
+  </script>
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+  <script>
+	$(document).ready( function(){
+
+		$.ajaxSetup({
+		    'beforeSend' : function(xhr) {
+		        xhr.overrideMimeType('text/html; charset=ISO-8859-1');
+		    },
+		});
+
+//		$("#loc_dett").load("TXT/2018A150.txt")
+
+		$("#loc_dett").load("TXT/2018A150.txt", function(){
+			$("#per_orga").height( function(h){
+				h = $("#loc_dett").innerHeight() + 13;
+//				h = 1000;
+				return h 	;	
+			});
+		});
+
+//		$("#per_orga").load(" x ")
+
+//		$("#loc_dett").load("2018A28A.txt")
+
+//		$("#tt").click( function(){
+//			$("#D0").show();
+//			$.post( "scarica_new.asp", {p_step:gradino, p_nazi:nazione}, function(result){
+//				$("#P4").html(result);
+//			} );
+//		} );
+
+//		$("#cl_D0").click( function(){
+//			$("#D0").hide();
+//		} );
+
+//			gradino = $("#stp_nr").val();
+//			nazione = $("#tendina").val();
+//			$("#italian_club").css("background-color","lightgray");
+//			$("#contenitore").css("background-color","#66CC66");
+//			$("#italian_club").hide();
+//			$("#italian_scritte").hide();
+//			$("#abroad_scritte").hide();
+//			$("#foreign_at").css("width","580");
+//			$("#foreign_at").css("margin-left","80px");
+
+
+	} );
+  </script>
+  
+</head>
+
+<body>
+
+<div id="container">
+
+  <div style="width:860px;height:60px;margin-left:auto;margin-right:auto;padding:10px 0px 0px 10px;">
+    <h1 style="margin-bottom:0px;margin-top:11px;">Abbracciamoli Onlus
+    <a href="master.asp#prox"><img border="0" src="exit.png" width="30" style="position:absolute;top:28px;left:827px;"></a>
+    <span style="float:right;margin-right:100px;color:yellow">0</span>
+    <span style="float:right;margin-right:10px;color:lightgray">iscr:</span></h1>
+    </h1>
+    <div id="per_luna">
+
+<!--
+      <span style="display:block;height:90px;margin-top:40px;">
+        <h1 style="color:lightgray">isc</h1>
+        <h1 style="color:white"></h1>
+      </span>
+-->
+
+    </div>
+  </div>
+
+  <table cellspacing="0" cellpadding="5" border="1" bordercolor="#3769D0" class="foto" id="riq_foto" bgcolor=#FFFFFF>
+    <tr>
+      <td class="foto" valign="middle">&nbsp;<a href="javascript:nascondi();"><img src="../../IMAGES/bd10264_1.gif" border="0"></a>&nbsp;&nbsp;
+      <a href="javascript:conta(-1);"><img border="0" src="/images/arw_lft.png" width="16" height="16"></a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:conta(1);"><img border="0" src="/images/arw_r.png" width="16" height="16"></a>
+      </td>
+    </tr>
+    <tr><td align="center" valign="middle"><img id="foto_riq" src=""></td></tr>
+  </table>
+
+<!-- -------------------- Testata locandina : mappa e meteo ---------------------- -->
+  <div id="per_info">
+
+
+    <div style="width:500px;height:400px;float:left;background-color:lightgray;text-align:center;">
+		<br> <br> <br> <br> <br>Mappa non disponibile
+    </div>
+
+
+    <iframe width="360" height="259" scrolling="no" frameborder="no" noresize="noresize" src="http://www.ilmeteo.it/box/previsioni.php?citta=0&type=day1&width=350&ico=1&lang=ita&days=6&font=Arial&fontsize=12&bg=FFFFFF&fg=000000&bgtitle=0099FF&fgtitle=FFFFFF&bgtab=F0F0F0&fglink=1773C2" style="float:left;"></iframe>
+<!--
+    <div id="per_mete">
+      <iframe width="150" height="374" scrolling="no" frameborder="no" noresize="noresize" src="http://www.ilmeteo.it/box/previsioni.php?citta=0&type=mps1&width=150&ico=1&lang=ita&days=3&font=Arial&fontsize=12&bg=FFFFFF&fg=000000&bgtitle=0099FF&fgtitle=FFFFFF&bgtab=F0F0F0&fglink=1773C2"></iframe>
+    </div>
+-->
+  </div>
+
+<!-- -------------------- Testata locandina : luna e sole ---------------------- -->
+  <div id="per_orig">
+    <div style="float:left;margin-top:10px;text-align:center;">
+		<img src=/images/l3.gif width=32><br>ultimo quarto<br>12 / 10 
+    </div>
+    <div style="float:left;margin-left:20px;margin-top:10px;text-align:center;">
+		<img src=/images/l0.gif width=32><br>luna nuova<br>19 / 10
+    </div>
+
+
+    <div style="float:left;margin-left:20px;margin-top:9px;text-align:center;">
+      <img src="/images/S0.gif" width="32"><br>
+      alba: 00:00m<br>     
+      tram: 00:00m
+    </div>
+
+    <div style="clear:both;">
+    </div>
+  </div>
+
+<!-- -------------------- Info iscrizioni ---------------------- -->
+  <div style="border:1px solid gray;padding:10px;width:720px;height:70px;background-color:white;font-family:Arial;font-size:13px;">
+Iscrizioni non effettuate col sistema nazionale master oppure non ancora disponibili
+  </div>
+
+<!-- -------------------- da FIN copia e incolla ---------------------- -->
+  <div id="loc_dett" style="border-style:solid;border-width:1px;padding:10px;width:720px;min-height=200px;background-color:white;min-height:500px;">
+    <font face="Verdana" size="1">(copia e incolla parziale dal sito FIN www.federnuoto.it / sito da consultare per le info complete)<br> <br></font>
+
+  </div>
+
+<!--
+  <div id="per_loca" style="height:0px;">
+    <iframe id="fr_loca" src="http://www.federnuoto.it/discipline/master/circuito-supermaster/0.html?view=manifestazione" name="f1"></iframe>
+  </div>
+-->
+
+  <div id="per_orga" style="height:-289px;">
+ 
+  </div>
+
+  <div id="per_news">
+    <img border="0" src="info.gif" width="34" style="position:absolute;top:365px;left:560px;" onmouseover="avanti()" onmouseout="dietro()">
+    <a href="javascript:dietro();"><img border="0" src="../images/canc48.gif" width="24" height="24"></a>
+    <table id="tab_news" width="555" cellspacing="0" cellpadding="0" style="margin-top:30px;">
+      <tr><td width="55"></td><td width="500"></td></tr>
+<tr><td colspan=2 height=30>Nessun avviso o aggiornamento</td></tr><tr><td colspan=2 height=25>News manifestazione, clicca</td></tr>
+    </table>
+  </div>
+
+<!--
+  <img border="0" src="info.gif" width="34" style="position:absolute;top:30px;left:700px;" onmouseover="avanti()" onmouseout="dietro()">
+-->
+
+  <a href="master.asp#prox"><img border="0" src="exit.png" width="30" style="position:absolute;top:28px;left:827px;"></a>
+
+</div>
+
+<script language="Javascript">margine();</script>
+<script language="Javascript">
+
+	function altezza(){
+		var x = document.getElementById("loc_dett");
+		var y = (x.contentWindow || x.contentDocument);
+		if (y.document){ y=y.document };
+	}
+
+//	altezza();
+
+//	document.getElementById("per_orga").style.height = document.getElementById("loc_dett").style.height + "px";
+
+	fmax = 5;
+
+
+
+	function altezze(){
+		var p = document.getElementById("loc_dett").scrollHeight;
+		document.getElementById("per_orga").style.height = p + "px";
+	}
+
+//	altezze();
+
+
+</script>
+
+
+</body>
+
+</html>
+

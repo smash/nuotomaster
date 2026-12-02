@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../components/ProvenanceBadge.astro';
+import { getGlossary, getMeta } from '../lib/data';
+
+const glossary = getGlossary();
+const meta = getMeta();
+const categories = Array.from(new Set(glossary.map((g) => g.category)));
+---
+<BaseLayout
+  title="Glossario — Sigle e regole del Nuoto Master"
+  description="Spiegazione semplice di tutte le sigle del nuoto master: M45, SQ, NP, SL, DO, RA, FA, MI, Tempo Base, punti FIN, Supermaster, Ironmaster."
+>
+  <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Glossario del Nuoto Master</h1>
+  <p class="mt-2 text-muted dark:text-slate-400">
+    Tutte le sigle che trovi nei risultati, nei programmi gara e nelle classifiche spiegate in modo diretto.
+  </p>
+
+  <div class="mt-6 space-y-8">
+    {categories.map((cat) => (
+      <section>
+        <h2 class="font-display text-xl font-bold mb-3 text-pool dark:text-sky-300">{cat}</h2>
+        <dl class="grid gap-3 sm:grid-cols-2">
+          {glossary
+            .filter((g) => g.category === cat)
+            .map((g) => (
+              <div class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+                <dt class="font-display font-bold text-base text-night dark:text-white">
+                  <span class="text-pool dark:text-sky-300">{g.code}</span> — {g.label}
+                </dt>
+                <dd class="mt-1 text-sm text-muted dark:text-slate-300">{g.short}</dd>
+              </div>
+            ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+
+  <ProvenanceBadge source="data/glossary.json" updatedAt={meta.snapshotDate} />
+</BaseLayout>

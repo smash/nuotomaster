@@ -1,0 +1,1088 @@
+
+<!DOCTYPE HTML>
+<html>
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <meta name="GENERATOR" content="Microsoft FrontPage 4.0">
+  <meta name="ProgId" content="FrontPage.Editor.Document">
+  <title>Statistiche manifestazione</title>
+ <link rel="icon" href="../l.gif" />
+  <style type="text/css">
+ <!--
+    A:LINK    {text-decoration : none; Color : WHITE}
+    A:VISITED {text-decoration : none; Color : WHITE}
+    A:HOVER {Color : #254D9E}    
+    
+	body{
+		background-color:#3769D0;
+		background-image:url("../IMAGES/bg6.jpg");
+		background-attachment:fixed;
+		background-repeat:no-repeat;
+		margin:0px;
+		padding:0px;
+	}
+	
+	#contenitore{
+		width:776px;
+		min-height:1000px;
+		padding:0px;
+		margin-left:auto;
+		margin-right:auto;
+		margin-top:5px;
+		margin-bottom:50px;
+	}
+
+    ul{
+    	max-width:500px;
+    }
+
+    li{
+    	max-width:465px;
+    }
+
+	.r_ann{
+		color:white;
+		font-family:calibri;
+		font-size:32px;
+		font-weight:bold;
+		font-style:italic;
+		text-shadow:4px 4px #808080;
+	}
+
+	h1{
+		margin:0px;
+		margin-right:10px;
+//		font-family:verdana;
+		font-family:arial;
+		font-size:32px;
+		color:#3769D0;
+		font-weight:bold;
+		font-style:italic;
+	}
+
+	h2{
+		font-family:arial;
+		font-size:20px;
+		color:white;
+		font-weight:bold;
+	}
+		
+	.r_ann_o{
+		color:white;
+		font-family:calibri;
+		font-size:32px;
+		font-weight:bold;
+		font-style:italic;
+		text-shadow:4px 4px #808080;
+		width:90px;
+		height:45px;
+		float:left;
+	}
+	
+	.lin{
+		width:605px;
+		height:1px;
+		background-color:#3769D0;
+	}
+
+	td.nome{
+		text-transform:capitalize;
+	}
+	
+	td.tito{
+		font-family:arial;
+		font-size:20px;
+		color:white;
+		font-weight:bold;
+	}
+	
+	td.perc{
+		text-align:right;
+	}
+	
+	.riq_rac{
+		border:4px solid yellow;
+		width:112px;
+		height:64px;
+		padding-top:3px;
+		background-color:#3769D0;
+		float:left;
+		margin-left:5px;
+		margin-right:15px;
+		color:white;
+		text-align:center;
+		font-family:Arial;
+		font-size:10px;
+	}
+
+	.riq_lnk{
+		width:73px;
+		height:53px;
+		border: solid 1px lightgray;
+		margin-bottom:5px;
+		padding:14px 0px 6px 0px;
+		display:block;
+	}
+
+	.riquadro{
+		background-color:#3769D0;
+		width:588px;
+		min-height:720px;
+		padding:5px 10px;
+		border:1px solid black;
+		position:absolute;
+//		font-size:20px;
+		font-family:verdana;
+		font-size:11px;
+		color:white;
+//		font-weight:bold;
+	}
+	
+	.bar_grafo{
+		background-color:lightgray;
+		width:32px;
+		margin-right:4px;
+		float:left;
+	}
+	
+	.rig_cate{
+		font-family:verdana;
+		font-size:10px;
+		color:white;
+		font-weight:normal;
+		margin-top:2px;
+	}
+	
+	.riq_cate{
+		width:32px;
+		margin-right:4px;
+		float:left;
+		text-align:center;
+	}
+
+	.gara{
+		width:600px;
+		height:30px;
+		font-family:arial;
+		font-size:20px;
+		color:white;
+		font-weight:bold;
+	}
+	
+	
+ -->
+ </style>		
+ <script language="Javascript" src="../primo.js"></script>
+ <script language="Javascript">
+ <!-- hide
+
+	function avanti_top() {
+//		document.getElementById("riq_1").style.backgroundColor = "#D0D0D0";
+		document.getElementById("riq_1").style.zIndex = "4";
+		document.getElementById("riq_2").style.zIndex = "3";
+		document.getElementById("riq_5").style.zIndex = "2";
+		document.getElementById("riq_4").style.zIndex = "1";
+	}
+
+	function avanti_dif() {
+//		document.getElementById("riq_1").style.backgroundColor = "#808080";
+		document.getElementById("riq_1").style.zIndex = "3";
+		document.getElementById("riq_2").style.zIndex = "4";
+		document.getElementById("riq_5").style.zIndex = "2";
+		document.getElementById("riq_4").style.zIndex = "1";
+	}
+
+	function avanti_grf() {
+//		document.getElementById("riq_1").style.backgroundColor = "#808080";
+		mostra('0');
+		document.getElementById("riq_1").style.zIndex = "1";
+		document.getElementById("riq_5").style.zIndex = "3";
+		document.getElementById("riq_2").style.zIndex = "2";
+		document.getElementById("riq_4").style.zIndex = "4";
+	}
+
+	function avanti_ind() {
+		document.getElementById("riq_1").style.zIndex = "1";
+		document.getElementById("riq_2").style.zIndex = "2";
+		document.getElementById("riq_5").style.zIndex = "4";
+		document.getElementById("riq_4").style.zIndex = "3";
+	}
+
+
+	function leg_on() {
+		document.getElementById("riq_3").style.zIndex = "5";
+	}
+	
+	function leg_off() {
+		document.getElementById("riq_3").style.zIndex = "-3";
+	}
+
+	function mostra(k){
+
+		var y;
+		if (k > '0'){
+			y = document.getElementById("dif_" + k ).style.display;
+		}else{
+			y="none";
+		}
+
+		if (document.getElementById("dif_1")){ document.getElementById("dif_1").style.display = "none"; }
+		if (document.getElementById("dif_2")){ document.getElementById("dif_2").style.display = "none"; }
+		if (document.getElementById("dif_3")){ document.getElementById("dif_3").style.display = "none"; }
+		if (document.getElementById("dif_4")){ document.getElementById("dif_4").style.display = "none"; }
+		if (document.getElementById("dif_5")){ document.getElementById("dif_5").style.display = "none"; }
+		if (document.getElementById("dif_6")){ document.getElementById("dif_6").style.display = "none"; }
+		if (document.getElementById("dif_7")){ document.getElementById("dif_7").style.display = "none"; }
+		if (document.getElementById("dif_8")){ document.getElementById("dif_8").style.display = "none"; }
+		if (document.getElementById("dif_9")){ document.getElementById("dif_9").style.display = "none"; }
+		if (document.getElementById("dif_10")){ document.getElementById("dif_10").style.display = "none"; }
+		if (document.getElementById("dif_11")){ document.getElementById("dif_11").style.display = "none"; }
+		if (document.getElementById("dif_12")){ document.getElementById("dif_12").style.display = "none"; }
+		if (document.getElementById("dif_13")){ document.getElementById("dif_13").style.display = "none"; }
+		if (document.getElementById("dif_14")){ document.getElementById("dif_14").style.display = "none"; }
+		if (document.getElementById("dif_15")){ document.getElementById("dif_15").style.display = "none"; }
+		if (document.getElementById("dif_16")){ document.getElementById("dif_16").style.display = "none"; }
+		if (document.getElementById("dif_17")){ document.getElementById("dif_17").style.display = "none"; }
+		if (document.getElementById("dif_18")){ document.getElementById("dif_18").style.display = "none"; }
+		
+		if (y != "block"){
+		if (document.getElementById("dif_" + k )) { document.getElementById("dif_" + k ).style.display = "block";}
+		}
+		
+	}
+
+	
+  //  end hide -->
+ </script>
+</head>
+
+<body>
+
+<div id="contenitore">
+
+<table id="contorno" border="0" cellpadding="0" cellspacing="0" width="810">
+
+  <tr>
+    <td width="130" bgcolor="#3769D0" height="0"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="10" bgcolor="#85B1F5"></td>
+    <td width="647" bgcolor="#85B1F5"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="15" bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr height="45">
+    <td align="center" valign="middle" style="color:white">
+      <i>look inside ......</i>
+    </td>
+    <td colspan="4" align="left" valign="middle" style="color:white">
+      <i><font face="Arial" size="6"><b>&nbsp;circuito supermaster</b></i>
+    </td>
+    <td colspan="3"></td>
+  </tr>
+
+  <tr id="riga_tabelle">
+    <td bgcolor="#3769D0" height="1100" valign="top" align="center" style="font-family:Verdana;font-size:11px;">
+      <img border="0" src="../IMAGES/logo05.gif"><br>
+      &nbsp;<br>
+      <a href="master.asp.html">chiudi</a><br> <br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <a href="javascript:avanti_top();">punteggi top</a><br> <br>
+      <a href="javascript:avanti_dif();">riepiloghi</a><br> <br>
+      <a href="javascript:avanti_ind();">grafici atleti</a><br> <br>
+      <a href="javascript:avanti_grf();">grafici gare</a><br> <br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <p style="display:block;" onmouseover="leg_on()" onmouseout="leg_off()"><font color="#FFFF00">legenda</font></p>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top">
+
+      <div style="position:relative;margin-top:10px;">
+
+<!-- -------------------- grafici anagrafe - Riquadro 5 ------------------------------------------------------------------ -->
+
+      <div id="riq_5" class="riquadro" style="left:16px;top:32px;">
+        <h2 style="margin-bottom:20px;">% numero gare diverse</h2>
+Femmine<br> <br>
+       <div class="bar_grafo" style="height:100px;background-color:pink;margin-top:0px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:33px;background-color:pink;margin-top:67px;
+       margin-left:5px;width:26px;"></div>
+
+       <div class="bar_grafo" style="height:79px;background-color:pink;margin-top:21px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:76px;background-color:pink;margin-top:24px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:58px;background-color:pink;margin-top:42px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:40px;background-color:pink;margin-top:60px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:23px;background-color:pink;margin-top:77px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:13px;background-color:pink;margin-top:87px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:8px;background-color:pink;margin-top:92px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:4px;background-color:pink;margin-top:96px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:pink;margin-top:98px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:pink;margin-top:98px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:5px;background-color:pink;margin-top:95px;
+       width:26px;"></div>
+
+        <div style="clear:both;"></div>
+
+        <div class="rig_cate" style="height:15px;margin-bottom:10px;">
+
+          <div class="riq_cate" style="width:26px;">0</div>
+
+          <div class="riq_cate" style="margin-left:5px;width:26px;">1</div>
+
+          <div class="riq_cate" style="width:26px;">2</div>
+
+          <div class="riq_cate" style="width:26px;">3</div>
+
+          <div class="riq_cate" style="width:26px;">4</div>
+
+          <div class="riq_cate" style="width:26px;">5</div>
+
+          <div class="riq_cate" style="width:26px;">6</div>
+
+          <div class="riq_cate" style="width:26px;">7</div>
+
+          <div class="riq_cate" style="width:26px;">8</div>
+
+          <div class="riq_cate" style="width:26px;">9</div>
+
+          <div class="riq_cate" style="width:26px;">10</div>
+
+          <div class="riq_cate" style="width:26px;">11</div>
+
+          <div class="riq_cate" style="width:26px;">12</div>
+
+          <div class="riq_cate" style="width:26px;">13</div>
+
+          <div class="riq_cate" style="width:26px;">14</div>
+
+          <div class="riq_cate" style="width:26px;">15</div>
+
+          <div class="riq_cate" style="width:26px;">16</div>
+
+          <div class="riq_cate" style="width:26px;">17</div>
+
+          <div class="riq_cate" style="width:26px;">18</div>
+
+          <div style="clear:both;"></div>
+        </div>
+Maschi<br> <br>
+       <div class="bar_grafo" style="height:100px;background-color:#85B1F5;margin-top:0px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:30px;background-color:#85B1F5;margin-top:70px;
+       margin-left:5px;width:26px;"></div>
+
+       <div class="bar_grafo" style="height:82px;background-color:#85B1F5;margin-top:18px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:73px;background-color:#85B1F5;margin-top:27px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:55px;background-color:#85B1F5;margin-top:45px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:36px;background-color:#85B1F5;margin-top:64px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:23px;background-color:#85B1F5;margin-top:77px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:14px;background-color:#85B1F5;margin-top:86px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:8px;background-color:#85B1F5;margin-top:92px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:5px;background-color:#85B1F5;margin-top:95px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:#85B1F5;margin-top:98px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:0px;background-color:#85B1F5;margin-top:100px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:4px;background-color:#85B1F5;margin-top:96px;
+       width:26px;"></div>
+
+        <div style="clear:both;"></div>
+
+        <div class="rig_cate" style="height:15px;margin-bottom:20px;">
+
+          <div class="riq_cate" style="width:26px;">0</div>
+
+          <div class="riq_cate" style="width:26px;">1</div>
+
+          <div class="riq_cate" style="width:26px;">2</div>
+
+          <div class="riq_cate" style="width:26px;">3</div>
+
+          <div class="riq_cate" style="width:26px;">4</div>
+
+          <div class="riq_cate" style="width:26px;">5</div>
+
+          <div class="riq_cate" style="width:26px;">6</div>
+
+          <div class="riq_cate" style="width:26px;">7</div>
+
+          <div class="riq_cate" style="width:26px;">8</div>
+
+          <div class="riq_cate" style="width:26px;">9</div>
+
+          <div class="riq_cate" style="width:26px;">10</div>
+
+          <div class="riq_cate" style="width:26px;">11</div>
+
+          <div class="riq_cate" style="width:26px;">12</div>
+
+          <div class="riq_cate" style="width:26px;">13</div>
+
+          <div class="riq_cate" style="width:26px;">14</div>
+
+          <div class="riq_cate" style="width:26px;">15</div>
+
+          <div class="riq_cate" style="width:26px;">16</div>
+
+          <div class="riq_cate" style="width:26px;">17</div>
+
+          <div class="riq_cate" style="width:26px;">18</div>
+
+          <div style="clear:both;"></div>
+        </div>
+ <br> <br>
+        <h2 style="margin-bottom:20px;">% per categorie</h2>
+ <br>Femmine<br> <br>
+       <div class="bar_grafo" style="height:100px;background-color:pink;margin-top:0px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:100px;background-color:pink;margin-top:0px;
+       margin-left:5px;width:26px;"></div>
+
+       <div class="bar_grafo" style="height:85px;background-color:pink;margin-top:15px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:63px;background-color:pink;margin-top:37px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:61px;background-color:pink;margin-top:39px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:76px;background-color:pink;margin-top:24px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:79px;background-color:pink;margin-top:21px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:70px;background-color:pink;margin-top:30px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:42px;background-color:pink;margin-top:58px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:18px;background-color:pink;margin-top:82px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:7px;background-color:pink;margin-top:93px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:3px;background-color:pink;margin-top:97px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:pink;margin-top:98px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       width:26px;"></div>
+
+        <div style="clear:both;"></div>
+
+        <div class="rig_cate" style="height:15px;margin-bottom:10px;">
+
+          <div class="riq_cate" style="width:26px;">F20</div>
+
+          <div class="riq_cate" style="margin-left:5px;width:26px;">F25</div>
+
+          <div class="riq_cate" style="width:26px;">F30</div>
+
+          <div class="riq_cate" style="width:26px;">F35</div>
+
+          <div class="riq_cate" style="width:26px;">F40</div>
+
+          <div class="riq_cate" style="width:26px;">F45</div>
+
+          <div class="riq_cate" style="width:26px;">F50</div>
+
+          <div class="riq_cate" style="width:26px;">F55</div>
+
+          <div class="riq_cate" style="width:26px;">F60</div>
+
+          <div class="riq_cate" style="width:26px;">F65</div>
+
+          <div class="riq_cate" style="width:26px;">F70</div>
+
+          <div class="riq_cate" style="width:26px;">F75</div>
+
+          <div class="riq_cate" style="width:26px;">F80</div>
+
+          <div class="riq_cate" style="width:26px;">F85</div>
+
+          <div class="riq_cate" style="width:26px;">F90</div>
+
+          <div class="riq_cate" style="width:26px;">F95</div>
+
+          <div style="clear:both;"></div>
+        </div>
+ <br> <br>Maschi<br> <br>
+       <div class="bar_grafo" style="height:46px;background-color:#85B1F5;margin-top:54px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:67px;background-color:#85B1F5;margin-top:33px;
+       margin-left:5px;width:26px;"></div>
+
+       <div class="bar_grafo" style="height:74px;background-color:#85B1F5;margin-top:26px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:72px;background-color:#85B1F5;margin-top:28px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:76px;background-color:#85B1F5;margin-top:24px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:82px;background-color:#85B1F5;margin-top:18px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:100px;background-color:#85B1F5;margin-top:0px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:87px;background-color:#85B1F5;margin-top:13px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:59px;background-color:#85B1F5;margin-top:41px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:28px;background-color:#85B1F5;margin-top:72px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:13px;background-color:#85B1F5;margin-top:87px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:6px;background-color:#85B1F5;margin-top:94px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:3px;background-color:#85B1F5;margin-top:97px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:#85B1F5;margin-top:98px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       width:26px;"></div>
+
+       <div class="bar_grafo" style="height:0px;background-color:#85B1F5;margin-top:100px;
+       width:26px;"></div>
+
+        <div style="clear:both;"></div>
+
+        <div class="rig_cate" style="height:15px;margin-bottom:5px;">
+
+          <div class="riq_cate" style="width:26px;">M20</div>
+
+          <div class="riq_cate" style="margin-left:5px;width:26px;">M25</div>
+
+          <div class="riq_cate" style="width:26px;">M30</div>
+
+          <div class="riq_cate" style="width:26px;">M35</div>
+
+          <div class="riq_cate" style="width:26px;">M40</div>
+
+          <div class="riq_cate" style="width:26px;">M45</div>
+
+          <div class="riq_cate" style="width:26px;">M50</div>
+
+          <div class="riq_cate" style="width:26px;">M55</div>
+
+          <div class="riq_cate" style="width:26px;">M60</div>
+
+          <div class="riq_cate" style="width:26px;">M65</div>
+
+          <div class="riq_cate" style="width:26px;">M70</div>
+
+          <div class="riq_cate" style="width:26px;">M75</div>
+
+          <div class="riq_cate" style="width:26px;">M80</div>
+
+          <div class="riq_cate" style="width:26px;">M85</div>
+
+          <div class="riq_cate" style="width:26px;">M90</div>
+
+          <div class="riq_cate" style="width:26px;">M95</div>
+
+          <div style="clear:both;"></div>
+        </div>
+ <br> <br>
+
+      </div>
+
+<!-- -------------------- grafici risultato - Riquadro 4 ------------------------------------------------------------------ -->
+
+      <div id="riq_4" class="riquadro" style="left:24px;top:48px;">
+        <h2 style="margin-bottom:70px;">presenze gara</h2>
+ <br> <br>Femmine<br> <br>
+       <div class="bar_grafo" style="height:93px;background-color:pink;margin-top:7px;
+       "></div>
+
+       <div class="bar_grafo" style="height:100px;background-color:pink;margin-top:0px;
+       margin-left:5px;"></div>
+
+       <div class="bar_grafo" style="height:80px;background-color:pink;margin-top:20px;
+       "></div>
+
+       <div class="bar_grafo" style="height:64px;background-color:pink;margin-top:36px;
+       "></div>
+
+       <div class="bar_grafo" style="height:65px;background-color:pink;margin-top:35px;
+       "></div>
+
+       <div class="bar_grafo" style="height:80px;background-color:pink;margin-top:20px;
+       "></div>
+
+       <div class="bar_grafo" style="height:89px;background-color:pink;margin-top:11px;
+       "></div>
+
+       <div class="bar_grafo" style="height:83px;background-color:pink;margin-top:17px;
+       "></div>
+
+       <div class="bar_grafo" style="height:56px;background-color:pink;margin-top:44px;
+       "></div>
+
+       <div class="bar_grafo" style="height:29px;background-color:pink;margin-top:71px;
+       "></div>
+
+       <div class="bar_grafo" style="height:10px;background-color:pink;margin-top:90px;
+       "></div>
+
+       <div class="bar_grafo" style="height:5px;background-color:pink;margin-top:95px;
+       "></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:pink;margin-top:98px;
+       "></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       "></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       "></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:pink;margin-top:99px;
+       "></div>
+
+        <div style="clear:both;"></div>
+
+        <div class="rig_cate" style="height:15px;margin-bottom:50px;">
+
+          <div class="riq_cate" style="">F20</div>
+
+          <div class="riq_cate" style="margin-left:5px;">F25</div>
+
+          <div class="riq_cate" style="">F30</div>
+
+          <div class="riq_cate" style="">F35</div>
+
+          <div class="riq_cate" style="">F40</div>
+
+          <div class="riq_cate" style="">F45</div>
+
+          <div class="riq_cate" style="">F50</div>
+
+          <div class="riq_cate" style="">F55</div>
+
+          <div class="riq_cate" style="">F60</div>
+
+          <div class="riq_cate" style="">F65</div>
+
+          <div class="riq_cate" style="">F70</div>
+
+          <div class="riq_cate" style="">F75</div>
+
+          <div class="riq_cate" style="">F80</div>
+
+          <div class="riq_cate" style="">F85</div>
+
+          <div class="riq_cate" style="">F90</div>
+
+          <div class="riq_cate" style="">F95</div>
+
+          <div style="clear:both;"></div>
+        </div>
+ <br> <br>Maschi<br> <br>
+       <div class="bar_grafo" style="height:54px;background-color:#85B1F5;margin-top:46px;
+       "></div>
+
+       <div class="bar_grafo" style="height:77px;background-color:#85B1F5;margin-top:23px;
+       margin-left:5px;"></div>
+
+       <div class="bar_grafo" style="height:84px;background-color:#85B1F5;margin-top:16px;
+       "></div>
+
+       <div class="bar_grafo" style="height:77px;background-color:#85B1F5;margin-top:23px;
+       "></div>
+
+       <div class="bar_grafo" style="height:80px;background-color:#85B1F5;margin-top:20px;
+       "></div>
+
+       <div class="bar_grafo" style="height:77px;background-color:#85B1F5;margin-top:23px;
+       "></div>
+
+       <div class="bar_grafo" style="height:100px;background-color:#85B1F5;margin-top:0px;
+       "></div>
+
+       <div class="bar_grafo" style="height:97px;background-color:#85B1F5;margin-top:3px;
+       "></div>
+
+       <div class="bar_grafo" style="height:71px;background-color:#85B1F5;margin-top:29px;
+       "></div>
+
+       <div class="bar_grafo" style="height:35px;background-color:#85B1F5;margin-top:65px;
+       "></div>
+
+       <div class="bar_grafo" style="height:19px;background-color:#85B1F5;margin-top:81px;
+       "></div>
+
+       <div class="bar_grafo" style="height:10px;background-color:#85B1F5;margin-top:90px;
+       "></div>
+
+       <div class="bar_grafo" style="height:4px;background-color:#85B1F5;margin-top:96px;
+       "></div>
+
+       <div class="bar_grafo" style="height:2px;background-color:#85B1F5;margin-top:98px;
+       "></div>
+
+       <div class="bar_grafo" style="height:1px;background-color:#85B1F5;margin-top:99px;
+       "></div>
+
+       <div class="bar_grafo" style="height:0px;background-color:#85B1F5;margin-top:100px;
+       "></div>
+
+        <div style="clear:both;"></div>
+
+        <div class="rig_cate" style="margin-bottom:50px;">
+
+          <div class="riq_cate" style="">M20</div>
+
+          <div class="riq_cate" style="margin-left:5px;">M25</div>
+
+          <div class="riq_cate" style="">M30</div>
+
+          <div class="riq_cate" style="">M35</div>
+
+          <div class="riq_cate" style="">M40</div>
+
+          <div class="riq_cate" style="">M45</div>
+
+          <div class="riq_cate" style="">M50</div>
+
+          <div class="riq_cate" style="">M55</div>
+
+          <div class="riq_cate" style="">M60</div>
+
+          <div class="riq_cate" style="">M65</div>
+
+          <div class="riq_cate" style="">M70</div>
+
+          <div class="riq_cate" style="">M75</div>
+
+          <div class="riq_cate" style="">M80</div>
+
+          <div class="riq_cate" style="">M85</div>
+
+          <div class="riq_cate" style="">M90</div>
+
+          <div class="riq_cate" style="">M95</div>
+
+          <div style="clear:both;"></div>
+        </div>
+
+        <div class="rig_cate" style="position:absolute;top:60px;">
+          <div class="riq_cate" style="height:12px;width:193px;background-color:pink;margin:0px;"></div>
+          <div class="riq_cate" style="height:12px;width:377px;background-color:#85B1F5;margin:0px;"></div>
+          <div style="clear:both;"></div>
+        </div>
+
+        <h2>punteggi</h2>
+ <br> <br>
+       <div class="bar_grafo" style="height:1px;margin-top:99px;"></div>
+
+       <div class="bar_grafo" style="height:1px;margin-top:99px;"></div>
+
+       <div class="bar_grafo" style="height:1px;margin-top:99px;"></div>
+
+       <div class="bar_grafo" style="height:3px;margin-top:97px;"></div>
+
+       <div class="bar_grafo" style="height:6px;margin-top:94px;"></div>
+
+       <div class="bar_grafo" style="height:13px;margin-top:87px;"></div>
+
+       <div class="bar_grafo" style="height:30px;margin-top:70px;"></div>
+
+       <div class="bar_grafo" style="height:55px;margin-top:45px;"></div>
+
+       <div class="bar_grafo" style="height:83px;margin-top:17px;"></div>
+
+       <div class="bar_grafo" style="height:100px;margin-top:0px;"></div>
+
+       <div class="bar_grafo" style="height:100px;margin-top:0px;"></div>
+
+       <div class="bar_grafo" style="height:84px;margin-top:16px;"></div>
+
+       <div class="bar_grafo" style="height:51px;margin-top:49px;"></div>
+
+       <div class="bar_grafo" style="height:17px;margin-top:83px;"></div>
+
+       <div class="bar_grafo" style="height:4px;margin-top:96px;"></div>
+
+       <div class="bar_grafo" style="height:1px;margin-top:99px;"></div>
+
+        <div style="clear:both;"></div>
+        
+        <div class="rig_cate" style="height:15px;margin-bottom:50px;">
+          <div class="riq_cate" style="width:14px;height:10px;"></div>
+
+          <div class="riq_cate" style="">0300</div>
+
+          <div class="riq_cate" style="">0350</div>
+
+          <div class="riq_cate" style="">0400</div>
+
+          <div class="riq_cate" style="">0450</div>
+
+          <div class="riq_cate" style="">0500</div>
+
+          <div class="riq_cate" style="">0550</div>
+
+          <div class="riq_cate" style="">0600</div>
+
+          <div class="riq_cate" style="">0650</div>
+
+          <div class="riq_cate" style="">0700</div>
+
+          <div class="riq_cate" style="">0750</div>
+
+          <div class="riq_cate" style="">0800</div>
+
+          <div class="riq_cate" style="">0850</div>
+
+          <div class="riq_cate" style="">0900</div>
+
+          <div class="riq_cate" style="">0950</div>
+
+          <div class="riq_cate" style="">1000</div>
+
+          <div style="clear:both;"></div>
+        </div>
+
+
+      </div>
+      
+<!-- -------------------- punteggi top / bottom - Riquadro 1 --------------------------------------------------------------- -->
+
+      <div id="riq_1" class="riquadro">
+      <table border="0" cellpadding="0" cellspacing="0" width="560" style="font-family:Verdana;font-size:10pt;margin-top:15px;margin-left:10px;">
+        <tr>
+          <td width="280" height="0"></td>
+          <td width="40"></td>
+          <td width="55"></td>
+          <td width="70"></td>
+          <td width="65"></td>
+          <td width="40"></td>
+          <td width="10"></td>
+        </tr>
+        <tr><td colspan="7" height="20" class=tito><h2>punteggi top / bottom</h2></td>
+        <tr><td height="25" colspan="7"></td></tr>
+        <tr>
+          <td height="20"> punteggi top</td>
+          <td>cat</td>
+          <td>gara</td>
+          <td>tempo</td>
+          <td>punti</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr><td height="1" colspan="7" bgcolor=black></td></tr>
+        <tr><td height="0" colspan="7"></td></tr>
+<tr bgcolor=#AAD2FF><td class=nome height=18>celli  elisa</td><td>M35</td><td>200RA</td><td>02.29.15</td><td>1037.55</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>germani  alessio</td><td>M60</td><td>200DO</td><td>02.19.40</td><td>1020.66</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>kulis  marzena</td><td>M60</td><td>100RA</td><td>01.20.88</td><td>1017.68</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>la palme  marc</td><td>M60</td><td>100MI</td><td>01.03.60</td><td>1016.82</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>kulis  marzena</td><td>M60</td><td>200RA</td><td>02.58.58</td><td>1016.30</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>celli  elisa</td><td>M35</td><td>100RA</td><td>01.09.84</td><td>1001.72</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>germani  alessio</td><td>M60</td><td>100MI</td><td>01.04.97</td><td>0995.38</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>parocchi  silvia</td><td>M60</td><td>50FA</td><td>00.32.11</td><td>0993.77</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>corelli  emilio</td><td>M30</td><td>100RA</td><td>01.00.54</td><td>0992.40</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>vaccari  monica</td><td>M65</td><td>50FA</td><td>00.34.25</td><td>0991.53</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>la palme  marc</td><td>M60</td><td>50FA</td><td>00.27.84</td><td>0991.38</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>parocchi  silvia</td><td>M60</td><td>100DO</td><td>01.16.60</td><td>0990.60</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>parocchi  silvia</td><td>M60</td><td>200SL</td><td>02.21.88</td><td>0988.51</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>celli  elisa</td><td>M35</td><td>50RA</td><td>00.32.43</td><td>0988.28</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>bosco  jessica</td><td>M25</td><td>50SL</td><td>00.25.43</td><td>0987.42</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>germani  alessio</td><td>M60</td><td>50DO</td><td>00.30.06</td><td>0987.36</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>kulis  marzena</td><td>M60</td><td>50RA</td><td>00.37.96</td><td>0985.25</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>parocchi  silvia</td><td>M60</td><td>50FA</td><td>00.32.16</td><td>0983.83</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>baldi  niccolo`</td><td>M35</td><td>100FA</td><td>00.55.76</td><td>0982.78</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>guareschi  martina</td><td>M35</td><td>1500SL</td><td>17.53.03</td><td>0980.32</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>careddu  william</td><td>M50</td><td>100SL</td><td>00.54.32</td><td>0978.65</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>corelli  emilio</td><td>M30</td><td>100RA</td><td>01.04.07</td><td>0977.99</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>deponti  daniela</td><td>M60</td><td>50FA</td><td>00.32.36</td><td>0977.75</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>baldi  niccolo`</td><td>M35</td><td>100FA</td><td>00.54.92</td><td>0977.24</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>coro`  monica</td><td>M65</td><td>50FA</td><td>00.34.81</td><td>0975.58</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>corelli  emilio</td><td>M30</td><td>50RA</td><td>00.28.72</td><td>0974.58</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>parocchi  silvia</td><td>M60</td><td>50DO</td><td>00.34.52</td><td>0974.51</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>deponti  daniela</td><td>M60</td><td>50SL</td><td>00.29.76</td><td>0973.79</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>giovannini  lorenzo</td><td>M40</td><td>200SL</td><td>02.00.09</td><td>0972.02</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>bosco  jessica</td><td>M25</td><td>50FA</td><td>00.27.56</td><td>0971.70</td><td></td><td></td></tr><tr bgcolor=#AAD2FF><td class=nome height=18>ferrari  lorenzo</td><td>M25</td><td>50DO</td><td>00.25.02</td><td>0971.22</td><td></td><td></td></tr><tr bgcolor=#5983D9 style=color:white;><td class=nome height=18>corelli  emilio</td><td>M30</td><td>50RA</td><td>00.27.95</td><td>0970.30</td><td></td><td></td></tr>    
+<!--
+        <tr><td height="25" colspan="7"></td></tr>
+        <tr>
+          <td height="20"> punteggi bottom</td>
+          <td>cat</td>
+          <td>gara</td>
+          <td>tempo</td>
+          <td>punti</td>
+          <td></td>
+          <td></td>
+        </tr>
+        <tr><td height="1" colspan="7" bgcolor=black></td></tr>
+        <tr><td height="0" colspan="7"></td></tr>
+-->
+    
+        <tr><td height="15" colspan="7"></td></tr>
+      </table>
+      </div>
+
+<!-- -------------------- Riepiloghi - Riquadro 2 -------------------------------------------------------------- -->
+
+      <div id="riq_2" class="riquadro" style="left:8px;top:16px;">
+        <h2 style="margin-bottom:30px;margin-left:10px;margin-top:24px;">riepiloghi</h2>
+
+Totale atleti : 6598<br> di cui M20 : 679 - 10,3%<br> <br>Totale atleti femmine : 2317<br> di cui M20 femmine : 344 - 14,8%<br> <br>Totale atleti maschi : 4281<br> di cui M20 maschi : 335 - 7,8%<br> <br>
+        <h2 style="margin-bottom:30px;margin-left:10px;margin-top:24px;">Presenze gara</h2>
+
+
+
+      <table border="0" cellpadding="0" cellspacing="0" width="560" style="font-family:Verdana;font-size:10pt;margin-top:15px;margin-left:10px;">
+        <tr>
+          <td width="100" height="0">Regione</td>
+          <td width="60" align="right">Gare</td>
+          <td width="70" align="right">mf</td>
+          <td width="70" align="right">gare/mf</td>
+          <td width="60" align="right"></td>
+          <td width="70" align="right">Atl</td>
+          <td width="130"></td>
+        </tr>
+<!--
+        <tr><td height="1" colspan="7" bgcolor=black></td></tr>
+-->
+        <tr><td height="8" colspan="7"></td></tr>
+<tr><td>Piemonte</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Lombardia</td><td align=right>4430</td><td align=right>4</td><td align=right>1108</td><td></td><td align=right>1891</td><td></td></tr><tr><td>Trentino AA</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Veneto</td><td align=right>1249</td><td align=right>1</td><td align=right>1249</td><td></td><td align=right>654</td><td></td></tr><tr><td>Friuli VG</td><td align=right>465</td><td align=right>1</td><td align=right>465</td><td></td><td align=right>228</td><td></td></tr><tr><td>Liguria</td><td align=right>620</td><td align=right>1</td><td align=right>620</td><td></td><td align=right>315</td><td></td></tr><tr><td>Emilia e R</td><td align=right>3373</td><td align=right>3</td><td align=right>1124</td><td></td><td align=right>1487</td><td></td></tr><tr><td>Toscana</td><td align=right>951</td><td align=right>1</td><td align=right>951</td><td></td><td align=right>489</td><td></td></tr><tr><td>Umbria</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Marche</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Lazio</td><td align=right>1187</td><td align=right>2</td><td align=right>594</td><td></td><td align=right>643</td><td></td></tr><tr><td>Abruzzo</td><td align=right>462</td><td align=right>1</td><td align=right>462</td><td></td><td align=right>237</td><td></td></tr><tr><td>Molise</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Campania</td><td align=right>1462</td><td align=right>3</td><td align=right>487</td><td></td><td align=right>543</td><td></td></tr><tr><td>Calabria</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Basilicata</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Puglia</td><td align=right>0</td><td align=right>0</td><td align=right>-</td><td></td><td align=right>0</td><td></td></tr><tr><td>Sicilia</td><td align=right>518</td><td align=right>1</td><td align=right>518</td><td></td><td align=right>240</td><td></td></tr><tr><td>Sardegna</td><td align=right>369</td><td align=right>1</td><td align=right>369</td><td></td><td align=right>237</td><td></td></tr><tr height=40><td></td><td align=right>15086</td><td align=right>19</td><td align=right>794</td><td></td><td align=right></td><td></td></tr>
+      </table>
+
+
+
+
+      </div>
+
+      <div id="riq_3" class="riquadro" style="z-index:-3;left:30px;top:30px;width:500px;color:white;font-size:12px;font-family:verdana;">
+        <p><font face="arial" size="4"><b>legenda sezioni top/bottom e differenze</b></font></p>
+        <ul>
+          <li>L'asterisco indica iscrizione NON on-line, quindi tempi non elaborati dal filtro automatico<br>&nbsp;</li>
+          <li>Tuttavia anche dove non c'è l'asterisco il tempo potrebbe essere stato corretto manualmente nel software di gestione gara.<br>&nbsp;</li>
+          <li>Le differenze negative (numeri con segno meno) indicano un risultato gara migliore di quello dell'iscrizione<br>&nbsp;</li>
+          <li>Il numero indica la percentuale rispetto al tempo di iscrizione<br>&nbsp;</li>
+          <li>Sono riportati solo i risultati con differenze percentuali inferiori a -5% oppure superiori a +5%<br>&nbsp;</li>
+        </ul><br> <br>
+      </div>
+
+      </div>
+
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="30"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+</table>
+
+  <script language="Javascript">
+  <!-- hide
+  
+//	document.getElementById("riq_3").style.height = document.getElementById("riq_2").style.height + "px;";
+	var a = document.getElementById("riq_1").scrollHeight;
+	var b = document.getElementById("riq_2").scrollHeight;
+	var c;
+	if (a > b ){ c = a + 20 } else { c = b + 20 }
+	document.getElementById("riga_tabelle").style.height = c + "px";
+	avanti_grf();
+	mostra('0');
+	
+  //  end hide -->
+  </script>
+
+</body>

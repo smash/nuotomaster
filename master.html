@@ -1,0 +1,1840 @@
+C01 . C06<br>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html>
+
+<head>
+<title>NUOTO MASTER IN VASCA</title>
+ <meta name=viewport content="width=device-width, initial-scale=1">
+ <link rel="icon" href="l.gif" />
+ <script language="Javascript" src="../primo.js"></script>
+ <script language="Javascript">
+  <!-- hide
+
+	var x,y,nw;
+
+	function media(pagi) {
+	  var y;
+	  var r_pagi="https://www.nuoto.info/nuoto/servizi/" + pagi;
+	  y=screen.height-50;
+	  var w2=window.open(r_pagi,"","width=800,height=700,scrollbars=yes");
+	  w2.focus(); 
+	}
+
+	function sfondo(colore){
+		document.getElementById("lnk_div").style.backgroundColor = colore;
+	}
+
+	function lnk_sfnd(elemento,colore){
+		elemento.style.backgroundColor = colore;
+	}
+	
+	function locandina(mani){
+		document.f_l.p_ann.value = 2027;
+		document.f_l.p_fin.value = mani;
+		document.f_l.submit();
+	}
+	
+	function anomali(mani){
+		document.f_2.p_ann.value = 2027;
+		document.f_2.p_man.value = mani;
+		document.f_2.submit();
+	}
+	
+	function staffmani(a){
+		document.f_3.p_cod.value = a;
+		document.f_3.submit();
+	}
+
+	function prossimi(){
+//		var e = new Date();
+//		e.setTime(e.getTime() + (30*24*60*60*1000));
+//		document.write ( e );
+//		document.cookie = "RiqProx=202612010110; expires=" + e + "; path=/";
+
+		document.cookie = "RiqProx=202612010110; expires=Thu, 30 Jun 2016 23:00:00 UTC; path=/";
+		var x = document.getElementById('aprox');
+		x.scrollIntoView();
+	}
+	
+	function inside(){
+//		var e = new Date();
+//		e.setTime(e.getTime() + (30*24*60*60*1000));
+//		document.cookie = "RiqLook=202612010110; expires=" + e + "; path=/";
+
+		document.cookie = "RiqLook=202612010110; expires=Thu, 30 Jun 2016 23:00:00 UTC; path=/";
+		var x = document.getElementById('astat');
+		x.scrollIntoView();
+	}
+
+	function leggi(a){
+		altezze();
+		var a;
+		$("#art_p").load("art_load.asp?"+a);
+		$("#articolo").show();		
+	}
+		
+	function find_gara(g){
+		altezze();
+		var g;
+		$("#dov_p").load("jq_gare_dove.asp?"+g);
+		$("#dove").show();		
+	}
+		
+	function sk_mani(g){
+		altezze();
+		var g;
+		$("#dov_p").load("jq_sk_mani.asp?"+g);
+		$("#dove").show();		
+	}
+		
+	function altezze(){
+		var p = window.innerHeight;
+//		if ( p > 600 ){
+			document.getElementById("interno").style.height = (p - 100) + "px";
+			document.getElementById("interno").style.marginTop = 40 + "px";
+
+			document.getElementById("dove_int").style.height = (p - 100) + "px";
+			document.getElementById("dove_int").style.marginTop = 40 + "px";
+//		}else{
+//		}
+	}
+
+	function vai_a(a){
+		document.location.href = a;
+	}
+
+	function mostra_pan(k){
+
+		if (k == '@'){
+			var n = '1';   
+			if (document.getElementById("pan_0" + n)){ document.getElementById("pan_0" + n).style.display = "none"; }
+		}else{
+
+		var y;
+		y = document.getElementById("pan_" + k ).style.display;
+
+		if (document.getElementById("pan_" + k)){ document.getElementById("pan_" + k).style.display = "none"; }
+
+		if (y != "block"){
+			if (document.getElementById("pan_" + k )) { document.getElementById("pan_" + k ).style.display = "block";}
+		}
+		}
+	}
+
+	function mostra(k){
+
+		var y;
+		if (k > '@'){
+			y = document.getElementById("mese_" + k ).style.display;
+		}else{
+			y="none";
+		}
+
+		if (document.getElementById("mese_A")){ document.getElementById("mese_A").style.display = "none"; }
+		if (document.getElementById("mese_B")){ document.getElementById("mese_B").style.display = "none"; }
+		if (document.getElementById("mese_C")){ document.getElementById("mese_C").style.display = "none"; }
+		if (document.getElementById("mese_D")){ document.getElementById("mese_D").style.display = "none"; }
+		if (document.getElementById("mese_E")){ document.getElementById("mese_E").style.display = "none"; }
+		if (document.getElementById("mese_F")){ document.getElementById("mese_F").style.display = "none"; }
+		if (document.getElementById("mese_G")){ document.getElementById("mese_G").style.display = "none"; }
+		if (document.getElementById("mese_H")){ document.getElementById("mese_H").style.display = "none"; }
+		if (document.getElementById("mese_I")){ document.getElementById("mese_I").style.display = "none"; }
+		if (document.getElementById("mese_J")){ document.getElementById("mese_J").style.display = "none"; }
+		if (document.getElementById("mese_L")){ document.getElementById("mese_L").style.display = "none"; }
+		if (document.getElementById("mese_M")){ document.getElementById("mese_M").style.display = "none"; }
+		if (document.getElementById("mese_N")){ document.getElementById("mese_N").style.display = "none"; }
+		
+		if (y != "block"){
+			if (document.getElementById("mese_" + k )) { document.getElementById("mese_" + k ).style.display = "block";}
+		}
+	}
+	
+	function mostra_luk(k){
+
+		var y;
+		if (k > '@'){
+			y = document.getElementById("luk_" + k ).style.display;
+		}else{
+			y="none";
+		}
+
+		if (document.getElementById("luk_A")){ document.getElementById("luk_A").style.display = "none"; }
+		if (document.getElementById("luk_B")){ document.getElementById("luk_B").style.display = "none"; }
+		if (document.getElementById("luk_C")){ document.getElementById("luk_C").style.display = "none"; }
+		if (document.getElementById("luk_D")){ document.getElementById("luk_D").style.display = "none"; }
+		if (document.getElementById("luk_E")){ document.getElementById("luk_E").style.display = "none"; }
+		if (document.getElementById("luk_F")){ document.getElementById("luk_F").style.display = "none"; }
+		if (document.getElementById("luk_G")){ document.getElementById("luk_G").style.display = "none"; }
+		if (document.getElementById("luk_H")){ document.getElementById("luk_H").style.display = "none"; }
+		if (document.getElementById("luk_I")){ document.getElementById("luk_I").style.display = "none"; }
+		if (document.getElementById("luk_J")){ document.getElementById("luk_J").style.display = "none"; }
+		if (document.getElementById("luk_L")){ document.getElementById("luk_L").style.display = "none"; }
+		if (document.getElementById("luk_M")){ document.getElementById("luk_M").style.display = "none"; }
+		if (document.getElementById("luk_N")){ document.getElementById("luk_N").style.display = "none"; }
+		
+		if (y != "block"){
+			if (document.getElementById("luk_" + k )) { document.getElementById("luk_" + k ).style.display = "block";}
+		}
+	}
+	
+	function risul_mani(m){
+		var m;
+		document.f_ris.p_man.value = m;
+		document.f_ris.submit();
+	}
+	
+   //  end hide -->
+ </script>
+<style type="text/css">
+  <!--
+    A:LINK    {text-decoration : none; Color : WHITE}
+    A:VISITED {text-decoration : none; Color : WHITE}
+    A:HOVER {Color : #254D9E}    
+    
+	body{
+     background-color:#3769D0;
+     background-image:url("IMAGES/bg6.jpg");
+     background-repeat:no-repeat;
+     background-attachment:fixed;
+     margin:0px;
+     padding:0px;
+	}
+	
+	#contenitore{
+		width:810px;
+		min-height:1000px;
+		padding:0px;
+		margin-left:auto;
+		margin-right:auto;
+//		margin-top:5px;
+		margin-bottom:50px;
+	}
+
+    ul{
+    	padding-left:25px;
+    	max-width:570px;
+    }
+
+    li{
+    	max-width:570px;
+    }
+
+	.r_ann{
+		color:white;
+		font-family:calibri;
+		font-size:32px;
+		font-weight:bold;
+		font-style:italic;
+		text-shadow:4px 4px #808080;
+	}
+
+	h1{
+		margin:0px;
+		margin-right:10px;
+		font-family:verdana;
+		font-size:32px;
+		color:#3769D0;
+		font-weight:bold;
+		font-style:italic;
+	}
+	
+	
+	.r_ann_o{
+		color:white;
+		font-family:calibri;
+		font-size:32px;
+		font-weight:bold;
+		font-style:italic;
+		text-shadow:4px 4px #808080;
+		width:85px;
+		height:45px;
+		float:left;
+	}
+	
+	.lin{
+		width:630px;
+		height:1px;
+		background-color:#3769D0;
+	}
+
+	td.sin{
+		background-color:#3769D0;
+		text-align:center;
+		font-family:Verdana;
+		font-size:12pt;
+		font-style:italic;
+		font-weight:bold;
+		color:#AAC8FF;
+	}
+	
+	td.cls{
+		text-align:left;
+	}
+
+	tr.cal_new{
+		background-color:#85B1F5;
+		color:#000000;
+	}
+		
+	tr.cal_old{
+		background-color:#517CD7;
+		color:#AAD2FF;
+	}
+		
+	.riq_rac{
+		border:4px solid #85B1F5;
+		width:110px;
+		height:64px;
+		padding-top:3px;
+		background-color:#3769D0;
+		float:left;
+		margin-left:1px;
+		margin-right:9px;
+		color:white;
+		text-align:center;
+		font-family:Arial;
+		font-size:10px;
+	}
+
+	.riq_lnk{
+		width:73px;
+		height:53px;
+		border: solid 1px lightgray;
+		margin-bottom:5px;
+		padding:14px 0px 6px 0px;
+		display:block;
+	}
+	
+	.riq_lnk_ori{
+		width:73px;
+//		height:53px;
+		height:73px;
+		margin-bottom:5px;
+		margin-right:5px;
+//		padding:14px 0px 6px 0px;
+		padding:0px;
+		display:block;
+		font-family:arial;
+		font-size:11px;
+		border: solid 1px lightgray;
+		text-align:center;
+		float:left;
+	}
+	
+	.riq_out{
+		width:73px;
+		height:53px;
+		border: solid 1px lightgray;
+		margin-bottom:5px;
+		padding:14px 0px 6px 0px;
+		display:block;
+		font-family: Verdana;
+		font-size:12px;
+		text-align:center;
+		background-color:#517CD7;
+	}
+	
+	.riq_ovr{
+		width:73px;
+		height:53px;
+//		border: solid 1px #517CD7;
+		border: solid 1px #585858;
+		margin-bottom:5px;
+		padding:14px 0px 6px 0px;
+		display:block;
+		font-family: Verdana;
+		font-size:10px;
+		text-align:center;
+		background-color:#FFFF99;
+	}
+
+	.riq_ovr a:link{ color:darkgray; }
+	.riq_ovr a:visited{ color:darkgray; }
+	.riq_ovr a:hover{ color:#517CD7; }
+
+	.riq_out a:link{ color:white; }
+	.riq_out a:visited{ color:white; }
+
+	.riq_parti{
+		width:650px;
+		min-height:100px;
+		margin:0px 0px 50px 7px;
+		border:1px solid #517CD7;
+		border-radius:10px;
+		padding:10px;
+		font-family:Verdana;
+		font-size:14px;
+	}
+	
+	.img_ori{
+		height:68px;
+		border:0px;
+	}
+	
+	#articolo{
+		position:fixed;
+//		background-color:#AAC8FF;
+//		background-color:rgba(176,200,255,0.9);
+		background-color:rgba(55,105,208,0.8);
+		width:100%;
+		height:100%;
+		display:none;
+	}
+
+	.finestra{
+		position:fixed;
+//		background-color:#AAC8FF;
+//		background-color:rgba(176,200,255,0.9);
+		background-color:rgba(55,105,208,0.8);
+		width:100%;
+		height:100%;
+		display:none;
+	}
+
+	.tasto{
+		position:fixed;
+		width:78px;
+		height:58px;
+		padding-top:20px;
+		border:1px solid gray;
+		left:10px;
+		top:50px;
+		z-index:-1;
+		text-align:center;
+		font-family:arial;
+		font-weight:bold;
+		font-style:italic;
+		color:lightgray;
+	}
+	
+	.nome_mese{
+		width:650px;
+		height:26px;
+		font-family:arial;
+		font-size:20px;
+		color:white;
+		font-weight:bold;
+		background-color:#517CD7;
+		color:#AAD2FF;
+		margin-bottom:2px;
+	}
+
+	.clicca{
+		float:right;
+		font-size:12px;
+		font-weight:normal;
+		margin-right:10px;
+		margin-top:6px;
+	}	
+
+	.riq_cls{
+		float:left;
+		width:108px;
+		height:108px;
+		border:1px solid gray;
+		margin-right:8px;
+		color:#517CD7;
+		text-align:center;
+	}
+		
+	.riq_riep{
+		box-sizing:border-box;
+		width:110px;
+		height:110px;
+		padding:8px;
+		border:1px solid lightgray;
+//		color:#517CD7;
+		text-align:center;
+	}
+		
+  -->
+ </style>		
+ <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+ <script>
+	$(document).ready( function(){
+
+//		$.ajaxSetup({
+//		    'beforeSend' : function(xhr) {
+//		        xhr.overrideMimeType('text/html; charset=ISO-10656');
+//		        xhr.overrideMimeType('text/html; charset=UTF-8');
+//		    },
+//		});
+
+		$("#chiudi").click( function(){
+//			$("#corpo").css({"background-color":"white"});
+//			$("input.click").css({"background-color":"white"});
+//			$("input.click:hover").css({"background-color":"lightgreen"});
+			$("#art_p").load("art_unload.asp");
+			$("#articolo").hide();
+		} );
+
+		$("#dov_ch").click( function(){
+			$("#dove").hide();
+		} );
+
+	} );
+ </script>
+ <meta charset="ISO-10646">
+</head>
+
+<body>
+
+<!--
+<div class="tasto" style="" onClick="vai_a('/fondo/fondo.asp')">
+  acque<br>libere
+</div></a>
+
+  <div class="tasto" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+    <a href="/fondo/" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="18" border="0"><br>acque<br>
+     libere</a><br>
+  </div>
+
+-->
+
+<!-- ----------------------------------- Riquadri a scomparsa ----------------------------------- -->
+
+<div id="articolo" style="">
+  <div id="interno" style="position:relative;width:600px;height:100px;margin:auto;padding:10px;font-family:arial;font-size:13px;background-color:white;overflow-y:auto;">
+    <p id="art_p"></p>
+    <img border="0" src="IMAGES/no.png" style="position:absolute;top:5px;right:5px;width:20px;height:20px;" id="chiudi">
+  </div>
+</div>
+
+<div id="dove" class="finestra" style="">
+  <div id="dove_int" style="position:relative;width:600px;height:100px;margin:auto;padding:10px;font-family:arial;font-size:13px;background-color:white;overflow-y:auto;">
+    <p id="dov_p"></p>
+    <img border="0" src="IMAGES/no.png" style="position:absolute;top:5px;right:5px;width:20px;height:20px;" id="dov_ch">
+  </div>
+</div>
+
+
+<!-- ----------------------------------- Pagina principale ------------------------------------- -->
+
+<div id="contenitore">
+
+<table border="0" cellpadding="0" cellspacing="0" width="850">
+
+  <tr height="0">
+    <td width="130" bgcolor="#3769D0"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="5" bgcolor="#85B1F5"></td>
+    <td width="457" bgcolor="#85B1F5"></td>
+    <td width="140" bgcolor="#85B1F5"></td>
+    <td width="10" bgcolor="#85B1F5"></td>
+    <td width="85" bgcolor="#85B1F5"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="15" bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr height="50"><td colspan="11"></td></tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+      <img border="0" src="../images/50x5.gif" width="50" height="5"><br>
+      <a href="../index.asp"><img border="0" src="../images/logo05.gif" width="100"></a><br>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" colspan="2"><b><i><font face="Verdana" size="7" color="#517CD7">nuoto in vasca</font></i></b><font color="#AAC8FF" face="Verdana" size="1">&nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<a href="#Ca">regolamenti</a> | <a href="teba_g.asp"> tempi base</a> |
+      <a href="#Ca"> scadenze</a> | <a href="javascript:fdr();"> circ supermaster</a> |
+      <a href="#Ca"> fuori circuito</a> |  <a href="#uis"> uisp/csi</a> | 
+      <a href="#Dati">classifiche</a> | <a href="https://sport.eltra.net/nuoto/rec/">record</a>&nbsp;<br></font>
+    </td>
+    <td bgcolor="#85B1F5" valign="bottom" align="center"></td>
+    <td bgcolor="#85B1F5" valign="middle" align="center">
+      <div id="skd_div" class="r_ann" style="width:75px;height:75px;padding:0px;border:1px solid lightgray;text-align:center;">
+        <a href="SK/scheda.asp__SM25_001.html" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="70" height="15" border="0"><br>2025</a>
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  
+  <tr>
+    <td height="450" valign="top" class="sin"><font size="2">
+      &nbsp;<br>
+      <font size="1">by<br>
+      Giovanni Bozzolo<br>
+      <a href="mailto:giovanni.bozzolo@eltra.net">e-mail</a></font><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <font size="2"><a href="../FONDO/fondo.asp">acque libere</a></font><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <div style="margin-top:2px;"><font size="2">riepiloghi</font></div>
+      <div class="riq_riep" style="margin-left:10px;margin-top:6px;">
+        individuale<br>
+
+        <form method="POST" action="Scheda_indi.asp">
+          <input type="text" name="p_codi" value="codice" style="width:58px;text-align:center;">
+          <input type="submit" value=">" style="width:15px;text-align:center;padding-left:2px;">
+          <input type="hidden" name="p_anno" value="2027">
+        </form>
+        &nbsp;<br>
+        societ <br>
+
+        <form method="POST" action="https://www.nuotomaster.it/nuoto/RISINDI/SingElab02.asp">
+          <input type="text" name="p_codi" value="codice" style="width:58px;text-align:center;">
+          <input type="submit" value=">>>" style="width:15px;text-align:center;padding-left:2px;">
+          <input type="hidden" name="p_anno" value="2027">
+        </form>
+      </div>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" colspan="2" valign="top" align="left" style="font-family: Comic Sans MS; font-size: 10pt">
+      <ul>
+		<li><font size=3>Calendario : </font>(18/10) Inserite tutte le manifestazioni dotate di una documentazione completa.&nbsp;</li>
+<li><font size=3>Calendario : </font>(13/10) Caricato fino ai Campionati Reginali compresi. Per questi quando non è ancora definita la data è indicato provvisoriamente il giorno 1 febbraio&nbsp;</li>
+<li><font size=3>Calendario : </font>(11/09) Inizia la pubblicazione delle date dell'autunno. Mancano alcune manifestazioni che hanno elementi da confermare.&nbsp;</li>
+<li><font size=3>Consuntivi : </font>(31/07) Iniziamo la chiusura dell'anno 26/27 con alcuni consuntivi dell'attivita' svolta<a href="javascript:leggi('26_V010');"> leggi qui </a></li>
+<li><font size=3>| : </font>(31/07) -&nbsp;</li>
+<li><font size=3>Classifiche : </font>(07/07) Effettuate le elaborazioni finali&nbsp;</li>
+<li><font size=3>| : </font>(06/07) -&nbsp;</li>
+<li><font size=3>Campionati Riccione : </font>(18/06) Domani ultimo giorno di iscrizioni. Fate molta attenzione a due punti <a href="javascript:leggi('26_V009');"> importanti </a></li>
+<li><font size=3>Ironmaster i numeri : </font>(12/06) Hanno terminato il circuito 251 atleti. E altri 35 potrebbero completarlo ai Campionati IT. &nbsp;</li>
+<li><font size=3>Risultati : </font>(12/06) Completato il caricamento dei risultati ed elaborata la classifica di società&nbsp;</li>
+<li><font size=3>Classifiche : </font>(10/06) Mancano ancora i risultati di una manifestazione per fare una elaborazione complessiva. Proviamo ad aspettare.&nbsp;</li>
+
+      </ul>
+
+      <p align="right" style="margin-right:20px;"><font face="Verdana" size="1"><a href="javascript:media('commenti.asp');">commenti</a>&nbsp;&nbsp;
+        <a href="javascript:media('articoli.asp');">articoli</a>&nbsp;&nbsp; <a href="nw2-maf.asp">news precedenti</a><br>
+        </font>
+      </p>
+
+    </td>
+    <td bgcolor="#85B1F5" align="center" valign="top"></td>
+    <td bgcolor="#85B1F5" valign="bottom" style="font-family: Verdana; font-size: 8pt" align="center">
+
+<!--
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="storico/ClasRegioLom01.asp" style="display:block;height:73px;"><br> <br>
+        Lombardia<br>2019</a>
+      </div>
+-->
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:prossimi();" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>prossimi<br>
+        eventi</a><br>
+      </div>
+<!--
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="/sk/schedap.asp?SQ16_001" style="display:block;height:73px;"><br>i<br>
+        protagonisti<br>2016</a>
+      </div>
+-->
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="javascript:inside();" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>look<br>
+         inside</a><br>
+      </div>
+<!--
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="TopDisp01.asp" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>class<br>
+        TopStyle</a><br>
+      </div>
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="SocDisp01.asp" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>class<br>
+        societ </a><br>
+      </div>
+<!-- FF6666: rossiccio   CC6666:mattone chiaro   FFCCCC:mattone rossiccio  0066FF:blu brillante   -->
+<!--
+      <div>
+        <br>
+        <img border="0" src="../images/logo_tyr_piccolo.GIF" width="75" height="75" style="margin-bottom:5px;"><br>
+      </div>
+-->
+    </td>
+    <td bgcolor="#000080" valign="bottom" align="center"></td>
+    <td bgcolor="#5983D9" valign="bottom" align="center"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="10">
+      <div class="riq_lnk_ori" style="background-color:#0066FF;width:108px;margin-top:0px;margin-left:10px;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#0066FF')">
+        <a href="javascript:document.f_I.submit();" style="display:block;height:73px;">
+          <img src="IMAGES/50x5.gif" width="50" height="15" border="0"><br>
+          <span style="font-size:24px;">1 - 2 - 3</span><br>
+          ... podio !!
+         </a>
+      </div>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" colspan="3">
+      <div class="riq_lnk_ori" style="background-color:#0066FF;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#0066FF')">
+        <a href="time_grafo.asp.html" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>tempi base<br>
+         grafici</a><br>
+      </div>
+      <div class="riq_lnk_ori" style="background-color:#0066FF;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#0066FF')">
+        <a href="stat_circ_naz_new.asp" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>statistiche<br>
+         2026</a><br>
+      </div>
+      <div class="riq_lnk_ori" style="background-color:#3769D0" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="storico/iron-foto.asp" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>IRON<br>
+         le foto</a><br>
+      </div>
+      <div class="riq_lnk_ori" style="background-color:#0066FF;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#0066FF')">
+        <a href="StfMani01.asp?H" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>staffette<br>
+         invernali</a><br>
+      </div>
+<!--
+      <div class="riq_lnk_ori" style="background-color:#0066FF;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#0066FF')">
+        <a href="storico/max-gare.asp" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>chi fa pi <br>
+         GARE</a><br>
+      </div>
+-->
+      <div class="riq_lnk_ori" style="float:right;background-color:#0066FF;" onmouseover="lnk_sfnd(this,'#D3D3D3')" onmouseout="lnk_sfnd(this,'#0066FF')">
+        <a href="javascript:document.circ_indi.submit();" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>circuiti<br>
+        individuali</a><br>
+      </div>
+      <div style="clear:both;"></div>
+    </td>
+<!--
+    <td bgcolor="#85B1F5"></td>
+-->
+    <td bgcolor="#85B1F5" valign="bottom" style="font-family: Verdana; font-size: 8pt" align="center">
+      <div class="riq_lnk" style="padding:0px;height:73px;background-color:#3769D0;" onmouseover="lnk_sfnd(this,'#FFCCCC')" onmouseout="lnk_sfnd(this,'#3769D0')">
+        <a href="SocDisp01.asp" style="display:block;height:73px;"><img src="IMAGES/50x5.gif" width="50" height="23" border="0"><br>class<br>
+        societ </a><br>
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="150" valign="bottom" align="center" style="font-family: Verdana; font-size: 10pt; font-style: italic; font-weight: bold">
+
+      <div style="height:100px;width:105px;background-color:white;margin-bottom:2px;display:flex;justify-content:center;">
+        <a href="https://www.worldaquatics.com/competitions/4732/world-aquatics-masters-championships-singapore-2025" target="_blank"><img class="img_ori" src="../images/lg_singa.webp" style="height:105px;"></a>
+      </div>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="bottom" style="font-family: Verdana; font-size: 10pt">
+<!--
+      <div class="r_ann_o" style="margin-left:3px;"><a href="http://nuoto.info/NUOTO/sk/scheda.asp?SM11_001">2011</a></div>
+-->
+      <div class="r_ann_o" style="margin-left:3px;"><a href="https://nuoto.info/NUOTO/sk/scheda.asp?SM12_001">2012</a></div>
+      <div class="r_ann_o"><a href="https://nuoto.info/NUOTO/sk/scheda.asp?SM13_001">2013</a></div>
+      <div class="r_ann_o"><a href="SK/scheda.asp__SM14_001.html">2014</a></div>
+      <div class="r_ann_o" style=""><a href="SK/scheda.asp__SM15_001.html">2015</a></div>
+      <div class="r_ann_o" style="width:70px;"><a href="SK/scheda.asp__SM16_001.html">2016</a></div>
+      <div style="clear:both;"></div>
+
+      &nbsp;<br>
+<!--
+      <a href="http://www.fina.org" target="_blank"><img class="img_ori" src="../images/LG_fina.png" style="margin-right:5px;"></a>
+      <a href="http://www.kazan2015.com/" target="_blank"><img  class="img_ori" src="../images/lg_kazan_75.JPG" style="margin-right:5px;"></a>
+      <a href="http://euroaquatics2016.london/" target="_blank"><img class="img_ori" src="IMAGES/Lg_London_2016.jpg" style="margin-right:5px;"></a>
+      <a href="http://www.fina-budapest2017.com/" target="_blank"><img class="img_ori" src="../images/LG_Budapest_2017.JPG" style="margin-right:4px;"></a>
+      <a href="" target="_blank"><img class="img_ori" src="../images/LG_Budapest_2020.JPG" style="margin-right:2px;"></a>
+      <a href="" target="_blank"><img class="img_ori" src="../images/LG_kyushu_2023.JPG" style="margin-right:2px;"></a>
+      <a href="https://www.worldaquatics.com/competitions/3328/world-aquatics-masters-championships-doha-2024/results?disciplines=" target="_blank"><img class="img_ori" src="../images/lg_doha.webp" style="height:68px;"></a>
+-->
+      <a href="https://www.worldaquatics.com/masters/latest" target="_blank"><img class="img_ori" src="../images/LG_WAquat.jpg" style="margin-right:2px;"></a>
+      <a href="https://www.len.eu/sports/masters/" target="_blank"><img class="img_ori" src="../images/LG_EAquat.jpg" style="margin-right:2px;"></a>
+      <a href="https://www.federnuoto.it/home/master.html" target="_blank">
+      <div style="float:right;border:1px solid white;width:74px;height:66px;margin-bottom:2px;background-color:white;">
+        <img src="../images/logo_fin.gif" style="height:25px;margin-top:19px;margin-left:8px;">
+      </div>
+      </a>
+    </td>
+    <td bgcolor="#85B1F5" colspan="3" align="right" valign="bottom">
+      <img border="0" src="images/MAF-31.jpg"  style="margin-right:5px;">
+      
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td height="45" valign="top" class="sin">&nbsp;</td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5" colspan="5"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+</table>
+
+
+<table border="0" cellpadding="0" cellspacing="0" width="850">
+
+  <tr>
+    <td width="130" bgcolor="#3769D0" height="0"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="5" bgcolor="#85B1F5"></td>
+    <td width="692" bgcolor="#85B1F5"></td>
+    <td width="2" bgcolor="#000080"></td>
+    <td width="2" bgcolor="#5983D9"></td>
+    <td width="15" bgcolor="#3769D0"></td>
+  </tr>
+<!-- -------------------------------- Prossimi eventi ----------------------------------------------- -->
+  <tr>
+    <td height="300" valign="top" align="center" class="sin" style="font-size:8pt;">
+      <a id="aprox" name="prox">&nbsp;<br>
+      <font size="4">calendario</font></a><br>
+      &nbsp;<br>
+      <i><b><a href="javascript:window.scrollTo(0,0)">inizio pagina</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+<!--
+      <div class="riq_out" onmouseover="javascript:this.className='riq_ovr';" onmouseout="javascript:this.className='riq_out';" style="margin-left:30px;">
+-->
+      <div class="riq_out" style="margin-left:30px;">
+        <a href="javascript:find_gara('800SL');">800 SL</a><br>
+        <a href="javascript:find_gara('1500SL');">1500 SL</a><br>
+        <a href="javascript:find_gara('400MI');">400 MI</a><br>
+      </div>
+      &nbsp;<br>
+      &nbsp;<br>
+      <a href="javascript:sk_mani('A26B');">. .</a><br>
+      &nbsp;<br>
+      <font size="4">scadenze</font><br>
+      &nbsp;<br>
+      <font size="1">
+      <div style="font-style:normal;font-weight:normal;">
+	04/12&nbsp;&nbsp;Roma<br>05/12&nbsp;&nbsp;Rovigo<br>06/12&nbsp;&nbsp;Modugno<br>07/12&nbsp;&nbsp;Livorno<br>08/12&nbsp;&nbsp;Roma<br>10/12&nbsp;&nbsp;Milano<br>14/12&nbsp;&nbsp;Cagliari<br>29/12&nbsp;&nbsp;Trento<br>&nbsp;<br>02/01&nbsp;&nbsp;Monastier<br>03/01&nbsp;&nbsp;Bari<br>03/01&nbsp;&nbsp;Larciano<br>04/01&nbsp;&nbsp;Cervia<br>04/01&nbsp;&nbsp;Lodi<br>10/01&nbsp;&nbsp;Mantova<br>10/01&nbsp;&nbsp;Ancona<br>12/01&nbsp;&nbsp;Cordenons<br>12/01&nbsp;&nbsp;Roma<br>15/01&nbsp;&nbsp;Cagliari<br>17/01&nbsp;&nbsp;Maranello<br>18/01&nbsp;&nbsp;Novara<br>19/01&nbsp;&nbsp;Colle Val d`Elsa<br>19/01&nbsp;&nbsp;Chiavari<br>19/01&nbsp;&nbsp;Portici<br>20/01&nbsp;&nbsp;Pomezia<br>25/01&nbsp;&nbsp;Brescia<br>26/01&nbsp;&nbsp;Catania<br>&nbsp;<br>01/02&nbsp;&nbsp;Genova<br>15/02&nbsp;&nbsp;Sedi diverse<br>20/02&nbsp;&nbsp;Torino<br>27/02&nbsp;&nbsp;Verona<br>28/02&nbsp;&nbsp;Sondrio<br>28/02&nbsp;&nbsp;L`Aquila<br>28/02&nbsp;&nbsp;Genova<br>&nbsp;<br>01/03&nbsp;&nbsp;Certaldo<br>08/03&nbsp;&nbsp;Ostia<br>08/03&nbsp;&nbsp;Livorno<br>13/03&nbsp;&nbsp;Padova<br>14/03&nbsp;&nbsp;Fano<br>14/03&nbsp;&nbsp;Genova Pra<br>15/03&nbsp;&nbsp;Brescia<br>16/03&nbsp;&nbsp;Bologna<br>17/03&nbsp;&nbsp;Bolzano<br>27/03&nbsp;&nbsp;Roma<br>29/03&nbsp;&nbsp;Trento<br>30/03&nbsp;&nbsp;Roma<br>30/03&nbsp;&nbsp;Napoli<br>&nbsp;<br>01/04&nbsp;&nbsp;Sassuolo<br>03/04&nbsp;&nbsp;Spresiano<br>04/04&nbsp;&nbsp;Bari<br>05/04&nbsp;&nbsp;Lodi<br>05/04&nbsp;&nbsp;Tradate<br>09/04&nbsp;&nbsp;Cagliari<br>13/04&nbsp;&nbsp;Empoli<br>13/04&nbsp;&nbsp;Palermo<br>18/04&nbsp;&nbsp;Lignano S.<br>20/04&nbsp;&nbsp;Benevento<br>24/04&nbsp;&nbsp;Montebelluna<br>30/04&nbsp;&nbsp;Lodi<br>&nbsp;<br>02/05&nbsp;&nbsp;Roma<br>03/05&nbsp;&nbsp;San Marino<br>03/05&nbsp;&nbsp;Genova<br>05/05&nbsp;&nbsp;Lucca<br>05/05&nbsp;&nbsp;Trapani<br>09/05&nbsp;&nbsp;Putignano<br>12/05&nbsp;&nbsp;Cremona<br>12/05&nbsp;&nbsp;Torino<br>14/05&nbsp;&nbsp;Cagliari<br>15/05&nbsp;&nbsp;Caldiero<br>18/05&nbsp;&nbsp;Napoli<br>19/05&nbsp;&nbsp;Roma<br>22/05&nbsp;&nbsp;Treviso<br>23/05&nbsp;&nbsp;Noci<br>25/05&nbsp;&nbsp;Gorizia<br>25/05&nbsp;&nbsp;Rovereto<br>26/05&nbsp;&nbsp;Pontedera<br>30/05&nbsp;&nbsp;Bari<br>31/05&nbsp;&nbsp;Chianciano<br>31/05&nbsp;&nbsp;Genova Albaro<br>31/05&nbsp;&nbsp;Citt? di Castello<br>31/05&nbsp;&nbsp;Lodi<br>&nbsp;<br>03/06&nbsp;&nbsp;Trapani<br>
+      </div>
+      </font>
+      <br> <br>
+      
+      </b></i>
+      
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top">
+      <h1 style="float:right;padding-right:10px;">prossimi eventi</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family: Verdana; font-size: 10pt; margin-bottom:30px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=270></td>
+          <td width=155></td>
+          <td width=5></td>
+          <td width=45></td>
+          <td width=70></td>
+        </tr>
+	<tr class=cal_old><td height=26 colspan=7>
+          <span class="nome_mese" style=""><br>&nbsp;novembre</span>
+</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08G.pdf" target="_blank">Coppa FIN Calabria - 1° tappa</a></td><td>Crotone</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b><a href="RISMANI\2027B08G.pdf">risu</a>&nbsp;</b></td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td><a href="CAL\2027B22G.pdf" target="_blank">Campionato Indoor</a></td><td>Noci</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>.&nbsp;</b></td></tr><tr height=16 class=cal_old><td>&nbsp;28</td><td>FIN</td><td><a href="CAL\2027B28C.pdf" target="_blank">28° Trofeo delle Dolomiti</a></td><td>Bolzano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>.&nbsp;</b></td></tr><tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td><a href="CAL\2027B29B.pdf" target="_blank">3° Memorial Il Piastra</a></td><td>Calenzano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b><a href="RISMANI\2027B29B.pdf">risu</a>&nbsp;</b></td></tr><tr class=cal_old><td height=26 colspan=7>
+          <span class="nome_mese" style=""><br>&nbsp;dicembre</span>
+</td></tr><tr height=16 class=cal_new><td>&nbsp;06-08</td><td>FIN</td><td>3° Campionato invernale Master</td><td>Napoli</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>.&nbsp;</b></td></tr>
+      </table>
+
+<!-- -------------------- calendario seguente ------------------------------------------------------------------- -->
+
+
+    <div style="width:600px;min-height:20px;padding:5px;font-family:Verdana;font-size:10pt;">
+      Manifestazioni successive circuito FIN: 107 - locandine pubblicate: 21
+    </div>
+
+      <a href="javascript:mostra('C');">
+      <div class="nome_mese" style="">
+        &nbsp;dicembre
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_C" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;12-13</td><td>FIN</td><td><a href="CAL\2027C12B.pdf" target="_blank">2° Master Christmas</a></td><td>Livorno</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;12-13</td><td>FIN</td><td><a href="CAL\2027C12C.pdf" target="_blank">1° Trofeo Master Fin Plus Ostia</a></td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;13</td><td>FIN</td><td><a href="CAL\2027C13B.pdf" target="_blank">4° Trofeo Christmas Swim</a></td><td>Modugno</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;13</td><td>FIN</td><td><a href="CAL\2027C13D.pdf" target="_blank">2° Trofeo Citta` di Rovigo</a></td><td>Rovigo</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;19</td><td>FIN</td><td><a href="CAL\2027C19B.pdf" target="_blank">Buon Natale Master</a></td><td>Cagliari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;19-20</td><td>FIN</td><td><a href="CAL\2027C19C.pdf" target="_blank">Swimmicup Merry X-Master Ed.2026</a></td><td>Milano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;20</td><td>FIN</td><td><a href="CAL\2027C20B.pdf" target="_blank">18° Memorial Brunelleschi</a></td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      <a href="javascript:mostra('D');">
+      <div class="nome_mese" style="">
+        &nbsp;gennaio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_D" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;06</td><td>FIN</td><td><a href="CAL\2027D06B.pdf" target="_blank">Meeting della Befana RNT</a></td><td>Trento</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;09-10</td><td>FIN</td><td><a href="CAL\2027D09B.pdf" target="_blank">25° Trofeo Citta`di Ravenna</a></td><td>Cervia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;09-10</td><td>FIN</td><td><a href="CAL\2027D09C.pdf" target="_blank">10° Trofeo Casa di Caccia</a></td><td>Monastier</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;10</td><td>FIN</td><td>1° Trofeo New Year Swim</td><td>Bari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D10B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;10</td><td>FIN</td><td><a href="CAL\2027D10C.pdf" target="_blank">2° Meeting Valdinievole</a></td><td>Larciano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;16-17</td><td>FIN</td><td><a href="CAL\2027D16B.pdf" target="_blank">3° Trofeo Citta` di Mantova</a></td><td>Mantova</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;17</td><td>FIN</td><td><a href="CAL\2027D17B.pdf" target="_blank">5° Trofeo Citta` di Cordenons</a></td><td>Cordenons</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;17</td><td>FIN</td><td>Meeting del  Conero</td><td>Ancona</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D17C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;17</td><td>FIN</td><td><a href="CAL\2027D17D.pdf" target="_blank">30° Trofeo Forum Sprint</a></td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;23-24</td><td>FIN</td><td><a href="CAL\2027D23B.pdf" target="_blank">17° Trofeo Buonconvento</a></td><td>Colle Val d`Elsa</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027D24C.pdf" target="_blank">13° Trofeo Novara e` Master</a></td><td>Novara</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027D24D.pdf" target="_blank">2° Trofeo Citta` di Maranello</a></td><td>Maranello</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027D24E.pdf" target="_blank">11° Trofeo Sprint di Chiavari </a></td><td>Chiavari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td>7° Meeting AB Team</td><td>Pomezia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D24F');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td>2° Winter Master</td><td>Cagliari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D24G');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td>15° Trofeo Citta`di Portici</td><td>Portici</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D24H');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24</td><td>FIN</td><td>2° Meeting Academy Amelia - Pedersoli</td><td>Amelia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D24L');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;30-20</td><td>FIN</td><td><a href="CAL\2027D30B.pdf" target="_blank">Regionali Lazio</a></td><td>sedi diverse</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;31</td><td>FIN</td><td>28° Trofeo Citta`di Brescia</td><td>Brescia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D31B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;31</td><td>FIN</td><td>21° Trofeo S. Agata</td><td>Catania</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('D31C');">prel</a>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      <a href="javascript:mostra('E');">
+      <div class="nome_mese" style="">
+        &nbsp;febbraio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_E" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Abruzzo</td><td>Avezzano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01A');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Basilicata</td><td>Potenza</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Friuli VG</td><td>Monfalcone</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01G');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Marche</td><td>Fabriano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01K');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Molise</td><td>-</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01L');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Puglia</td><td>Sedi diverse</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01N');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Sicilia</td><td>Catania</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01P');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Trentino - Alto Adige</td><td>Borgo Valsugana</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01R');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;01</td><td>FIN</td><td>Regionali Umbria</td><td>Amelia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E01S');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05-07</td><td>FIN</td><td>Regionali Veneto</td><td>Lignano Sabbiadoro</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E05B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;06-07</td><td>FIN</td><td>Regionali Piemonte</td><td>Torino</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E06B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;06-14</td><td>FIN</td><td>Regionali Lombardia</td><td>Lodi</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E06B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;07</td><td>FIN</td><td>Regionali Calabria</td><td>Cosenza</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E07B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;07-21</td><td>FIN</td><td><a href="CAL\2027E07C.pdf" target="_blank">Regionali Toscana</a></td><td>Sedi diverse</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;07</td><td>FIN</td><td><a href="CAL\2027E07D.pdf" target="_blank">Regionali Liguria</a></td><td>Genova</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;20-21</td><td>FIN</td><td>Regionali Sardegna</td><td>Cagliari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E20B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;21</td><td>FIN</td><td>Regionali Campania</td><td>Napoli</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E21B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;28-14</td><td>FIN</td><td>Regionali Emilia e Romagna</td><td>Forli`</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E28B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;28</td><td>FIN</td><td>28° Trofeo Master DDS</td><td>Lodi</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('E28F');">prel</a>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      <a href="javascript:mostra('F');">
+      <div class="nome_mese" style="">
+        &nbsp;marzo
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_F" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;06</td><td>FIN</td><td>20° Meeting SNEF</td><td>Sondrio</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F06B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;06-07</td><td>FIN</td><td>4° Swim in love Verona</td><td>Verona</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F06C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;06-07</td><td>FIN</td><td>1° Trofeo Sisport Master</td><td>Torino</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F06D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;07</td><td>FIN</td><td>23° Trofeo Immota Manet</td><td>L`Aquila</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F07B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;07</td><td>FIN</td><td>12° Meeting Amici del Nuoto</td><td>Certaldo</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F07C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;07</td><td>FIN</td><td>3° Memorial Remo Argeri</td><td>Genova</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F07D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;13-14</td><td>FIN</td><td>1° Trofeo King Caltagirone</td><td>Caltagirone</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F13B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;14</td><td>FIN</td><td>3° Trofeo Master Insubrika</td><td>Sesto Calende</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F14B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;14</td><td>FIN</td><td>4° Meeting Albatros SC</td><td>Massafra</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F14C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;14</td><td>FIN</td><td>5° Memorial Bud Spencer</td><td>Ostia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F14D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;14</td><td>FIN</td><td>3° X-race Bauzanum</td><td>Bolzano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F14F');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;20-21</td><td>FIN</td><td>4° Trofeo Citta` della fortuna</td><td>Fano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F20B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;20</td><td>FIN</td><td>Sardegna Nuota 2027</td><td>Cagliari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F20C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;21</td><td>FIN</td><td>26° Trofeo Nuovo Nuoto</td><td>Bologna</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F21B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;21</td><td>FIN</td><td>12° Trofeo Leonessa d`Italia</td><td>Brescia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F21C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;21</td><td>FIN</td><td>11° Memorial Max Zuin</td><td>Padova</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F21D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;21</td><td>FIN</td><td>13° trofeo Nuoto Ponente</td><td>Genova Pra</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F21E');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;21</td><td>FIN</td><td>27° Meeting Citta` di Livorno</td><td>Livorno</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('F21G');">prel</a>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      <a href="javascript:mostra('G');">
+      <div class="nome_mese" style="">
+        &nbsp;aprile
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_G" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;04</td><td>FIN</td><td>18° Trofeo Nantes Ostiensis</td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G04B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;04</td><td>FIN</td><td>15° Trofeo Buonconsiglio</td><td>Trento</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G04C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;10-11</td><td>FIN</td><td>2° Trofeo Master Fin Plus Ssd</td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G10B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;11</td><td>FIN</td><td>8° Trofeo Citta` di Sassuolo</td><td>Sassuolo</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G11B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;11</td><td>FIN</td><td>15° Trofeo Paolo Pinto</td><td>Bari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G11C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;11</td><td>FIN</td><td>14° Trofeo Citta`di Pavia</td><td>Lodi</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G11D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;11</td><td>FIN</td><td>11° Trofeo Le Bandie</td><td>Spresiano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G11E');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;11</td><td>FIN</td><td>3° Trofeo Cultura dello Sport</td><td>Napoli</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G11F');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;18</td><td>FIN</td><td>4° Trofeo MioClub</td><td>Tradate</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G18B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;18</td><td>FIN</td><td>2° Trofeo NCF Master Swim</td><td>Empoli</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G18C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;18</td><td>FIN</td><td>11° trofeo Master Nuoto</td><td>Palermo</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G18D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;18</td><td>FIN</td><td>Meeting Primavera</td><td>Cagliari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G18E');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;24-25</td><td>FIN</td><td>12° Trofeo AquAniene</td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G24B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;25</td><td>FIN</td><td>Swim & Fun Indoor Compet</td><td>Lignano S.</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G25B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;25</td><td>FIN</td><td>5° Trofeo Citta` di Benevento</td><td>Benevento</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('G25C');">prel</a>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      <a href="javascript:mostra('H');">
+      <div class="nome_mese" style="">
+        &nbsp;maggio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_H" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;01-02</td><td>FIN</td><td>3° Trofeo Master Montebelluna</td><td>Montebelluna</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H01B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;08-09</td><td>FIN</td><td>20° Trofeo San Marino</td><td>San Marino</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H08B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;09</td><td>FIN</td><td>13° Trofeo My Sport</td><td>Genova</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H09B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;09</td><td>FIN</td><td>6° trofeo Alessandro Natali</td><td>Lucca</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H09C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;09</td><td>FIN</td><td>11° Trofeo Nota chi Nuota </td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H09D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;09</td><td>FIN</td><td>34° Trofeo Nord Padania Nuoto</td><td>Lodi</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H09E');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;15-16</td><td>FIN</td><td>13° Trofeo Baldesio</td><td>Cremona</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H15B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;16</td><td>FIN</td><td>2° Trofeo Piskeo Master</td><td>Trapani</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H16B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;16</td><td>FIN</td><td>2° Trofeo Nadir Nuoto Master</td><td>Putignano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H16C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;22-23</td><td>FIN</td><td>Manifestazione Estiva Piemonte</td><td>Torino</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H22B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;22</td><td>FIN</td><td>35° Trofeo Terme di Giunone</td><td>Caldiero</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H22C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;22-23</td><td>FIN</td><td>1° Trofeo FIN Marche Open</td><td>Pesaro</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H22D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;23</td><td>FIN</td><td>3° Memorial Irene e Laura</td><td>Piacenza</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H23B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;23</td><td>FIN</td><td>Prova estiva</td><td>Cagliari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H23C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;23</td><td>FIN</td><td>18° Trofeo Il Gabbiano Napoli</td><td>Napoli</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H23D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;28</td><td>FIN</td><td>37° Trofeo dell`Est</td><td>Gorizia</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H28B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;28-29</td><td>FIN</td><td>27° Memorial Bettiol</td><td>Treviso</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H28C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;29</td><td>FIN</td><td>24° Meeting della Valdera</td><td>Pontedera</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H29B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;29-30</td><td>FIN</td><td>25° Meeting Flaminio SC</td><td>Roma</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H29C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;30</td><td>FIN</td><td>9° Trofeo Otre`</td><td>Noci</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('H30B');">prel</a>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      <a href="javascript:mostra('I');">
+      <div class="nome_mese" style="">
+        &nbsp;giugno
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="mese_I" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="650" style="font-family:Verdana;font-size:10pt;margin-bottom:5px;">
+        <tr>
+          <td width=55></td>
+          <td width=50></td>
+          <td width=290></td>
+          <td width=165></td>
+          <td width=5></td>
+          <td width=10></td>
+          <td width=75></td>
+        </tr>
+	<tr height=16 class=cal_new><td>&nbsp;05</td><td>FIN</td><td>5° Trofeo Master Chanciano</td><td>Chianciano</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05B');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05</td><td>FIN</td><td>6° Coppa Sergio Gennari</td><td>Genova Albaro</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05C');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05</td><td>FIN</td><td>Drepanum : Trofeo dei Pali</td><td>Trapani</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05D');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05-06</td><td>FIN</td><td>15° Trofeo estivo Puglia</td><td>Bari</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05E');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05-06</td><td>FIN</td><td>38° Trofeo Galluzzi</td><td>Citt? di Castello</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05F');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05-06</td><td>FIN</td><td>11° Trofeo del Barbarossa</td><td>Lodi</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05G');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;05-06</td><td>FIN</td><td>10° Trofeo Donato Paradiso</td><td>Scanzano Jonico</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I05H');">prel</a>&nbsp;</b></td></tr><tr height=16 class=cal_new><td>&nbsp;06</td><td>FIN</td><td>1° Trofeo 2001 Team Rovereto Master</td><td>Rovereto</td><td></td><td align=right></td><td align=right style="color:#5983D9;"><b></b><a href="javascript:sk_mani('I06B');">prel</a>&nbsp;</b></td></tr>
+
+      </table>
+      
+      </div>
+
+      </div>
+
+<!-- -------------------- Circuiti e classifiche fin ------------------------------------------------------------------- -->
+
+      <h1 style="float:right;padding-right:10px;"><a name="cfin">classifiche & circuiti fin&nbsp;</a></h1>
+      <div style="clear:both"></div>
+
+      <div class="riq_parti" style="">
+        <div style="width:220px;float:left;">
+          <a href="STORICO/2020_Class_Soce.html">2020 Societ </a><br>
+          <a href="STORICO/2020_Supermaster.html">2020 Supermaster</a><br>
+          <a href="STORICO/2020_Iron.html">2020 Ironmaster</a><br>
+          <a href="STORICO/2018_LOM_reg.pdf">2020 Lombardia</a><br>
+          <a href="STORICO/2020_NO_reg.pdf">2020 Circ. NordOvest</a><br>
+        </div>
+        <div style="width:220px;float:left;">
+          <a href="STORICO/2022_Class_Soce.html">2022 Societ </a><br>
+          <a href="STORICO/2022_Supermaster.html">2022 Supermaster</a><br>
+          <a href="STORICO/2022_Iron.html">2022 Ironmaster</a><br>
+          <a href="STORICO/2023_Class_Soce.html">2023 Societ </a><br>
+          <a href="STORICO/2023_Supermaster.html">2023 Supermaster</a><br>
+          <a href="STORICO/2023_Iron.html">2023 Ironmaster</a><br>
+        </div>
+        <div style="width:200px;float:left;">
+          <a href="STORICO/2024_Class_Soce.html">2024 Societ </a><br>
+          <a href="STORICO/2025_Class_Soce.html">2025 Societ </a><br>
+          <a href="STORICO/2025_Supermaster.html">2025 Supermaster</a><br>
+          <a href="STORICO/2025_Iron.html">2025 Ironmaster</a><br>
+          <a href="STORICO/2026_Class_Soce 2.html">2026 Societa'</a><br>
+          <a href="STORICO/2026_Supermaster.html">2026 Supermaster</a><br>
+          <a href="STORICO/2026_Iron.html">2026 Ironmaster</a><br>
+<!--          
+          <a href="STORICO/2018_LOM_reg.pdf">2020 Lombardia</a><br>
+          <a href="STORICO/2020_NO_reg.pdf">2020 Circ. NordOvest</a><br> <br>
+-->          
+        </div>
+        <div style="clear:both;margin-bottom:20px;"></div>
+
+        <a href="javascript:mostra_pan('01');">
+        <div class="nome_mese" style="">
+          &nbsp;anni precedenti
+          <span class="clicca">apri / chiudi</span>
+          <div style="clear:both;"></div>
+        </div>
+        </a>
+        <div id="pan_01" style="min-height:10px;">
+          <div style="width:200px;float:left;">
+            <a href="STORICO/2016_Class_Soce.html">2016 Classifica Societ </a><br>
+            <a href="STORICO/2016_Ironmaster.html">2016 Ironmaster</a><br>
+            <a href="STORICO/2016_Dati_Statistici.html">2016 Statistiche</a><br>
+            <a href="STORICO/2016_TopStyle.html">2016 Top Style</a><br> <br> <br>
+            <a href="storico/2017_FIN_LOM.pdf">2017 Lombardia</a><br>
+            <a href="STORICO/2017_Class_Soce.html">2017 Classifica Societ </a><br>
+            <a href="STORICO/2017_Ironmaster.html">2017 Ironmaster</a><br>
+            <a href="STORICO/2017_Dati_Statistici.html">2017 Statistiche</a><br>
+            <a href="STORICO/2017_TopStyle.html">2017 Top Style</a><br> <br> <br>
+          </div>
+          <div style="width:200px;float:left;">
+            <a href="STORICO/2018_Class_Soce.html">2018 Classifica Societ </a><br>
+            <a href="STORICO/2018_Ironmaster.html">2018 Ironmaster</a><br>
+            <a href="STORICO/2018_Dati_Statistici.html">2018 Statistiche</a><br>
+            &nbsp;<br>
+            <a href="STORICO/2018_LOM_reg.pdf">2018 Lombardia</a><br>
+            <a href="STORICO/2018_CAM_reg.pdf">2018 Campania</a><br>
+            <a href="STORICO/2018_EMI_reg.pdf">2018 Emilia</a><br>
+            <a href="STORICO/2018_TOS_reg.pdf">2018 Toscana</a><br>
+            <a href="">2018 Veneto</a><br> <br>
+            <a href="STORICO/2018_NO_reg.pdf">2018 Circ. NordOvest</a><br> <br>
+          </div>
+          <div style="width:200px;float:left;">
+            <a href="STORICO/2019_SocDisp.asp">2019 Societ </a><br>
+            <a href="STORICO/2019_Iron.html">2019 Iron</a><br>
+            <a href="STORICO/2019_Supermaster.html">2019 Supermaster</a><br>
+            <a href="STORICO/2019_Class_LOM.html">2019 Lombardia</a><br>
+            <a href="STORICO/2019_EMI_reg.pdf">2019 Emilia</a><br>
+            <a href="STORICO/2018_LOM_reg.pdf">2019 Lombardia</a><br>
+            <a href="STORICO/2019_NO_reg.pdf">2019 Circ. NordOvest</a><br>
+          </div>
+          <div style="clear:both"></div>
+        </div>
+
+      </div>
+
+<!-- -------------------- look inside a scomparsa ------------------------------------------------------------------- -->
+
+      <h1 style="float:right;padding-right:10px;"><a id="astat" name="stat">&nbsp;</a> look inside</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+
+
+      <a href="javascript:mostra_luk('I');">
+      <div class="nome_mese" style="">
+        &nbsp;giugno
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_I" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;06</td><td>FIN</td><td>1° Trofeo 2001 Team Rovereto Master</td><td>Rovereto</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05-06</td><td>FIN</td><td>15° Trofeo estivo Puglia</td><td>Bari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05-06</td><td>FIN</td><td>38° Trofeo Galluzzi</td><td>Citt? di Castello</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05-06</td><td>FIN</td><td>11° Trofeo del Barbarossa</td><td>Lodi</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05-06</td><td>FIN</td><td>10° Trofeo Donato Paradiso</td><td>Scanzano Jonico</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05</td><td>FIN</td><td>5° Trofeo Master Chanciano</td><td>Chianciano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05</td><td>FIN</td><td>6° Coppa Sergio Gennari</td><td>Genova Albaro</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05</td><td>FIN</td><td>Drepanum : Trofeo dei Pali</td><td>Trapani</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('H');">
+      <div class="nome_mese" style="">
+        &nbsp;maggio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_H" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;30</td><td>FIN</td><td>9° Trofeo Otre`</td><td>Noci</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;29-30</td><td>FIN</td><td>25° Meeting Flaminio SC</td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td>24° Meeting della Valdera</td><td>Pontedera</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;28-29</td><td>FIN</td><td>27° Memorial Bettiol</td><td>Treviso</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;28</td><td>FIN</td><td>37° Trofeo dell`Est</td><td>Gorizia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;23</td><td>FIN</td><td>3° Memorial Irene e Laura</td><td>Piacenza</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;23</td><td>FIN</td><td>Prova estiva</td><td>Cagliari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;23</td><td>FIN</td><td>18° Trofeo Il Gabbiano Napoli</td><td>Napoli</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22-23</td><td>FIN</td><td>Manifestazione Estiva Piemonte</td><td>Torino</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22-23</td><td>FIN</td><td>1° Trofeo FIN Marche Open</td><td>Pesaro</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td>35° Trofeo Terme di Giunone</td><td>Caldiero</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;16</td><td>FIN</td><td>2° Trofeo Piskeo Master</td><td>Trapani</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;16</td><td>FIN</td><td>2° Trofeo Nadir Nuoto Master</td><td>Putignano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;15-16</td><td>FIN</td><td>13° Trofeo Baldesio</td><td>Cremona</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;09</td><td>FIN</td><td>13° Trofeo My Sport</td><td>Genova</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;09</td><td>FIN</td><td>6° trofeo Alessandro Natali</td><td>Lucca</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;09</td><td>FIN</td><td>11° Trofeo Nota chi Nuota </td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;09</td><td>FIN</td><td>34° Trofeo Nord Padania Nuoto</td><td>Lodi</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08-09</td><td>FIN</td><td>20° Trofeo San Marino</td><td>San Marino</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01-02</td><td>FIN</td><td>3° Trofeo Master Montebelluna</td><td>Montebelluna</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('G');">
+      <div class="nome_mese" style="">
+        &nbsp;aprile
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_G" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;25</td><td>FIN</td><td>Swim & Fun Indoor Compet</td><td>Lignano S.</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;25</td><td>FIN</td><td>5° Trofeo Citta` di Benevento</td><td>Benevento</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24-25</td><td>FIN</td><td>12° Trofeo AquAniene</td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;18</td><td>FIN</td><td>4° Trofeo MioClub</td><td>Tradate</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;18</td><td>FIN</td><td>2° Trofeo NCF Master Swim</td><td>Empoli</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;18</td><td>FIN</td><td>11° trofeo Master Nuoto</td><td>Palermo</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;18</td><td>FIN</td><td>Meeting Primavera</td><td>Cagliari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;11</td><td>FIN</td><td>8° Trofeo Citta` di Sassuolo</td><td>Sassuolo</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;11</td><td>FIN</td><td>15° Trofeo Paolo Pinto</td><td>Bari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;11</td><td>FIN</td><td>14° Trofeo Citta`di Pavia</td><td>Lodi</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;11</td><td>FIN</td><td>11° Trofeo Le Bandie</td><td>Spresiano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;11</td><td>FIN</td><td>3° Trofeo Cultura dello Sport</td><td>Napoli</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;10-11</td><td>FIN</td><td>2° Trofeo Master Fin Plus Ssd</td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;04</td><td>FIN</td><td>18° Trofeo Nantes Ostiensis</td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;04</td><td>FIN</td><td>15° Trofeo Buonconsiglio</td><td>Trento</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('F');">
+      <div class="nome_mese" style="">
+        &nbsp;marzo
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_F" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;21</td><td>FIN</td><td>26° Trofeo Nuovo Nuoto</td><td>Bologna</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;21</td><td>FIN</td><td>12° Trofeo Leonessa d`Italia</td><td>Brescia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;21</td><td>FIN</td><td>11° Memorial Max Zuin</td><td>Padova</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;21</td><td>FIN</td><td>13° trofeo Nuoto Ponente</td><td>Genova Pra</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;21</td><td>FIN</td><td>27° Meeting Citta` di Livorno</td><td>Livorno</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;20-21</td><td>FIN</td><td>4° Trofeo Citta` della fortuna</td><td>Fano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;20</td><td>FIN</td><td>Sardegna Nuota 2027</td><td>Cagliari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;14</td><td>FIN</td><td>3° Trofeo Master Insubrika</td><td>Sesto Calende</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;14</td><td>FIN</td><td>4° Meeting Albatros SC</td><td>Massafra</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;14</td><td>FIN</td><td>5° Memorial Bud Spencer</td><td>Ostia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;14</td><td>FIN</td><td>3° X-race Bauzanum</td><td>Bolzano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;13-14</td><td>FIN</td><td>1° Trofeo King Caltagirone</td><td>Caltagirone</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;07</td><td>FIN</td><td>23° Trofeo Immota Manet</td><td>L`Aquila</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;07</td><td>FIN</td><td>12° Meeting Amici del Nuoto</td><td>Certaldo</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;07</td><td>FIN</td><td>3° Memorial Remo Argeri</td><td>Genova</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06-07</td><td>FIN</td><td>4° Swim in love Verona</td><td>Verona</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06-07</td><td>FIN</td><td>1° Trofeo Sisport Master</td><td>Torino</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06</td><td>FIN</td><td>20° Meeting SNEF</td><td>Sondrio</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('E');">
+      <div class="nome_mese" style="">
+        &nbsp;febbraio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_E" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;28-14</td><td>FIN</td><td>Regionali Emilia e Romagna</td><td>Forli`</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;28</td><td>FIN</td><td>28° Trofeo Master DDS</td><td>Lodi</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;21</td><td>FIN</td><td>Regionali Campania</td><td>Napoli</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;20-21</td><td>FIN</td><td>Regionali Sardegna</td><td>Cagliari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;07-21</td><td>FIN</td><td><a href="CAL\2027E07C.pdf" target="_blank">Regionali Toscana</a></td><td>Sedi diverse</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;07</td><td>FIN</td><td>Regionali Calabria</td><td>Cosenza</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;07</td><td>FIN</td><td><a href="CAL\2027E07D.pdf" target="_blank">Regionali Liguria</a></td><td>Genova</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06-14</td><td>FIN</td><td>Regionali Lombardia</td><td>Lodi</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06-07</td><td>FIN</td><td>Regionali Piemonte</td><td>Torino</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;05-07</td><td>FIN</td><td>Regionali Veneto</td><td>Lignano Sabbiadoro</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Abruzzo</td><td>Avezzano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Basilicata</td><td>Potenza</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Friuli VG</td><td>Monfalcone</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Marche</td><td>Fabriano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Molise</td><td>-</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Puglia</td><td>Sedi diverse</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Sicilia</td><td>Catania</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Trentino - Alto Adige</td><td>Borgo Valsugana</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td>Regionali Umbria</td><td>Amelia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('D');">
+      <div class="nome_mese" style="">
+        &nbsp;gennaio
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_D" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;31</td><td>FIN</td><td>28° Trofeo Citta`di Brescia</td><td>Brescia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;31</td><td>FIN</td><td>21° Trofeo S. Agata</td><td>Catania</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;30-20</td><td>FIN</td><td><a href="CAL\2027D30B.pdf" target="_blank">Regionali Lazio</a></td><td>sedi diverse</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027D24C.pdf" target="_blank">13° Trofeo Novara e` Master</a></td><td>Novara</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027D24D.pdf" target="_blank">2° Trofeo Citta` di Maranello</a></td><td>Maranello</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027D24E.pdf" target="_blank">11° Trofeo Sprint di Chiavari </a></td><td>Chiavari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td>7° Meeting AB Team</td><td>Pomezia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td>2° Winter Master</td><td>Cagliari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td>15° Trofeo Citta`di Portici</td><td>Portici</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td>2° Meeting Academy Amelia - Pedersoli</td><td>Amelia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;23-24</td><td>FIN</td><td><a href="CAL\2027D23B.pdf" target="_blank">17° Trofeo Buonconvento</a></td><td>Colle Val d`Elsa</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;17</td><td>FIN</td><td><a href="CAL\2027D17B.pdf" target="_blank">5° Trofeo Citta` di Cordenons</a></td><td>Cordenons</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;17</td><td>FIN</td><td>Meeting del  Conero</td><td>Ancona</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;17</td><td>FIN</td><td><a href="CAL\2027D17D.pdf" target="_blank">30° Trofeo Forum Sprint</a></td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;16-17</td><td>FIN</td><td><a href="CAL\2027D16B.pdf" target="_blank">3° Trofeo Citta` di Mantova</a></td><td>Mantova</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;10</td><td>FIN</td><td>1° Trofeo New Year Swim</td><td>Bari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;10</td><td>FIN</td><td><a href="CAL\2027D10C.pdf" target="_blank">2° Meeting Valdinievole</a></td><td>Larciano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;09-10</td><td>FIN</td><td><a href="CAL\2027D09B.pdf" target="_blank">25° Trofeo Citta`di Ravenna</a></td><td>Cervia</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;09-10</td><td>FIN</td><td><a href="CAL\2027D09C.pdf" target="_blank">10° Trofeo Casa di Caccia</a></td><td>Monastier</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06</td><td>FIN</td><td><a href="CAL\2027D06B.pdf" target="_blank">Meeting della Befana RNT</a></td><td>Trento</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('C');">
+      <div class="nome_mese" style="">
+        &nbsp;dicembre
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_C" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;20</td><td>FIN</td><td><a href="CAL\2027C20B.pdf" target="_blank">18° Memorial Brunelleschi</a></td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;19-20</td><td>FIN</td><td><a href="CAL\2027C19C.pdf" target="_blank">Swimmicup Merry X-Master Ed.2026</a></td><td>Milano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;19</td><td>FIN</td><td><a href="CAL\2027C19B.pdf" target="_blank">Buon Natale Master</a></td><td>Cagliari</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;13</td><td>FIN</td><td><a href="CAL\2027C13B.pdf" target="_blank">4° Trofeo Christmas Swim</a></td><td>Modugno</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;13</td><td>FIN</td><td><a href="CAL\2027C13D.pdf" target="_blank">2° Trofeo Citta` di Rovigo</a></td><td>Rovigo</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;12-13</td><td>FIN</td><td><a href="CAL\2027C12B.pdf" target="_blank">2° Master Christmas</a></td><td>Livorno</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;12-13</td><td>FIN</td><td><a href="CAL\2027C12C.pdf" target="_blank">1° Trofeo Master Fin Plus Ostia</a></td><td>Roma</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;06-08</td><td>FIN</td><td>3° Campionato invernale Master</td><td>Napoli</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('B');">
+      <div class="nome_mese" style="">
+        &nbsp;novembre
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_B" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td><a href="CAL\2027B29B.pdf" target="_blank">3° Memorial Il Piastra</a></td><td>Calenzano</td><td></td><td align=right>.</td><td align=right><a href="RISMANI\2027B29B.pdf">ris.pdf</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td><a href="javascript:locandina(0);">3° Trofeo Citta` di Matera</a></td><td>Matera</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td><a href="CAL\2027B29D.pdf" target="_blank">32° Citta`di Rapallo</a></td><td>Rapallo</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B29D');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td><a href="CAL\2027B29E.pdf" target="_blank">9° Trofeo Roma nuoto Master</a></td><td>Tivoli</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B29E');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;29</td><td>FIN</td><td><a href="CAL\2027B29F.pdf" target="_blank">3° Trofeo Master TLN</a></td><td>Parabiago</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B29F');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;28-29</td><td>FIN</td><td><a href="CAL\2027B28B.pdf" target="_blank">22° Trofeo Citta`di Riccione</a></td><td>Riccione</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B28B');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;28</td><td>FIN</td><td><a href="CAL\2027B28C.pdf" target="_blank">28° Trofeo delle Dolomiti</a></td><td>Bolzano</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td><a href="CAL\2027B22B.pdf" target="_blank">14° Trofeo Coopernuoto</a></td><td>Carpi</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B22B');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td><a href="CAL\2027B22C.pdf" target="_blank">11° Trofeo Flegreo</a></td><td>Napoli</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B22C');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td><a href="CAL\2027B22E.pdf" target="_blank">9° Sardinia in Water</a></td><td>Cagliari</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B22E');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td><a href="CAL\2027B22F.pdf" target="_blank">7° Trofeo Gonzaga</a></td><td>Lodi</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B22F');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;22</td><td>FIN</td><td><a href="CAL\2027B22G.pdf" target="_blank">Campionato Indoor</a></td><td>Noci</td><td></td><td align=right>.</td><td align=right>.&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;21-22</td><td>FIN</td><td><a href="CAL\2027B21C.pdf" target="_blank">9° Trofeo Citta` di Belluno</a></td><td>Belluno</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B21C');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;15</td><td>FIN</td><td><a href="CAL\2027B15B.pdf" target="_blank">23° Trofeo De Akker Team</a></td><td>Bologna</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B15B');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08B.pdf" target="_blank">21° meeting della Solidarieta`</a></td><td>L`Aquila</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B08B');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08C.pdf" target="_blank">5° Trofeo Lalla Cecchi</a></td><td>Trieste</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B08C');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08D.pdf" target="_blank">31° Trofeo Citta` di Firenze</a></td><td>Firenze</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B08D');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08E.pdf" target="_blank">17° Trofeo Citta`di Saronno</a></td><td>Saronno</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B08E');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08F.pdf" target="_blank">2° Trofeo Nuoto Master Sporting</a></td><td>Palermo</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B08F');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;08</td><td>FIN</td><td><a href="CAL\2027B08G.pdf" target="_blank">Coppa FIN Calabria - 1° tappa</a></td><td>Crotone</td><td></td><td align=right>.</td><td align=right><a href="RISMANI\2027B08G.pdf">ris.pdf</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;01</td><td>FIN</td><td><a href="CAL\2027B01B.pdf" target="_blank">17° Memorial Calvino - 2° ed. Master</a></td><td>Napoli</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('B01B');">risu</a>&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      <a href="javascript:mostra_luk('A');">
+      <div class="nome_mese" style="">
+        &nbsp;ottobre
+        <span class="clicca">apri / chiudi</span>
+        <div style="clear:both;"></div>
+      </div>
+      </a>
+      <div id="luk_A" style="min-height:10px;">
+
+      <table border="0" cellspacing="0" cellpadding="0" width="610" style="font-family: Verdana; font-size: 10pt; margin-top:10px;margin-bottom:10px;">
+        <tr>
+          <td width=55></td>
+          <td width=35></td>
+          <td width=260></td>
+          <td width=135></td>
+          <td width=35></td>
+          <td width=20></td>
+          <td width=70></td>
+        </tr>
+<tr height=16 class=cal_old><td>&nbsp;31-08</td><td>FIN</td><td><a href="CAL\2027A31B.pdf" target="_blank">Distanze speciali Lazio</a></td><td>Anzio</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('A31B');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;25</td><td>FIN</td><td><a href="CAL\2027A25B.pdf" target="_blank">25° Trofeo Citta` di Verolanuova</a></td><td>Verolanuova</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('A25B');">risu</a>&nbsp;</td></tr><tr height=16 class=cal_old><td>&nbsp;24</td><td>FIN</td><td><a href="CAL\2027A24B.pdf" target="_blank">Distanze speciali Campania</a></td><td>Napoli</td><td></td><td align=right>.</td><td align=right><a href="javascript:risul_mani('A24B');">risu</a>&nbsp;</td></tr>
+      </table>
+
+      </div>
+
+      </div>
+      
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+<!-- -------------------- look inside completo ------------------------------------------------------------------- -->
+
+
+
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" class="sin" style="font-size:8pt;">
+      <a name="Ca">&nbsp;</a><br>
+      <i><b><font size="4">fuori circ</font></b></i><br>
+      &nbsp;<br>
+      <i><b><a href="javascript:window.scrollTo(0,0)">inizio pagina</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <div class=riq_rac style="float:none;margin:auto;margin-top:20px;font-style:normal;"> 
+        <font size="4"><b><a href="javascript:media('EU09.asp');">speciale<br>cadice 09</a></b></font><br>
+        19 settembre
+      </div> 
+
+      <div class=riq_rac style="float:none;margin:auto;margin-top:20px;font-style:normal;"> 
+        <font size="4"><b><a href="javascript:media('MON10.asp');">a<br>Goteborg</a></b></font><br>
+        con f.dibernardo
+      </div> 
+
+      <div class=riq_rac style="float:none;margin:auto;margin-top:20px;font-style:normal;"> 
+        <font size="4"><b><a href="https://www.nuoto.info/nuoto/t/L_2013_01.pdf" target="_blank">un<br>campione</a></b></font><br> per sempre
+      </div> 
+      </b></i> 
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Verdana; font-size: 10pt">
+      <h1 style="float:right;padding-right:10px;">fuori circuito 2027</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+
+	   <table border="0" cellspacing="0" cellpadding="0" width="610" bgcolor="#517CD7" style="font-family: Verdana; font-size: 10pt">
+	     <tr>
+	       <td width=55></td>
+	       <td width=40></td>
+	       <td width=20></td>
+	       <td width=270></td>
+	       <td width=155></td>
+	       <td width=10></td>
+	       <td width=60></td>
+	     </tr>
+		<tr><td height=32 colspan=7 bgcolor=#517CD7>&nbsp;<font size=4><b><a name="Ca10">ottobre</a></b></font></td></tr><td bgcolor=#517CD7><font color=#AAD2FF>&nbsp;31-01</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF>3° Trofeo Swim - Hallowen Edition</td><td bgcolor=#517CD7><font color=#AAD2FF>Lignano Sabbiadoro</td><td bgcolor=#517CD7></td><td bgcolor=#517CD7 align=right>.&nbsp;</td></tr><tr><td height=32 colspan=7 bgcolor=#517CD7>&nbsp;<font size=4><b><a name="Ca11">novembre</a></b></font></td></tr><td bgcolor=#517CD7><font color=#AAD2FF>&nbsp;15</td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF></td><td bgcolor=#517CD7><font color=#AAD2FF><a href="CAL\2027B150.pdf" target="_blank">15° Trofeo Master Aquarius</a></td><td bgcolor=#517CD7><font color=#AAD2FF>Canosa di Puglia</td><td bgcolor=#517CD7></td><td bgcolor=#517CD7 align=right>.&nbsp;</td></tr>
+      </table>
+
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+  
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" class="sin" style="font-size:8pt;">
+      <a name="uis">&nbsp;</a><br>
+      <i><b><font size="4">uisp</font></b></i><br>
+      &nbsp;<br>
+      <i><b><a href="javascript:window.scrollTo(0,0)">inizio pagina</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      </b></i>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Verdana; font-size: 10pt">
+      <h1 style="float:right;padding-right:10px;">uisp</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+        <div style="float:left;margin-right:70px;">
+         <a href="RISMANI/2014_IR_ASS.pdf" target="_blank">Iron 2014 ass</a><br>
+         <a href="RISMANI/2014_IR_IND.pdf" target="_blank">Iron 2014 ind</a><br>
+         <a href="/CAL/2013_UIS_EMI.pdf" target="_blank">EMI 2013</a><br>
+         <a href="CAL/2012_R_Uis.PDF" target="_blank">Unit  IT 2012</a><br>
+         <a href="CAL/Trofeo_UI.PDF" target="_blank">Unit  IT 2011</a><br>
+         <a href="CAL/2011_Coppa_Tos.pdf" target="_blank">Coppa TOS 2011</a><br>
+         <a href="RISMANI/CI09_10.PDF" target="_blank">Coppa IT 2010</a><br>
+        </div>
+        <div style="float:left;">
+         <a href="RISMANI/2016_UIS_REG_NAZ.pdf" target="_blank">Regolamento Naz 2016</a><br>
+         <a href="RISMANI/2016_UIS_IRON_CAM.pdf" target="_blank">Circ. Iron Campania 2016</a><br> <br>
+         <a href="RISMANI/2015_UIS_NAZ.pdf" target="_blank">Circ. Nazionale 2015</a><br>
+         <a href="RISMANI/2015_UIS_EMI.pdf" target="_blank">Circ. Emilia 2015</a><br>
+         <a href="RISMANI/2015_UIS_CAM.pdf" target="_blank">Circ. Iron 2015</a><br>
+        </div>
+        <div style="clear:both;">
+        </div>
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td bgcolor="#3769D0" height="80" valign="top" class="sin" style="font-size:8pt;">
+      &nbsp;<br>
+      <i><b><font size="4">csi</font></b></i><br>
+      &nbsp;<br>
+      <i><b><a href="javascript:window.scrollTo(0,0)">inizio pagina</a><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      </b></i>
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="top" style="font-family: Verdana; font-size: 10pt">
+      <h1 style="float:right;padding-right:10px;">csi</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+        <a href="CAL/2017_R_CSI.pdf" target="_blank">2017 Regolamento regionale</a><br>
+        <a href="CAL/2016_R_CSI.pdf" target="_blank">2016 Regolamento regionale</a><br>
+        <a href="CAL/2014_R_CSI.pdf" target="_blank">2014 Regolamento</a><br>
+        <a href="CAL/2013_R_CSI.pdf" target="_blank">2013 Regolamento</a><br>
+        <a href="CAL/2012_R_CSI.pdf" target="_blank">2012 Regolamento</a><br>
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+
+  <tr>
+    <td height="485" valign="top" class="sin">
+      &nbsp;<br>
+      <font size="4"><a name="Dati"><img border="0" src="../images/50x5.gif"></a><br>
+      risultati</font><br>
+      &nbsp;<br>
+      <font size="1"><a href="javascript:window.scrollTo(0,0)"> inizio pagina</a></font><br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      &nbsp;<br>
+      <font size="2"><a href="STORICO/Class_Soc_2014.html" target="_blank">societ <br>
+      2013-2014</a></font><br>
+      &nbsp;<br>
+      <img border="0" src="../images/image4.gif" style="margin-top:90px;margin-bottom:10px;">
+    </td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#85B1F5"></td>
+    <td bgcolor="#85B1F5" valign="middle" style="font-family: Verdana; font-size: 10pt">
+
+      <h1 style="float:right;padding-right:10px;">classifiche 2026-2027</h1>
+      <div style="clear:both"></div>
+      <div class="riq_parti" style="">
+
+        <div class="riq_cls">
+          categoria<br> <br>
+          <form method="POST" action="https://www.nuotomaster.it/nuoto/Risindi.asp">
+            <select size="1" name="p_cate">
+             <option value="M20">M20</option>
+             <option value="M25">M25</option>
+             <option value="M30">M30</option>
+             <option value="M35">M35</option>
+             <option value="M40">M40</option>
+             <option value="M45">M45</option>
+             <option value="M50">M50</option>
+             <option value="M55">M55</option>
+             <option value="M60">M60</option>
+             <option value="M65">M65</option>
+             <option value="M70">M70</option>
+             <option value="M75">M75</option>
+             <option value="M80">M80</option>
+             <option value="M85">M85</option>
+            </select>&nbsp;<select size="1" name="p_sesso">
+             <option value="M">M</option>
+             <option value="F">F</option>
+            </select><br>
+            <input type="submit" value=">>>" name="B1" style="margin-top:5px;width:91px;">
+            <input type="hidden" name="p_anno" value="2027">
+          </form>
+        </div>
+        <div class="riq_cls">
+          individuali<br> <br>
+
+          <form method="POST" action="Scheda_indi.asp">
+            <input type="text" name="p_codi" size="8" value="codice" style="text-align:center;"><br>
+            <input type="submit" value=">>>" name="B1" style="margin-top:5px;width:91px;">
+            <input type="hidden" name="p_anno" value="2027">
+          </form>
+        </div>
+        <div class="riq_cls">
+          societ <br> <br>
+
+          <form method="POST" action="https://www.nuotomaster.it/nuoto/RISINDI/SingElab02.asp">
+            <input type="text" name="p_codi" size="8" value="codice" style="text-align:center;"><br>
+            <input type="submit" value=">>>" name="B1" style="margin-top:5px;width:91px;">
+            <input type="hidden" name="p_anno" value="2027">
+          </form>
+        </div>
+        <div class="riq_cls">
+          circuiti<br> <br>
+          <form method="POST" action="STORICO/ClasSupe01.asp">
+            <select size="1" name="p_tip">
+             <option value="S">Sup</option>
+             <option value="I">Iron</option>
+            </select>&nbsp;<select size="1" name="p_ses">
+             <option value="M">M</option>
+             <option value="F">F</option>
+            </select><br>
+            <input type="submit" value=">>>" name="B1" style="margin-top:5px;width:91px;">
+            <input type="hidden" name="p_anno" value="2027">
+          </form>
+        </div>
+        <div class="riq_cls">
+         .
+        </div>
+        <div style="clear:both;">
+
+     <table border="0" width="600" cellspacing="0" cellpadding="0" style="font-family: Arial; font-size: 10pt">
+      <tr>
+        <td width="150" height="0"></td>
+        <td width="350"></td>
+        <td width="100"></td>
+      </tr>
+
+<!-- 
+      <tr>
+        <td valign="middle" height="30" align="left"><font color="#3769D0">Per categoria</font></td>
+        <form method="POST" action="http://www.nuotomaster.it/nuoto/Risindi.asp">
+        <td valign="middle" height="30" align="left">
+          <select size="1" name="p_cate">
+            <option value="U25">U25</option>
+            <option value="M25">M25</option>
+            <option value="M30">M30</option>
+            <option value="M35">M35</option>
+            <option value="M40">M40</option>
+            <option value="M45">M45</option>
+            <option value="M50">M50</option>
+            <option value="M55">M55</option>
+            <option value="M60">M60</option>
+            <option value="M65">M65</option>
+            <option value="M70">M70</option>
+            <option value="M75">M75</option>
+            <option value="M80">M80</option>
+            <option value="M85">M85</option>
+            </select>&nbsp;<select size="1" name="p_sesso">
+              <option value="M">M</option>
+              <option value="F">F</option>
+            </select>&nbsp;
+            <input type="submit" value=">>>" name="B1">
+            <input type="hidden" name="p_anno" value="2027">
+        </td>
+        </form>
+        <td valign="top" rowspan="4" align="left">
+        </td>
+      </tr>
+      <tr>
+        <td valign="middle" height="25" align="left"><font color="#3769D0">Individuali, per codice</font></td>
+        <form method="POST" action="Scheda_indi.asp">
+        <td valign="middle" align="left">
+          <input type="text" name="p_codi" size="8" value="Codice">&nbsp; <input type="submit" value=">>>" name="B1">
+          <input type="hidden" name="p_anno" value="2027">
+        </td>
+        </form>
+      </tr>
+      <tr>
+        <td class=cls height="25"><font color="#3769D0">Societ , per codice</font></td>
+        <form method="POST" action="http://www.nuotomaster.it/nuoto/RISINDI/SingElab02.asp">
+        <td class=cls>
+          <input type="text" name="p_codi" size="8" value="Codice">&nbsp; <input type="submit" value=">>>" name="B1">
+          <input type="hidden" name="p_anno" value="2027">
+        </td></form>
+      </tr>
+      <tr>
+        <td class=cls height="30"><font color="#3769D0">Classifiche individuali</font> </td>
+        <form method="POST" action="http://www.nuotomaster.it/nuoto/STORICO/ClasSupe01.asp">
+        <td class=cls>
+          <input type="hidden" name="p_ann" value="2027">
+          <select size="1" name="P_ses">
+            <option value="F">Femmine</option>
+            <option value="M">Maschi</option>
+          </select>&nbsp; <select size="1" name="p_tip">
+            <option value="I">Iron M</option>
+            <option value="S">Super M</option>
+          </select>&nbsp;<input type="submit" value="&gt;&gt;&gt;" name="B1">&nbsp;
+        </td></form>
+        <td class=cls>
+        </td>
+      </tr>
+-->
+      <tr><td colspan="2" height="30" valign="top" align="right"></td></tr>
+      <tr>
+        <td class=cls height="30"><font color="#3769D0">Ironmaster</font> </td>
+        <td class=cls>
+          <a href="NUOTO/STORICO/ClasSupe02.asp.html">assoluta</a>&nbsp;&nbsp;&nbsp;<a href="STORICO/iron-foto.asp">foto</a>&nbsp;
+        </td>
+        <td class=cls>
+        </td>
+      <tr>
+        <td class=cls height="30"><font color="#3769D0">Classifiche sperimentali</font> </td>
+        <form method="POST" action="https://www.nuotomaster.it/nuoto/STORICO/Clasxtra01.asp">
+        <td class=cls height="30">
+          <select size="1" name="P_ses">
+            <option value="F">Femmine</option>
+            <option value="M">Maschi</option>
+          </select>&nbsp; <select size="1" name="p_tip">
+            <option value="LPA">la Pinna Alata</option>
+            <option value="TFA">Tutto Delfo</option>
+            <option value="TRA">Tutta Rana</option>
+            <option value="TDO">Solo Dorso</option>
+            <option value="TSL">Finalmente Libero</option>
+            <option value="TMI">Tutto Misto</option>
+            <option value="HMI">Hamburger Midi</option>
+            <option value="HMA">Hamburger Maxi</option>
+          </select>&nbsp; <input type="submit" value="&gt;&gt;&gt;" name="B1">&nbsp;<font size="2" face="Comic Sans MS">&nbsp;
+          &nbsp;</font>
+        </td></form>
+        <td class=cls height="30">
+        </td>
+      </tr>
+      <tr>
+        <td class=cls height="60"></td>
+        <td class=cls height="60"></td>
+        <td class=cls height="60"></td>
+      </tr>
+      <tr>
+        <td class=cls height="60"><font color="#3769D0">Record</font></td>
+        <td class=cls><b><i><font color="#3769D0" face="Verdana" size="4"><a href="https://www.eltra.net/sport/nuoto/rec/">individuali&nbsp;&nbsp;-&nbsp; staffetta</a></font></i></b></td>
+        <td class=cls></td>
+      </tr>
+     </table>
+
+      </div>
+    </td>
+    <td bgcolor="#000080"></td>
+    <td bgcolor="#5983D9"></td>
+    <td bgcolor="#3769D0"></td>
+  </tr>
+</table>
+
+</div>
+
+
+<form name="f_l" method="POST" action="locandina.asp">
+  <input type="hidden" name="p_ann" value="">
+  <input type="hidden" name="p_fin" value="">
+</form>
+
+<form name="f_2" method="POST" action="dati_stat.asp">
+  <input type="hidden" name="p_ann" value="">
+  <input type="hidden" name="p_man" value="">
+</form>
+
+<form name="f_3" method="POST" action="StfMani12.asp">
+	<input type="hidden" name="p_cod" value="">
+</form>
+
+<form name="f_ris" method="POST" action="RisMani_2019.asp">
+	<input type="hidden" name="p_man" value="">
+</form>
+
+<form name="f_11" method="POST" action="https://www.nuoto.info/nuoto/SingElab01_nm.asp">
+  <input type="hidden" value="2012" name="p_anno">
+  <input type="hidden" name="p_codi" size="9" value="LOM005124">
+</form>
+
+<form name="f_I" method="POST" action="storico/ClasSupe01_podio.asp">
+  <input type="hidden" name ="p_tip" value="I">
+</form>
+
+          <form name="circ_indi" method="POST" action="STORICO/ClasSupe01.asp">
+            <input type="hidden" name="p_tip" value="S">
+            <input type="hidden" name="p_ses" value="F">
+            <input type="hidden" name="p_anno" value="2027">
+          </form>
+
+
+        <div class="riq_cls" style="margin-top:200px;">
+          circuiti<br> <br>
+          <form method="POST" action="STORICO/ClasSupe01_podio.asp">
+            <select size="1" name="p_tip">
+             <option value="S">Sup</option>
+             <option value="I">Iron</option>
+            </select>&nbsp;<select size="1" name="p_ses">
+             <option value="M">M</option>
+             <option value="F">F</option>
+            </select><br>
+            <input type="submit" value=">>>" name="B1" style="margin-top:5px;width:91px;">
+            <input type="hidden" name="p_anno" value="2027">
+          </form>
+        </div>
+        <div style="clear:both;">
+
+<a href="javascript:document.f_11.submit();">..</a><br> <br>
+<a href="javascript:risul_mani('A27A');">..</a><br> <br>
+
+I20 - I10<br>
+
+<script>
+//	$("#art_p").load("16_V000.txt");
+//	$("#art_p").load("art_load.asp?16_V001");
+	javascript:altezze();
+	javascript:mostra('@');
+	javascript:mostra_luk('@');
+	javascript:mostra_pan('@');
+	javascript:mostra_luk('I');
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

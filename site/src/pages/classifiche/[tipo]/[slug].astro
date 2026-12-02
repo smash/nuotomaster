@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProvenanceBadge from '../../../components/ProvenanceBadge.astro';
+import { getRankings, getRankingDetail, formatCs, RANKING_TYPE_META } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return getRankings().map((r) => ({
+    params: { tipo: r.type, slug: r.id },
+    props: { tipo: r.type, id: r.id },
+  }));
+}
+
+const { tipo, id } = Astro.props;
+const ranking = getRankingDetail(id)!;
+const typeInfo = RANKING_TYPE_META[tipo];
+const categories = Array.from(new Set(ranking.entries.map((e) => e.category).filter(Boolean))).sort();
+const events = Array.from(new Set(ranking.entries.map((e) => e.eventCode).filter(Boolean))).sort();
+const isClubRanking = tipo === 'societa';
+---
+<BaseLayout
+  title={ranking.title}
+  description={ranking.description}
+  canonicalPath={`/classifiche/${tipo}/${id}`}
+>
+  <nav aria-label="Breadcrumb" class="text-sm mb-4 flex gap-2 text-muted dark:text-slate-400">
+    <a href="/classifiche" class="text-pool dark:text-sky-300 font-semibold hover:underline">Classifiche</a>
+    <span>/</span>
+    <a href={`/classifiche/${tipo}`} class="text-pool dark:text-sky-300 font-semibold hover:underline">{typeInfo.label}</a>
+  </nav>
+
+  <div class="flex flex-wrap items-center gap-2 mb-2">
+    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pool/10 text-pool dark:bg-sky-900/50 dark:text-sky-200">
+      {ranking.ambito === 'vasca' ? 'Vasca' : 'Acque libere'} · Stagione {ranking.season}
+    </span>
+    {ranking.isArchive && (
+      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-950 dark:bg-amber-900/50 dark:text-amber-200">
+        Archivio {ranking.season}
+      </span>
+    )}
+  </div>
+  <h1 class="font-display text-3xl sm:text-4xl font-extrabold">{ranking.title}</h1>
+  <p class="mt-2 text-sm text-muted dark:text-slate-400">{ranking.description}</p>
+
+  <!-- Filters -->
+  <div class="mt-6 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+    <input
+      id="rk-search"
+      type="search"
+      aria-label="Cerca in classifica"
+      placeholder={isClubRanking ? 'Cerca società...' : 'Cerca atleta o società...'}
+      class="w-full min-h-[44px] rounded-lg border border-slate-300 dark:border-slate-700 bg-surface dark:bg-slate-800 px-3 text-sm"
+    />
+    {events.length > 1 && (
+      <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Filtra per specialità">
+        <button type="button" data-rev="all" class="rev-chip shrink-0 min-h-[40px] px-3 rounded-full text-xs font-bold bg-pool text-white">Tutte le gare</button>
+        {events.map((ev) => (
+          <button type="button" data-rev={ev} class="rev-chip shrink-0 min-h-[40px] px-3 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">{ev}</button>
+        ))}
+      </div>
+    )}
+    {categories.length > 1 && (
+      <div class="flex gap-1.5 overflow-x-auto chip-row" role="group" aria-label="Filtra per categoria">
+        <button type="button" data-rcat="all" class="rcat-chip shrink-0 min-h-[40px] px-3 rounded-full text-xs font-bold bg-pool text-white">Tutte le categorie</button>
+        {categories.map((c) => (
+          <button type="button" data-rcat={c} class="rcat-chip shrink-0 min-h-[40px] px-3 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700">{c}</button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  {ranking.entries.length === 0 ? (
+    <p class="mt-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 text-sm text-muted dark:text-slate-400">
+      Nessuna voce presente in questa classifica per la stagione {ranking.season}.
+    </p>
+  ) : (
+    <div class="mt-4 overflow-x-auto rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-100 dark:bg-slate-800 text-xs uppercase text-muted dark:text-slate-300">
+          <tr>
+            <th class="px-3 py-3 font-semibold">Pos.</th>
+            {events.length > 0 && <th class="px-3 py-3 font-semibold">Gara</th>}
+            {categories.length > 0 && <th class="px-3 py-3 font-semibold">Cat.</th>}
+            <th class="px-3 py-3 font-semibold">{isClubRanking ? 'Società' : 'Atleta'}</th>
+            {!isClubRanking && ranking.entries.some((e) => e.clubName) && <th class="px-3 py-3 font-semibold">Società</th>}
+            {ranking.entries.some((e) => e.timeCs != null) ? (
+              <th class="px-3 py-3 font-semibold text-right">Tempo</th>
+            ) : (
+              <th class="px-3 py-3 font-semibold text-right">Punti</th>
+            )}
+            {ranking.entries.some((e) => e.races != null) && <th class="px-3 py-3 font-semibold text-right">Gare</th>}
+          </tr>
+        </thead>
+        <tbody id="rk-body" class="divide-y divide-slate-100 dark:divide-slate-800">
+          {ranking.entries.slice(0, 600).map((e) => (
+            <tr
+              data-ev={e.eventCode || ''}
+              data-cat={e.category || ''}
+              data-q={`${e.athleteName || ''} ${e.clubName || ''}`.toLowerCase()}
+              class="hover:bg-surface/70 dark:hover:bg-slate-800/50"
+            >
+              <td class="px-3 py-2.5 tabular-nums font-bold">
+                {e.rank === 1 ? '🥇 1°' : e.rank === 2 ? '🥈 2°' : e.rank === 3 ? '🥉 3°' : `${e.rank}°`}
+              </td>
+              {events.length > 0 && <td class="px-3 py-2.5 font-display font-bold text-pool dark:text-sky-300">{e.eventCode}</td>}
+              {categories.length > 0 && <td class="px-3 py-2.5 text-xs font-semibold">{e.category}</td>}
+              <td class="px-3 py-2.5 font-semibold">
+                {isClubRanking ? (
+                  e.clubId ? <a href={`/societa/${e.clubId}`} class="hover:text-pool hover:underline">{e.clubName}</a> : e.clubName
+                ) : e.athleteId ? (
+                  <a href={`/atleta/${e.athleteId}`} class="hover:text-pool dark:hover:text-sky-300 hover:underline">{e.athleteName}</a>
+                ) : (
+                  e.athleteName
+                )}
+              </td>
+              {!isClubRanking && ranking.entries.some((x) => x.clubName) && (
+                <td class="px-3 py-2.5 text-muted dark:text-slate-300">
+                  {e.clubId ? <a href={`/societa/${e.clubId}`} class="hover:underline">{e.clubName}</a> : (e.clubName || '—')}
+                </td>
+              )}
+              {ranking.entries.some((x) => x.timeCs != null) ? (
+                <td class="px-3 py-2.5 text-right font-display font-bold tabular-nums">{formatCs(e.timeCs)}</td>
+              ) : (
+                <td class="px-3 py-2.5 text-right font-display font-bold tabular-nums">{e.points != null ? e.points.toFixed(2) : '—'}</td>
+              )}
+              {ranking.entries.some((x) => x.races != null) && (
+                <td class="px-3 py-2.5 text-right tabular-nums text-muted dark:text-slate-300">{e.races ?? '—'}</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {ranking.entries.length > 600 && (
+        <p class="p-3 text-xs text-muted dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
+          Mostrate le prime 600 voci su {ranking.entries.length} per velocità su mobile.
+        </p>
+      )}
+    </div>
+  )}
+
+  <ProvenanceBadge source={ranking.source} updatedAt={ranking.updatedAt} />
+
+  <script is:inline>
+    (function () {
+      const rows = Array.from(document.querySelectorAll('#rk-body tr'));
+      const inp = document.getElementById('rk-search');
+      let fEv = 'all', fCat = 'all', fQ = '';
+      function apply() {
+        for (const tr of rows) {
+          const ok =
+            (fEv === 'all' || tr.dataset.ev === fEv) &&
+            (fCat === 'all' || tr.dataset.cat === fCat) &&
+            (!fQ || (tr.dataset.q || '').includes(fQ));
+          tr.style.display = ok ? '' : 'none';
+        }
+      }
+      function bind(sel, attr, set) {
+        const list = document.querySelectorAll(sel);
+        list.forEach((b) => b.addEventListener('click', () => {
+          const v = b.getAttribute(attr);
+          set(v);
+          list.forEach((x) => {
+            const act = x.getAttribute(attr) === v;
+            x.className = act
+              ? `${sel.slice(1)} shrink-0 min-h-[40px] px-3 rounded-full text-xs font-bold bg-pool text-white`
+              : `${sel.slice(1)} shrink-0 min-h-[40px] px-3 rounded-full text-xs font-bold bg-surface dark:bg-slate-800 border border-slate-300 dark:border-slate-700`;
+          });
+          apply();
+        }));
+      }
+      bind('.rev-chip', 'data-rev', (v) => (fEv = v));
+      bind('.rcat-chip', 'data-rcat', (v) => (fCat = v));
+      inp?.addEventListener('input', () => { fQ = inp.value.trim().toLowerCase(); apply(); });
+    })();
+  </script>
+</BaseLayout>
