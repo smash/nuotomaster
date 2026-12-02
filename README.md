@@ -19,8 +19,10 @@ An open-source, mobile-first, accessible web application and ETL data pipeline f
 ## Repository Structure
 
 - `scripts/extract_data.py` — Repeatable Python ETL pipeline (UTF-8 normalization, `<pre>` parser validation, centisecond conversion, athlete deduplication & uncertainty logging)
+- `tests/test_extract.py` — Automated unit & privacy-invariant tests (run in GitHub Actions CI)
 - `data/` — Normalized JSON datasets (`athletes.json`, `clubs.json`, `meets.json`, `rankings.json`, `documents.json`, `glossary.json`, partitioned `results/`)
-- `site/` — Static web application built with **Astro + Tailwind CSS + Pagefind + Chart.js**
+- `site/` — Static web application built with **Astro + Tailwind CSS + Pagefind + Chart.js** (including `/calcolatore` Race Pace Lab, `/dati` Open Data Hub, and global `⌘K` Command Palette)
+- `ROADMAP.md` & `CHANGELOG.md` — Planned features and strategy for complete, continuously updated multi-regional data
 - `docs/` — Architecture and verification reports:
   - [`docs/01-dati.md`](./docs/01-dati.md) — Source audit & entity analysis
   - [`docs/02-architettura.md`](./docs/02-architettura.md) — Unified data model & UX architecture
